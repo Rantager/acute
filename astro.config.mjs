@@ -14,7 +14,7 @@
 
 import { defineConfig } from 'astro/config';
 import tailwind from '@astrojs/tailwind';
-import vercel from '@astrojs/vercel/serverless';
+import vercel from '@astrojs/vercel';
 import react from '@astrojs/react';
 import sitemap from '@astrojs/sitemap';
 
@@ -22,7 +22,7 @@ import sitemap from '@astrojs/sitemap';
 export default defineConfig({
   site: 'https://www.acute.mx',
   integrations: [tailwind(), react(), sitemap()],
-  output: 'hybrid', // Mantiene tu web comercial estática
+  output: 'static',
   adapter: vercel(),
 
   vite: {
