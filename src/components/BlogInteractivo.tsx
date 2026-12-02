@@ -88,74 +88,82 @@ export default function BlogInteractivo({ categorias }: Props) {
   };
 
   return (
-    <div className="flex flex-col gap-8 mt-4">
-      
-      {/* 1. NAVEGACIÓN SUPERIOR: Temas Generales (Pilares) */}
-      <div className="flex flex-wrap gap-3 border-b border-[#2563EB]/20 pb-6">
-        {categorias.map(cat => (
-          <button
-            key={cat.slug}
-            onClick={() => seleccionarCategoria(cat)}
-            className={`px-5 py-2.5 rounded-full text-sm font-medium transition-all duration-300 border ${
-              cat.slug === categoriaActiva.slug
-                ? 'bg-[#2563EB]/20 text-[#60A5FA] border-[#3B82F6] shadow-[0_0_15px_rgba(37,99,235,0.2)]'
-                : 'bg-[#0B111E] text-[#94A3B8] border-[#2563EB]/10 hover:text-white hover:border-[#2563EB]/40'
-            }`}
-          >
-            {cat.nombre}
-          </button>
-        ))}
+    <div className="flex flex-col gap-8">
+
+      {/* 1. TEMAS (pestañas superiores) */}
+      <div className="flex flex-wrap gap-3 border-b border-line/10 pb-6" role="group" aria-label="Temas del blog">
+        {categorias.map(cat => {
+          const activa = cat.slug === categoriaActiva.slug;
+          return (
+            <button
+              key={cat.slug}
+              type="button"
+              onClick={() => seleccionarCategoria(cat)}
+              aria-pressed={activa}
+              className={`min-h-[44px] rounded-xl border-2 px-4 py-2 text-base font-semibold transition-colors duration-200 ${
+                activa
+                  ? 'border-transparent bg-accent-solid text-accent-on'
+                  : 'border-line/20 bg-ink/5 text-ink hover:bg-ink/10'
+              }`}
+            >
+              {cat.nombre}
+            </button>
+          );
+        })}
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
-        
-        {/* 2. MENÚ LATERAL: Subtemas (Preguntas) */}
-        <aside className="lg:col-span-1 space-y-2">
-          <h2 className="text-xs font-semibold uppercase tracking-wider text-[#64748B] mb-4 px-2">
-            Artículos Relacionados
-          </h2>
-          <nav className="space-y-2">
-            {categoriaActiva.articulos?.map((art) => {
-              const esActivo = art.slug === articuloActivo.slug;
-              return (
-                <button
-                  key={art.slug}
-                  onClick={() => seleccionarArticulo(art)}
-                  className={`w-full text-left px-4 py-3 rounded-lg text-sm font-medium transition-all duration-200 border ${
-                    esActivo
-                      ? 'bg-[#2563EB]/10 text-[#3B82F6] border-[#2563EB]/30 shadow-[0_0_15px_rgba(37,99,235,0.05)]'
-                      : 'text-[#94A3B8] border-transparent hover:text-white hover:bg-[#0B111E]'
-                  }`}
-                >
-                  {art.title}
-                </button>
-              );
-            })}
+      <div className="grid grid-cols-1 gap-8 lg:grid-cols-4">
+
+        {/* 2. ARTÍCULOS DEL TEMA */}
+        <aside className="lg:col-span-1">
+          <h2 className="mb-3 px-2 font-display text-lg font-bold text-ink">Artículos del tema</h2>
+          <nav aria-label="Artículos del tema">
+            <ul className="space-y-1">
+              {categoriaActiva.articulos?.map((art) => {
+                const esActivo = art.slug === articuloActivo.slug;
+                return (
+                  <li key={art.slug}>
+                    <button
+                      type="button"
+                      onClick={() => seleccionarArticulo(art)}
+                      aria-current={esActivo ? 'true' : undefined}
+                      className={`w-full rounded-xl border-2 px-4 py-3 text-left text-base font-medium transition-colors duration-200 ${
+                        esActivo
+                          ? 'border-accent bg-accent/10 text-ink'
+                          : 'border-transparent text-ink-2 hover:bg-ink/5 hover:text-ink'
+                      }`}
+                    >
+                      {art.title}
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
           </nav>
         </aside>
 
-        {/* 3. CONTENIDO PRINCIPAL: Texto formateado con Tailwind inyectado */}
-        <section className="lg:col-span-3 bg-[#0B111E] rounded-xl p-6 sm:p-8 border border-[#2563EB]/10 shadow-[0_4px_30px_rgba(5,7,15,0.4)] relative">
-          <div className="absolute top-0 right-0 w-32 h-32 bg-[#2563EB]/5 rounded-full blur-2xl pointer-events-none"></div>
-          
+        {/* 3. ARTÍCULO: fondo sólido para que el texto largo se lea sin esfuerzo */}
+        <section className="rounded-2xl border border-line/10 bg-ink/[0.04] p-6 sm:p-8 lg:col-span-3">
           <article>
-            <header className="mb-6 border-b border-[#2563EB]/10 pb-6">
-              <h2 className="text-xl sm:text-2xl font-bold text-white mb-3 tracking-tight">
+            <header className="mb-6 border-b border-line/10 pb-6">
+              <h2 className="mb-3 text-balance font-display text-2xl font-bold text-ink sm:text-3xl">
                 {articuloActivo.title}
               </h2>
-              <p className="text-sm text-[#60A5FA] italic">
+              <p className="text-lg text-ink-2">
                 {articuloActivo.description}
               </p>
             </header>
 
-            <div 
+            <div
               className="
-                text-[#94A3B8] text-base leading-relaxed tracking-wide
-                [&>p]:mb-6 
-                [&>h3]:text-2xl [&>h3]:font-bold [&>h3]:text-white [&>h3]:mt-10 [&>h3]:mb-4 [&>h3]:tracking-tight
-                [&>blockquote]:border-l-4 [&>blockquote]:border-[#3B82F6] [&>blockquote]:pl-5 [&>blockquote]:py-2 [&>blockquote]:my-8 [&>blockquote]:italic [&>blockquote]:bg-[#2563EB]/5 [&>blockquote]:rounded-r-lg [&>blockquote]:text-[#60A5FA]
-                [&>ul]:list-disc [&>ul]:pl-6 [&>ul]:mb-6 [&>ul]:space-y-3 [&>li]:pl-2
-                [&>strong]:text-white [&>strong]:font-semibold
+                max-w-3xl text-lg leading-relaxed text-ink-2
+                [&>p]:mb-6
+                [&>h3]:mb-4 [&>h3]:mt-10 [&>h3]:font-display [&>h3]:text-2xl [&>h3]:font-bold [&>h3]:text-ink
+                [&>blockquote]:my-8 [&>blockquote]:rounded-r-lg [&>blockquote]:border-l-4 [&>blockquote]:border-accent [&>blockquote]:bg-accent/5 [&>blockquote]:py-2 [&>blockquote]:pl-5 [&>blockquote]:italic [&>blockquote]:text-ink
+                [&>ul]:mb-6 [&>ul]:list-disc [&>ul]:space-y-3 [&>ul]:pl-6
+                [&>ol]:mb-6 [&>ol]:list-decimal [&>ol]:space-y-3 [&>ol]:pl-6
+                [&_strong]:font-semibold [&_strong]:text-ink
+                [&_a]:text-accent [&_a]:underline
               "
               dangerouslySetInnerHTML={{ __html: articuloActivo.content }}
             />

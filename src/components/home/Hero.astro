@@ -1,18 +1,95 @@
 ---
-import Button from '../ui/Button.astro';
+import { waLink, WHATSAPP_ICON_PATH } from '../../lib/site';
 ---
-<section id="hero" class="scroll-mt-20 relative overflow-hidden rounded-[2rem] border border-slate-800/70 bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950 px-6 py-16 shadow-soft sm:px-10 lg:px-14">
-  <div class="max-w-4xl">
-    <p class="mb-4 text-sm uppercase tracking-[0.3em] text-blue-500">Desarrollo a medida · Escalabilidad · UX optimizado</p>
-    <h1 class="text-4xl font-extrabold tracking-tight text-white sm:text-5xl">
-      Construimos software empresarial rápido, seguro y pensado para crecer.
+<section id="hero" class="grid gap-10 pt-4 md:grid-cols-[1.15fr_0.85fr] md:items-center md:gap-12 md:pt-10">
+  <div>
+    <p class="text-base font-medium text-ink-2">Desarrollo de software con sede en Colima · Atención a negocios de todo México</p>
+    <h1 class="mt-3 text-balance font-display text-4xl font-bold leading-[1.05] text-ink sm:text-5xl lg:text-6xl">
+      Software a la medida que ordena la operación de tu negocio.
     </h1>
-    <p class="mt-6 max-w-2xl text-lg leading-8 text-slate-300">
-      En Acute diseñamos experiencias digitales estructuradas, con código limpio y una arquitectura modular que facilita el mantenimiento y acelera el time-to-market.
+    <p class="mt-5 max-w-xl text-lg leading-relaxed text-ink-2">
+      Diseñamos y desarrollamos sistemas de gestión, sitios web y aplicaciones móviles. Analizamos cómo opera tu negocio y construimos la herramienta que necesita, con avances que puedes revisar cada semana.
     </p>
-    <div class="mt-10 flex flex-col gap-4 sm:flex-row">
-      <Button href="/cotizar" label="Cotiza tu proyecto" />
-      <Button href="/proyectos" label="Ver casos de éxito" variant="secondary" />
+    <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+      <a href="/cotizar" class="btn btn-primary">Solicitar cotización</a>
+      <a href={waLink()} target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
+        <svg class="h-5 w-5 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d={WHATSAPP_ICON_PATH}></path></svg>
+        Contactar por WhatsApp
+        <span class="visually-hidden">(se abre en una pestaña nueva)</span>
+      </a>
     </div>
   </div>
+
+  <form id="quick-form" class="glass grid gap-4 p-6" aria-labelledby="quick-title">
+    <h2 id="quick-title" class="font-display text-xl font-bold text-ink">Solicita una cotización</h2>
+
+    <!-- Campo trampa anti-spam: las personas no lo ven -->
+    <div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;">
+      <label>No llenar este campo<input name="website" type="text" tabindex="-1" autocomplete="off" /></label>
+    </div>
+
+    <div>
+      <label for="qf-name" class="mb-1.5 block text-base font-semibold text-ink">Nombre</label>
+      <input id="qf-name" name="name" type="text" required maxlength="100" autocomplete="name" class="field" />
+    </div>
+    <div>
+      <label for="qf-email" class="mb-1.5 block text-base font-semibold text-ink">Correo electrónico</label>
+      <input id="qf-email" name="email" type="email" required maxlength="254" autocomplete="email" class="field" placeholder="tu@negocio.mx" />
+    </div>
+    <div>
+      <label for="qf-message" class="mb-1.5 block text-base font-semibold text-ink">¿Qué necesita tu negocio?</label>
+      <textarea id="qf-message" name="message" rows="3" required maxlength="3000" class="field" placeholder="Ej. Un sistema para controlar inventario y ventas"></textarea>
+    </div>
+
+    <button type="submit" id="qf-submit" class="btn btn-primary">Enviar solicitud</button>
+    <p id="qf-status" class="min-h-[1.5rem] text-base text-ink-2" role="status" aria-live="polite">
+      Recibirás respuesta por WhatsApp o correo electrónico.
+    </p>
+  </form>
 </section>
+
+<script>
+  const form = document.getElementById('quick-form') as HTMLFormElement | null;
+  const statusEl = document.getElementById('qf-status');
+  const submitBtn = document.getElementById('qf-submit') as HTMLButtonElement | null;
+
+  function say(text: string, tone: 'ok' | 'err' | 'plain') {
+    if (!statusEl) return;
+    statusEl.textContent = text;
+    statusEl.className =
+      'min-h-[1.5rem] text-base font-medium ' + (tone === 'ok' ? 'text-ok' : tone === 'err' ? 'text-err' : 'text-ink-2');
+  }
+
+  form?.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const data = Object.fromEntries(new FormData(form).entries()) as Record<string, string>;
+
+    submitBtn?.setAttribute('disabled', 'true');
+    say('Enviando solicitud...', 'plain');
+
+    try {
+      const res = await fetch('/api/mensajes-contacto', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: data.name,
+          email: data.email,
+          message: data.message,
+          website: data.website || ''
+        })
+      });
+
+      if (res.ok) {
+        form.reset();
+        say('Solicitud recibida. Nos pondremos en contacto contigo a la brevedad.', 'ok');
+      } else {
+        const body = await res.json().catch(() => ({}));
+        say(body.error || 'No fue posible enviar la solicitud. Inténtalo de nuevo o contáctanos por WhatsApp.', 'err');
+      }
+    } catch {
+      say('No fue posible conectar con el servidor. Inténtalo de nuevo o contáctanos por WhatsApp.', 'err');
+    } finally {
+      submitBtn?.removeAttribute('disabled');
+    }
+  });
+</script>

@@ -1,192 +1,170 @@
 ---
+import { SITE, WHATSAPP_ICON_PATH } from '../../lib/site';
 ---
-<section id="contact" class="mt-16 rounded-[2rem] border border-slate-800/70 bg-slate-950/80 p-8 shadow-soft sm:p-10">
-  <div class="grid gap-8 lg:grid-cols-[1fr_0.9fr] lg:items-start">
-    <div>
-      <p class="text-sm uppercase tracking-[0.3em] text-brand-400">Contacto & Cotización</p>
-      <h2 class="mt-4 text-3xl font-semibold text-white sm:text-4xl">Háblanos de tu idea</h2>
-      <p class="mt-5 text-slate-300 leading-8">
-        Completa los datos y selecciona el método por el cual prefieres enviarnos la información de tu proyecto. El formulario adaptará el mensaje automáticamente.
-      </p>
-    </div>
-    <form id="quoteForm" class="space-y-6 rounded-3xl bg-slate-900/90 p-6 shadow-xl">
-      <label class="block text-sm font-medium text-slate-200">
-        Nombre
-        <input name="name" type="text" required class="mt-2 w-full rounded-2xl border border-slate-700 bg-slate-950/80 px-4 py-3 text-slate-100 outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20" placeholder="Tu nombre" />
-      </label>
-      <label class="block text-sm font-medium text-slate-200">
-        Correo electrónico
-        <input name="email" type="email" required class="mt-2 w-full rounded-2xl border border-slate-700 bg-slate-950/80 px-4 py-3 text-slate-100 outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20" placeholder="ejemplo@empresa.com" />
-      </label>
-      <label class="block text-sm font-medium text-slate-200">
-        Teléfono (opcional)
-        <input name="phone" type="tel" class="mt-2 w-full rounded-2xl border border-slate-700 bg-slate-950/80 px-4 py-3 text-slate-100 outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20" placeholder="+52 1 33 1234 5678" />
-      </label>
-      <label class="block text-sm font-medium text-slate-200">
-        Tipo de software
-        <select name="softwareType" class="mt-2 w-full rounded-2xl border border-slate-700 bg-slate-950/80 px-4 py-3 text-slate-100 outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20">
-          <option value="web">Aplicación web</option>
-          <option value="mobile">Aplicación móvil</option>
-          <option value="saas">Plataforma SaaS</option>
-          <option value="api">API / Microservicios</option>
-        </select>
-      </label>
-      <label class="block text-sm font-medium text-slate-200">
-        Mensaje breve
-        <textarea name="message" rows="4" class="mt-2 w-full rounded-2xl border border-slate-700 bg-slate-950/80 px-4 py-3 text-slate-100 outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20" placeholder="Describe tu proyecto, objetivos y plazos"></textarea>
-      </label>
-
-      <div class="grid gap-4 sm:grid-cols-2">
-        <button id="submitWhatsApp" type="submit" data-action="whatsapp" class="inline-flex w-full items-center justify-center gap-2.5 rounded-full bg-[#25D366] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#20ba59] focus:outline-none focus:ring-2 focus:ring-[#25D366]/60">
-          <svg class="h-5 w-5 fill-current" viewBox="0 0 24 24">
-            <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.514 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.713-1.455L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.825 1.451 5.436 0 9.86-4.413 9.863-9.83.001-2.624-1.023-5.092-2.884-6.954-1.861-1.862-4.333-2.886-6.961-2.887-5.44 0-9.866 4.415-9.869 9.833-.001 1.742.484 3.447 1.407 4.954l-.999 3.648 3.733-.973zm8.006-4.646c-.237-.118-1.402-.691-1.619-.771-.217-.079-.375-.118-.532.118-.158.237-.611.771-.749.928-.139.158-.277.178-.514.059-.237-.118-.999-.368-1.902-1.174-.703-.627-1.177-1.401-1.315-1.638-.139-.237-.015-.365.104-.483.107-.106.237-.277.356-.415.118-.139.158-.237.237-.395.079-.158.04-.297-.02-.415-.06-.118-.532-1.282-.728-1.754-.191-.462-.385-.4-.532-.408-.137-.007-.296-.008-.455-.008-.158 0-.415.06-.633.297-.218.237-.831.811-.831 1.977 0 1.165.85 2.292.969 2.451.119.158 1.674 2.554 4.055 3.577.566.243 1.008.389 1.352.498.57.181 1.088.155 1.498.094.457-.069 1.402-.572 1.6-.1.198-.462.198-.859.139-.929-.058-.069-.217-.109-.454-.228z"/>
-          </svg>
-          Enviar por WhatsApp
-        </button>
-
-        <button id="submitEmail" type="submit" data-action="email" class="inline-flex w-full items-center justify-center gap-2.5 rounded-full bg-[#EA4335] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#d63427] focus:outline-none focus:ring-2 focus:ring-[#EA4335]/60">
-          <svg class="h-5 w-5 fill-current" viewBox="0 0 24 24">
-            <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
-          </svg>
-          Enviar por Correo
-        </button>
-      </div>
-
-      <div id="formStatus" class="min-h-[1.5rem] text-sm text-slate-300" role="status" aria-live="polite"></div>
-    </form>
+<section id="contact" aria-labelledby="contact-title" class="grid gap-10 lg:grid-cols-[1fr_1fr] lg:items-start">
+  <div>
+    <h1 id="contact-title" class="text-balance text-4xl font-bold text-ink sm:text-5xl">Solicitar cotización</h1>
+    <p class="mt-4 max-w-xl text-lg leading-relaxed text-ink-2">
+      Describe tu proyecto y te responderemos con una propuesta. Con sede en <strong class="text-ink">Colima</strong>, atendemos a negocios de Colima, Tecomán y todo México, de forma remota y con avances semanales.
+    </p>
+    <ul class="mt-6 space-y-3 text-base text-ink-2">
+      <li class="flex items-start gap-2">
+        <svg class="mt-1 h-4 w-4 shrink-0 text-accent" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>
+        Puedes enviar tu solicitud por WhatsApp o por correo electrónico.
+      </li>
+      <li class="flex items-start gap-2">
+        <svg class="mt-1 h-4 w-4 shrink-0 text-accent" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>
+        Recibirás una propuesta por escrito con alcance, tiempos e inversión.
+      </li>
+    </ul>
   </div>
 
-  <script type="module">
-    const OWNER_WHATSAPP_NUMBER = '523131068471'; // CORREGIDO: Número correcto terminado en 8471
-    const OWNER_EMAIL_ADDRESS = 'acutewebdesign7@gmail.com';
+  <form id="quoteForm" class="glass grid gap-5 p-6 sm:p-8" data-wa={SITE.whatsapp} data-email={SITE.email}>
+    <!-- Campo trampa anti-spam: las personas no lo ven -->
+    <div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;">
+      <label>No llenar este campo<input name="website" type="text" tabindex="-1" autocomplete="off" /></label>
+    </div>
 
-    const form = document.querySelector('#quoteForm');
-    const status = document.querySelector('#formStatus');
-    const btnWhatsApp = document.getElementById('submitWhatsApp');
-    const btnEmail = document.getElementById('submitEmail');
+    <div>
+      <label for="cq-name" class="mb-1.5 block text-base font-semibold text-ink">Nombre</label>
+      <input id="cq-name" name="name" type="text" required maxlength="100" autocomplete="name" class="field" placeholder="Tu nombre" />
+    </div>
+    <div>
+      <label for="cq-email" class="mb-1.5 block text-base font-semibold text-ink">Correo electrónico</label>
+      <input id="cq-email" name="email" type="email" required maxlength="254" autocomplete="email" class="field" placeholder="tu@negocio.mx" />
+    </div>
+    <div>
+      <label for="cq-phone" class="mb-1.5 block text-base font-semibold text-ink">Teléfono <span class="font-normal text-ink-2">(opcional)</span></label>
+      <input id="cq-phone" name="phone" type="tel" maxlength="30" autocomplete="tel" class="field" placeholder="+52 313 123 4567" />
+    </div>
+    <div>
+      <label for="cq-type" class="mb-1.5 block text-base font-semibold text-ink">Tipo de proyecto</label>
+      <select id="cq-type" name="softwareType" class="field">
+        <option value="web">Sitio web o sistema en línea</option>
+        <option value="mobile">Aplicación móvil</option>
+        <option value="saas">Plataforma de ventas o servicios</option>
+        <option value="api">Integración entre herramientas</option>
+      </select>
+    </div>
+    <div>
+      <label for="cq-message" class="mb-1.5 block text-base font-semibold text-ink">Detalles del proyecto</label>
+      <textarea id="cq-message" name="message" rows="4" required maxlength="3000" class="field" placeholder="Describe tu negocio, el objetivo del proyecto y la fecha en que lo necesitas"></textarea>
+    </div>
 
-    let currentAction = 'whatsapp';
+    <div class="grid gap-3 sm:grid-cols-2">
+      <button id="submitWhatsApp" type="submit" data-action="whatsapp" class="btn btn-primary">
+        <svg class="h-5 w-5 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d={WHATSAPP_ICON_PATH}></path></svg>
+        Enviar por WhatsApp
+      </button>
+      <button id="submitEmail" type="submit" data-action="email" class="btn btn-ghost">
+        <svg class="h-5 w-5 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+        Enviar por correo
+      </button>
+    </div>
 
-    console.log('[FormInit] Cargado con soporte de respaldo en Base de Datos integrado.');
+    <p id="formStatus" class="min-h-[1.5rem] text-base text-ink-2" role="status" aria-live="polite"></p>
+  </form>
+</section>
 
-    btnWhatsApp?.addEventListener('click', () => { currentAction = 'whatsapp'; });
-    btnEmail?.addEventListener('click', () => { currentAction = 'email'; });
+<script>
+  const form = document.querySelector<HTMLFormElement>('#quoteForm');
+  const statusEl = document.getElementById('formStatus');
+  const btnWhatsApp = document.getElementById('submitWhatsApp') as HTMLButtonElement | null;
+  const btnEmail = document.getElementById('submitEmail') as HTMLButtonElement | null;
 
-    form?.addEventListener('submit', async (event) => {
-      event.preventDefault();
-      console.log('[FormSubmit] Iniciando proceso de envío...');
+  const OWNER_WHATSAPP = form?.dataset.wa ?? '';
+  const OWNER_EMAIL = form?.dataset.email ?? '';
 
-      const data = new FormData(form);
-      const payload = Object.fromEntries(data.entries());
+  let currentAction: 'whatsapp' | 'email' = 'whatsapp';
+  btnWhatsApp?.addEventListener('click', () => { currentAction = 'whatsapp'; });
+  btnEmail?.addEventListener('click', () => { currentAction = 'email'; });
 
-      if (!payload.message || !payload.message.trim()) {
-        status.textContent = 'Por favor escribe tu mensaje.';
+  function say(text: string, tone: 'ok' | 'err' | 'plain') {
+    if (!statusEl) return;
+    statusEl.textContent = text;
+    statusEl.className =
+      'min-h-[1.5rem] text-base font-medium ' + (tone === 'ok' ? 'text-ok' : tone === 'err' ? 'text-err' : 'text-ink-2');
+  }
+
+  function setBusy(busy: boolean) {
+    [btnWhatsApp, btnEmail].forEach((b) => (busy ? b?.setAttribute('disabled', 'true') : b?.removeAttribute('disabled')));
+  }
+
+  form?.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const payload = Object.fromEntries(new FormData(form).entries()) as Record<string, string>;
+    const action = currentAction;
+
+    setBusy(true);
+    say('Procesando solicitud...', 'plain');
+
+    // 1) Guardamos el mensaje en nuestro sistema. Si el servidor rechaza los datos, avisamos y paramos.
+    //    Si falla la red, seguimos con el envío para no perder el contacto.
+    try {
+      const res = await fetch('/api/mensajes-contacto', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: payload.name,
+          email: payload.email,
+          phone: payload.phone || '',
+          softwareType: payload.softwareType,
+          message: payload.message,
+          website: payload.website || ''
+        })
+      });
+      if (res.status === 400 || res.status === 429) {
+        const body = await res.json().catch(() => ({}));
+        say(body.error || 'Revisa los datos del formulario e inténtalo de nuevo.', 'err');
+        setBusy(false);
         return;
       }
+    } catch {
+      /* sin conexión con nuestro servidor: continuamos con el canal elegido */
+    }
 
-      // Deshabilitar botones de interfaz para evitar doble envío
-      btnWhatsApp?.setAttribute('disabled', 'true');
-      btnEmail?.setAttribute('disabled', 'true');
+    if (action === 'whatsapp') {
+      const lines = [
+        'Nuevo contacto desde la web (Acute)',
+        `Nombre: ${payload.name || '-'}`,
+        `Correo: ${payload.email || '-'}`,
+        `Tipo: ${payload.softwareType || '-'}`,
+        payload.phone ? `Teléfono: ${payload.phone}` : '',
+        'Mensaje:',
+        payload.message || '-'
+      ].filter(Boolean);
 
-      // =========================================================================
-      // PASO GLOBAL: RESPALDO EN TU BUZÓN DE SUPABASE (VÍA TU ENDPOINT INTERNO)
-      // =========================================================================
-      status.textContent = 'Procesando tu solicitud de forma segura...';
-      
-      try {
-        const response = await fetch('/api/mensajes-contacto', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            name: payload.name,
-            email: payload.email,
-            phone: payload.phone || '',
-            softwareType: payload.softwareType,
-            message: payload.message
-          })
-        });
-        
-        if (!response.ok) {
-          const errData = await response.json();
-          console.error('[FormBackup Error Server]:', errData.error);
-        } else {
-          console.log('[FormBackup] Datos respaldados con éxito en la base de datos.');
-        }
-      } catch (dbError) {
-        console.error('[FormBackup Error Network]: No se pudo conectar al backend:', dbError);
-      }
+      window.open(`https://wa.me/${OWNER_WHATSAPP}?text=${encodeURIComponent(lines.join('\n'))}`, '_blank', 'noopener,noreferrer');
+      say('Se abrió WhatsApp. Verifica el mensaje y envíalo para completar tu solicitud.', 'ok');
+      form.reset();
+      setBusy(false);
+      return;
+    }
 
-      // =========================================================================
-      // ACCIÓN 1: LÓGICA DE REDIRECCIÓN A WHATSAPP
-      // =========================================================================
-      if (currentAction === 'whatsapp') {
-        const lines = [
-          'Nuevo contacto desde la web (Acute)',
-          `Nombre: ${payload.name || '-'}`,
-          `Email: ${payload.email || '-'}`,
-          `Tipo de software: ${payload.softwareType || '-'}`,
-          payload.phone ? `Teléfono cliente: ${payload.phone}` : '',
-          'Mensaje:',
-          payload.message || '-'
-        ].filter(Boolean);
+    // 2) Envío por correo (FormSubmit)
+    say('Enviando solicitud por correo...', 'plain');
+    const formData = new FormData();
+    formData.append('Nombre del Cliente', payload.name);
+    formData.append('Email de Contacto', payload.email);
+    formData.append('Teléfono', payload.phone || 'No especificado');
+    formData.append('Tipo de Proyecto', payload.softwareType);
+    formData.append('Mensaje de Cotización', payload.message);
+    formData.append('_subject', `Nueva cotización web - ${payload.name}`);
+    formData.append('_captcha', 'false');
 
-        const ownerPhone = OWNER_WHATSAPP_NUMBER.replace(/\D/g, '');
-        const text = encodeURIComponent(lines.join('\n'));
-        const waUrl = `https://wa.me/${ownerPhone}?text=${text}`;
-
-        console.log('[FormDispatch] Abriendo WhatsApp en pestaña externa.');
-        status.textContent = 'Abriendo WhatsApp...';
-        window.open(waUrl, '_blank', 'noopener,noreferrer');
-
-        setTimeout(() => {
-          status.textContent = 'Se abrió WhatsApp. Comprueba que el mensaje esté listo para enviar.';
-          btnWhatsApp?.removeAttribute('disabled');
-          btnEmail?.removeAttribute('disabled');
-          form.reset();
-        }, 1200);
-
-      // =========================================================================
-      // ACCIÓN 2: LÓGICA DE ENVÍO POR CORREO (VÍA FORMSUBMIT AJAX)
-      // =========================================================================
-      } else if (currentAction === 'email') {
-        status.textContent = 'Enviando tu cotización por correo...';
-        console.log('[FormDispatch] Ejecutando petición HTTP POST hacia FormSubmit...');
-
-        const formData = new FormData();
-        formData.append('Nombre del Cliente', payload.name);
-        formData.append('Email de Contacto', payload.email);
-        formData.append('Teléfono', payload.phone || 'No especificado');
-        formData.append('Tipo de Proyecto', payload.softwareType);
-        formData.append('Mensaje de Cotización', payload.message);
-        
-        formData.append('_subject', `Nueva Cotización Web - ${payload.name}`);
-        formData.append('_captcha', 'false');
-
-        try {
-          const response = await fetch(`https://formsubmit.co/ajax/${OWNER_EMAIL_ADDRESS}`, {
-            method: 'POST',
-            body: formData,
-            headers: {
-              'Accept': 'application/json'
-            }
-          });
-
-          if (response.ok) {
-            console.log('[FormSuccess] ¡Correo procesado y enviado con éxito!');
-            status.innerHTML = '<span class="text-emerald-400 font-medium">¡Cotización enviada con éxito! Nos comunicaremos contigo pronto.</span>';
-            form.reset();
-          } else {
-            throw new Error('Error en la respuesta del servidor de correos.');
-          }
-        } catch (error) {
-          console.error('[FormError] Falla en la petición fetch de correo:', error);
-          status.innerHTML = '<span class="text-rose-400">Hubo un problema al enviar el correo, pero tus datos ya se guardaron en nuestro sistema. ¡Te contactaremos!</span>';
-        } finally {
-          btnWhatsApp?.removeAttribute('disabled');
-          btnEmail?.removeAttribute('disabled');
-          console.log('[FormUI] Botones restaurados.');
-        }
-      }
-    });
-  </script>
-</section>
+    try {
+      const res = await fetch(`https://formsubmit.co/ajax/${OWNER_EMAIL}`, {
+        method: 'POST',
+        body: formData,
+        headers: { Accept: 'application/json' }
+      });
+      if (!res.ok) throw new Error('correo');
+      say('Solicitud recibida. Nos pondremos en contacto contigo a la brevedad.', 'ok');
+      form.reset();
+    } catch {
+      say('No fue posible enviar el correo, pero tus datos quedaron registrados. Nos pondremos en contacto contigo.', 'err');
+    } finally {
+      setBusy(false);
+    }
+  });
+</script>

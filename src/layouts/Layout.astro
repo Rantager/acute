@@ -2,35 +2,36 @@
 import '../styles/global.css';
 import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
+import { SITE, waLink, WHATSAPP_ICON_PATH } from '../lib/site';
 
-const { title, description, image } = Astro.props;
-const siteUrl = 'https://www.acute.mx';
+const { title, description, image, noindex = false } = Astro.props;
+const siteUrl = SITE.url;
 
 const canonicalUrl = new URL(Astro.url.pathname, siteUrl);
-const pageTitle = title ? `Acute | ${title}` : 'Acute | Desarrollo Web y Sistemas en Colima y Tecomán';
-const pageDescription = description ?? 'Agencia de software en Colima. Diseñamos y desarrollamos aplicaciones web, páginas interactivas y sistemas escalables en Colima y Tecomán.';
+const defaultTitle = 'Acute | Desarrollo de software a la medida en Colima y todo México';
+const pageTitle = title ? (title.includes('Acute') ? title : `Acute | ${title}`) : defaultTitle;
+const pageDescription =
+  description ??
+  'Desarrollamos sistemas, sitios web y aplicaciones a la medida. Con sede en Colima, atendemos a negocios de Colima, Tecomán y todo México, de forma remota y con avances semanales.';
 const pageImage = image ?? `${siteUrl}/img/acute-logo.png`;
 
 const localBusinessSchema = {
   '@context': 'https://schema.org',
   '@type': ['LocalBusiness', 'ProfessionalService'],
   '@id': `${siteUrl}/#localbusiness`,
-  name: 'Acute',
+  name: SITE.name,
   url: siteUrl,
   image: `${siteUrl}/img/acute-logo.png`,
-  description: 'Agencia de desarrollo de software y páginas web en Colima y Tecomán, México.',
-  email: 'acutewebdesign7@gmail.com',
-  telephone: '+52 313 106 8471',
+  description: 'Agencia de desarrollo de software y páginas web con base en Colima, México. Atiende a negocios de todo el país.',
+  email: SITE.email,
+  telephone: SITE.phoneTel,
   address: {
     '@type': 'PostalAddress',
     addressLocality: 'Colima',
     addressRegion: 'Colima',
     addressCountry: 'MX'
   },
-  areaServed: [
-    { '@type': 'City', name: 'Colima' },
-    { '@type': 'City', name: 'Tecomán' }
-  ],
+  areaServed: { '@type': 'Country', name: 'México' },
   makesOffer: {
     '@type': 'Offer',
     itemOffered: {
@@ -41,27 +42,37 @@ const localBusinessSchema = {
 };
 ---
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#0f172a" />
+    <meta name="theme-color" content="#f1f5f9" />
     <meta name="description" content={pageDescription} />
-    <meta name="robots" content="index, follow" />
+    <meta name="robots" content={noindex ? 'noindex, nofollow' : 'index, follow'} />
 
-    <!-- Enlace Canónico esencial para SEO -->
+    <!-- Tema: claro por defecto; si la persona eligió oscuro, se aplica antes de pintar para evitar destellos -->
+    <script is:inline>
+      (function () {
+        try {
+          var t = localStorage.getItem('acute-theme');
+          document.documentElement.setAttribute('data-theme', t === 'dark' ? 'dark' : 'light');
+        } catch (e) {}
+      })();
+    </script>
+
     <link rel="canonical" href={canonicalUrl} />
 
     <title>{pageTitle}</title>
 
-    <!-- CORREGIDO: Cambiado type a image/png y añadida la ruta /img/ para que Google encuentre tu logo -->
     <link rel="icon" type="image/png" href="/img/acute-logo.png" />
-    
+
     <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin="anonymous" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Sans:wght@400;500;600;700&display=swap"
+    />
 
-    <!-- Open Graph / Redes Sociales (Cambiado a es_MX) -->
     <meta property="og:locale" content="es_MX" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={pageTitle} />
@@ -73,27 +84,40 @@ const localBusinessSchema = {
 
     <script type="application/ld+json" set:html={JSON.stringify(localBusinessSchema)}></script>
 
-    <!-- Twitter Cards -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={pageTitle} />
     <meta name="twitter:description" content={pageDescription} />
     <meta name="twitter:image" content={pageImage} />
   </head>
-  <body class="min-h-screen bg-slate-950 text-slate-100 antialiased flex flex-col">
+  <body class="flex min-h-screen flex-col bg-page font-sans text-ink antialiased">
+    <a href="#contenido" class="skip-link">Saltar al contenido</a>
+
     <Navbar companyName="Acute" />
-    
-    <main class="flex-1">
+
+    <main id="contenido" tabindex="-1" class="flex-1 focus:outline-none">
       <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
         <slot />
       </div>
     </main>
-    
-    <Footer 
-      companyName="Acute"
-      companyDescription="Transformamos ideas en soluciones de software escalables y de alta calidad."
-      email="acutewebdesign7@gmail.com"
-      phone="+52 (313) 106 8471"
-      location="Colima, México"
+
+    <Footer
+      companyName={SITE.name}
+      companyDescription="Desarrollamos sistemas, sitios web y aplicaciones a la medida. Con sede en Colima, atendemos a negocios de todo México."
+      email={SITE.email}
+      phone={SITE.phoneDisplay}
+      location={SITE.location}
     />
+
+    <!-- WhatsApp: acceso directo visible en todo momento -->
+    <a
+      href={waLink()}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="wa-float"
+      aria-label="Contactar por WhatsApp (se abre en una pestaña nueva)"
+    >
+      <svg class="h-7 w-7 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d={WHATSAPP_ICON_PATH}></path></svg>
+      <span class="hidden sm:inline">WhatsApp</span>
+    </a>
   </body>
 </html>
