@@ -1,106 +1,239 @@
 ---
 const services = [
   {
-    title: 'Desarrollo Web',
-    description: 'Aplicaciones web escalables, responsivas y de alto rendimiento. Desde plataformas corporativas hasta sistemas SaaS complejos con arquitectura modular.',
-    svgPath: 'M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9',
-    tags: ['React', 'Vue', 'Astro', 'TypeScript']
+    id: 'sistemas',
+    short: 'Sistemas de gestión',
+    title: 'Sistemas de gestión a la medida',
+    description: 'Desarrollamos sistemas para controlar inventario, ventas, pedidos, citas o clientes, diseñados a partir de los procesos reales de tu negocio.',
+    tags: ['Paneles de control', 'Reportes', 'Usuarios y permisos'],
+    scenario: 'Una cafetería con una sucursal que hoy lleva el inventario en cuadernos. Este es el sistema que usaría su dueña: ve las ventas del día, cobra desde cualquier computadora o celular y recibe avisos cuando algo se está acabando.',
+    tasks: [
+      { key: 'venta', label: 'Cobra una venta en «Nueva venta»' },
+      { key: 'resumen', label: 'Abre «Resumen» y mira cómo cambió el día' },
+      { key: 'restock', label: 'Reabastece un producto con stock bajo' }
+    ],
+    includes: ['Usuarios con permisos por función', 'Reportes de ventas y existencias', 'Historial de cada operación', 'Acceso desde computadora y celular'],
+    wide: true
   },
   {
-    title: 'Aplicaciones Móviles',
-    description: 'Apps nativas e híbridas con experiencia fluida. Sincronización de datos en tiempo real, enfoque offline-first y UX optimizada para iOS y Android.',
-    svgPath: 'M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z',
-    tags: ['React Native', 'Flutter', 'Swift', 'Kotlin']
+    id: 'sitios',
+    short: 'Sitios web',
+    title: 'Sitios web profesionales',
+    description: 'Sitios optimizados para aparecer en Google, con diseño adaptable a cualquier pantalla y canales de contacto directos con tu negocio.',
+    tags: ['Diseño', 'Google (SEO)', 'Formularios'],
+    scenario: 'Una panadería que recibía pedidos en mensajes sueltos. Con su sitio, el cliente elige lo que quiere y el pedido llega ordenado a su WhatsApp. Además aparece cuando alguien busca «pan artesanal» en Google.',
+    tasks: [
+      { key: 'agregar', label: 'Agrega productos al pedido' },
+      { key: 'celular', label: 'Cambia la vista a «Celular»' },
+      { key: 'enviar', label: 'Envía el pedido por WhatsApp' }
+    ],
+    includes: ['Diseño adaptable a celular y computadora', 'Optimización para buscadores (SEO)', 'Formularios y contacto por WhatsApp', 'Velocidad de carga cuidada']
   },
   {
-    title: 'Sistemas a la Medida',
-    description: 'Soluciones empresariales personalizadas. APIs robustas, microservicios bien estructurados, bases de datos optimizadas y pipelines de CI/CD.',
-    svgPath: 'M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065zM12 15a3 3 0 100-6 3 3 0 000 6z',
-    tags: ['Node.js', 'PostgreSQL', 'AWS', 'Docker']
+    id: 'apps',
+    short: 'Aplicaciones móviles',
+    title: 'Aplicaciones móviles',
+    description: 'Aplicaciones para iPhone y Android que permiten a tu equipo o a tus clientes consultar y registrar información desde cualquier lugar.',
+    tags: ['iPhone', 'Android', 'Sin internet'],
+    scenario: 'Un negocio con reparto a domicilio. El repartidor usa una app en su celular y la dueña ve en su panel, al momento, qué se entregó y qué sigue pendiente, incluso si el repartidor se queda sin señal.',
+    tasks: [
+      { key: 'ruta', label: 'Abre un pedido e inicia la ruta' },
+      { key: 'offline', label: 'Pon el teléfono «Sin conexión» y avanza un pedido' },
+      { key: 'sync', label: 'Vuelve a conectar y mira el panel' }
+    ],
+    includes: ['Disponibles en iPhone y Android', 'Sincronización con tu sistema', 'Operación con conexión limitada', 'Notificaciones a los usuarios']
   },
   {
-    title: 'Migración de Sistemas',
-    description: 'Modernización de infraestructura obsoleta. Extraemos, sanitizamos y mudamos bases de datos masivas o archivos Excel hacia la nube de manera segura.',
-    svgPath: 'M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7V4m0 0L8 8m4-4l4 4',
-    tags: ['ETL Pipelines', 'Cloud Migration', 'SQL/NoSQL', 'Backups']
+    id: 'excel',
+    short: 'Migración de Excel',
+    title: 'Migración de Excel a un sistema',
+    description: 'Trasladamos la información que hoy administras en hojas de cálculo a un sistema centralizado, depurada y con respaldos.',
+    tags: ['Excel', 'Nube', 'Respaldos'],
+    scenario: 'Un negocio que guarda a sus clientes en un archivo de Excel con nombres repetidos, teléfonos incompletos y fechas de todo tipo. Aquí se ve cómo ese archivo se limpia y se convierte en un sistema donde encontrar a un cliente toma segundos.',
+    tasks: [
+      { key: 'problema', label: 'Toca un problema para ver dónde está' },
+      { key: 'importar', label: 'Pulsa «Importar y depurar»' },
+      { key: 'busqueda', label: 'Busca un cliente en el sistema' }
+    ],
+    includes: ['Depuración de duplicados y formatos', 'Carga validada de la información', 'Respaldos automáticos', 'Búsqueda y reportes inmediatos'],
+    wide: true
   },
   {
-    title: 'Integración de APIs',
-    description: 'Conectividad avanzada entre plataformas. Desarrollamos puentes automatizados para que tus herramientas (facturación, CRM, bancos) hablen el mismo idioma.',
-    svgPath: 'M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4',
-    tags: ['REST & GraphQL', 'Webhooks', 'Stripe / Openpay', 'Supabase']
+    id: 'integraciones',
+    short: 'Integraciones',
+    title: 'Integración de herramientas',
+    description: 'Conectamos facturación, pagos, CRM y mensajería para que la información fluya entre sistemas sin captura duplicada.',
+    tags: ['Facturación', 'Pagos en línea', 'WhatsApp'],
+    scenario: 'Cuando alguien compra en la tienda en línea, normalmente una persona tiene que cobrar, facturar, descontar el inventario y avisar al cliente, cada cosa por separado. Aquí todo ocurre solo; apaga una integración para ver qué tendrías que hacer a mano.',
+    tasks: [
+      { key: 'simular', label: 'Simula una venta' },
+      { key: 'apagar', label: 'Apaga una integración y simula otra vez' }
+    ],
+    includes: ['Facturación electrónica', 'Pasarelas de pago en línea', 'Notificaciones por WhatsApp o correo', 'Sincronización de inventario'],
+    wide: true
   },
   {
-    title: 'Consultoría & Auditoría',
-    description: 'Diagnóstico profundo de software. Evaluamos la arquitectura, rendimiento de consultas pesadas, ciberseguridad corporativa y control de deuda técnica.',
-    svgPath: 'M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z',
-    tags: ['Code Review', 'Query Optimization', 'Security Logs', 'BI Dashboards']
+    id: 'revision',
+    short: 'Revisión de sistemas',
+    title: 'Revisión y auditoría de sistemas',
+    description: 'Evaluamos el rendimiento, la seguridad y el orden de un sistema existente, y entregamos un informe con prioridades y recomendaciones.',
+    tags: ['Velocidad', 'Seguridad'],
+    scenario: 'Una distribuidora cuyo sistema se volvió lento y le preocupa su seguridad. Esto es lo que recibe después de una revisión: un informe claro con qué arreglar primero y cuánto mejora el sistema al corregirlo.',
+    tasks: [
+      { key: 'filtrar', label: 'Filtra los hallazgos de prioridad «Alta»' },
+      { key: 'aplicar', label: 'Marca una recomendación como aplicada' },
+      { key: 'meta', label: 'Lleva la puntuación a 85 o más' }
+    ],
+    includes: ['Diagnóstico de rendimiento', 'Revisión de accesos y seguridad', 'Informe priorizado de hallazgos', 'Plan de corrección']
   }
 ];
 
 const serviceSchema = {
   '@context': 'https://schema.org',
   '@type': 'Service',
-  name: 'Servicios de desarrollo de software y páginas web de Acute',
+  name: 'Servicios de desarrollo de software y sitios web de Acute',
   provider: {
     '@type': 'LocalBusiness',
     name: 'Acute',
-    areaServed: ['Colima', 'Tecomán']
+    address: { '@type': 'PostalAddress', addressLocality: 'Colima', addressCountry: 'MX' }
   },
   serviceType: services.map((service) => service.title),
-  description: 'Agencia de software en Colima y Tecomán que ofrece desarrollo web, aplicaciones móviles, sistemas empresariales y consultoría tecnológica.',
-  areaServed: ['Colima', 'Tecomán']
+  description: 'Agencia de software con sede en Colima que ofrece sistemas de gestión a la medida, sitios web, aplicaciones móviles e integraciones para negocios de Colima, Tecomán y todo México.',
+  areaServed: [{ '@type': 'Country', name: 'México' }, { '@type': 'City', name: 'Colima' }, { '@type': 'City', name: 'Tecomán' }]
 };
 ---
 
-<section id="servicios" class="scroll-mt-20">
-  <div class="flex items-baseline justify-between gap-6">
-    <div>
-      <p class="text-sm uppercase tracking-[0.3em] text-blue-500">Servicios</p>
-      <h2 class="mt-3 text-3xl font-bold text-white sm:text-4xl">
-        Soluciones completas de software a medida.
-      </h2>
-      <!-- OPTIMIZACIÓN SEO LOCAL: Inyectamos el contexto regional sin romper la maquetación -->
-      <p class="mt-4 max-w-2xl text-slate-400 leading-relaxed">
-        Combinamos diseño de arquitectura, ingeniería de código y optimización lógica en <strong class="text-slate-200">Colima y Tecomán</strong> para crear productos digitales que escalan con tu negocio.
-      </p>
-    </div>
+<section aria-labelledby="servicios-titulo" id="explorar" data-services>
+  <div class="max-w-3xl" data-intro>
+    <h1 id="servicios-titulo" class="text-balance text-4xl font-bold text-ink sm:text-5xl">Servicios de desarrollo de software</h1>
+    <p class="mt-4 text-lg leading-relaxed text-ink-2">
+      Desarrollamos soluciones a la medida para negocios en <strong class="text-ink">Colima, Tecomán</strong> y todo México. Elige un servicio para abrir un ejemplo interactivo de cómo funciona.
+    </p>
   </div>
-  
-  <div class="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-    {services.map((service) => (
-      <article class="rounded-3xl border border-slate-800/70 bg-slate-900/40 p-8 shadow-md hover:border-slate-700 hover:bg-slate-900/60 transition-all duration-300 flex flex-col justify-between">
+
+  <!-- Vista 1: tarjetas -->
+  <div class="mt-10 grid gap-4 md:grid-cols-3" data-grid>
+    {services.map((s) => (
+      <article class:list={['glass group relative flex flex-col justify-between p-6 transition-transform duration-200 hover:-translate-y-0.5', s.wide && 'md:col-span-2']}>
         <div>
-          <div class="w-12 h-12 rounded-xl bg-blue-500/10 flex items-center justify-center text-blue-400 mb-6">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d={service.svgPath}></path>
-            </svg>
-          </div>
-          <h3 class="text-xl font-bold text-white">{service.title}</h3>
-          <p class="mt-3 text-slate-400 text-sm leading-relaxed">{service.description}</p>
+          <h2 class="text-xl font-bold text-ink">{s.title}</h2>
+          <p class="mt-2 text-base leading-relaxed text-ink-2">{s.description}</p>
         </div>
-        
-        <div class="mt-6 flex flex-wrap gap-2">
-          {service.tags.map((tag) => (
-            <span class="rounded-full border border-slate-800 bg-slate-900/60 px-3 py-1 text-xs font-medium text-slate-300">
-              {tag}
-            </span>
-          ))}
+        <div class="mt-5 flex flex-wrap items-end justify-between gap-3">
+          <ul class="flex flex-wrap gap-2">
+            {s.tags.map((tag) => (
+              <li class="rounded-lg border border-line/20 bg-ink/5 px-3 py-1 text-sm font-medium text-ink">{tag}</li>
+            ))}
+          </ul>
+          <button
+            type="button"
+            data-open={s.id}
+            aria-expanded="false"
+            aria-controls={`panel-${s.id}`}
+            class="inline-flex items-center gap-1.5 font-semibold text-accent underline underline-offset-4 after:absolute after:inset-0 after:content-[''] group-hover:no-underline"
+          >
+            Ver ejemplo interactivo<span class="visually-hidden">: {s.title}</span>
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path></svg>
+          </button>
         </div>
       </article>
     ))}
+  </div>
+
+  <!-- Vista 2: el ejemplo toma el protagonismo -->
+  <div data-detail class="mt-8" hidden>
+    <div class="space-y-3">
+      <button type="button" class="btn btn-ghost !min-h-[44px] !py-2" data-close>
+        <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"></path></svg>
+        Todos los servicios
+      </button>
+      <nav aria-label="Cambiar de servicio" class="-mx-4 overflow-x-auto px-4 pb-1 sm:mx-0 sm:px-0">
+        <ul class="flex min-w-max gap-2">
+          {services.map((s) => (
+            <li>
+              <button
+                type="button"
+                data-switch={s.id}
+                aria-current="false"
+                class="min-h-[44px] whitespace-nowrap rounded-xl border-2 border-line/20 bg-ink/5 px-4 py-2 text-base font-semibold text-ink transition-colors duration-200 hover:bg-ink/10 aria-[current=true]:border-transparent aria-[current=true]:bg-accent-solid aria-[current=true]:text-accent-on"
+              >
+                {s.short}
+              </button>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </div>
+
+    <div class="mt-10">
+      {services.map((s) => (
+        <article id={`panel-${s.id}`} data-svc data-id={s.id} aria-labelledby={`h-${s.id}`}>
+          <!-- 1. Qué es -->
+          <div class="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+            <div class="max-w-3xl">
+              <h2 id={`h-${s.id}`} tabindex="-1" class="text-balance text-3xl font-bold text-ink focus:outline-none sm:text-4xl">{s.title}</h2>
+              <p class="mt-3 text-lg leading-relaxed text-ink-2">{s.description}</p>
+            </div>
+            <a href="/cotizar" class="btn btn-primary shrink-0 self-start lg:self-auto">Cotizar este servicio</a>
+          </div>
+
+          <!-- 2. Escenario y pasos para probar -->
+          <div class="glass mt-8 grid gap-6 p-6 lg:grid-cols-[1.3fr_1fr] lg:p-8">
+            <div>
+              <h3 class="text-lg font-bold text-ink">El escenario</h3>
+              <p class="mt-2 text-base leading-relaxed text-ink-2">{s.scenario}</p>
+            </div>
+            <div>
+              <h3 class="text-lg font-bold text-ink">Pruébalo tú mismo</h3>
+              <ol class="mt-2 space-y-2">
+                {s.tasks.map((t, i) => (
+                  <li class="flex items-start gap-3" data-task={t.key}>
+                    <span class="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full border-2 border-line/30 text-sm font-bold text-ink" data-task-badge aria-hidden="true">{i + 1}</span>
+                    <span class="text-base text-ink-2">{t.label}<span class="visually-hidden" data-task-done hidden> (completado)</span></span>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </div>
+
+          <!-- 3. El ejemplo, grande -->
+          <div class="mt-8" data-demo={s.id}></div>
+
+          <!-- 4. Qué incluye -->
+          <h3 class="mt-12 text-2xl font-bold text-ink">Qué incluye este servicio</h3>
+          <ul class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {s.includes.map((item) => (
+              <li class="glass flex items-start gap-3 p-4">
+                <svg class="mt-0.5 h-5 w-5 shrink-0 text-accent" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>
+                <span class="text-base font-medium text-ink">{item}</span>
+              </li>
+            ))}
+          </ul>
+
+          <!-- 5. Cierre -->
+          <div class="glass mt-8 flex flex-col items-start justify-between gap-4 p-6 md:flex-row md:items-center md:p-8">
+            <p class="max-w-xl text-lg font-semibold text-ink">¿Te serviría algo así en tu negocio? Cuéntanos cómo trabajas y lo adaptamos.</p>
+            <a href="/cotizar" class="btn btn-primary shrink-0">Cotizar este servicio</a>
+          </div>
+        </article>
+      ))}
+    </div>
   </div>
 </section>
 
 <script type="application/ld+json" set:html={JSON.stringify(serviceSchema)}></script>
 
-<!-- SECCIÓN DE AUDITORÍA TÉCNICA -->
-<section class="mt-24 rounded-[2rem] border border-slate-800/40 bg-slate-950/40 p-8 lg:p-12 flex flex-col md:flex-row items-center justify-between gap-8">
+<section class="glass mt-16 flex flex-col items-start justify-between gap-6 p-8 md:flex-row md:items-center md:p-10" aria-labelledby="auditoria">
   <div class="max-w-xl">
-    <h3 class="text-xl font-bold text-white sm:text-2xl">¿Ya tienes un sistema pero es lento o inestable?</h3>
-    <p class="mt-2 text-sm text-slate-400 leading-relaxed">También realizamos auditorías de código, optimización de consultas en bases de datos estancadas y migración de infraestructuras obsoletas hacia la nube de manera segura.</p>
+    <h2 id="auditoria" class="text-2xl font-bold text-ink">¿Ya cuentas con un sistema que presenta lentitud o fallas?</h2>
+    <p class="mt-2 text-base leading-relaxed text-ink-2">
+      Lo revisamos, identificamos qué lo está frenando y te entregamos un informe con las correcciones por orden de prioridad.
+    </p>
   </div>
-  <a href="/cotizar" class="px-6 py-3 bg-slate-900 hover:bg-slate-800 text-white rounded-xl font-medium text-sm border border-slate-800 transition-all duration-300 whitespace-nowrap">
-    Solicitar Auditoría Técnica
-  </a>
+  <a href="/cotizar" class="btn btn-primary shrink-0">Solicitar una revisión</a>
 </section>
+
+<script>
+  import { initServices } from '../../scripts/service-demos';
+  initServices();
+</script>
