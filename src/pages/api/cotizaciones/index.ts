@@ -1,10 +1,10 @@
 export const prerender = false;
 
 import type { APIRoute } from 'astro';
-import { supabase } from '../../../lib/supabase';
+import type { SupabaseClient } from '@supabase/supabase-js';
 
-async function generateNextFolio(): Promise<string> {
-  const year = 2026;
+async function generateNextFolio(supabase: SupabaseClient): Promise<string> {
+  const year = new Date().getFullYear();
   const prefix = `COT-${year}-`;
 
   const { data, error } = await supabase
@@ -33,7 +33,8 @@ async function generateNextFolio(): Promise<string> {
 }
 
 // GET: Consultar cotizaciones de un cliente (?cliente_id=...)
-export const GET: APIRoute = async ({ request }) => {
+export const GET: APIRoute = async ({ request, locals }) => {
+  const supabase = locals.admin.db;
   const url = new URL(request.url);
   const clienteId = url.searchParams.get('cliente_id');
 
@@ -49,15 +50,16 @@ export const GET: APIRoute = async ({ request }) => {
 
   if (error) {
     console.error('[GET Cotizaciones Error]:', error.message);
-    return new Response(JSON.stringify({ error: error.message }), { status: 500 });
+    return new Response(JSON.stringify({ error: 'No se pudo completar la operación.' }), { status: 500 });
   }
 
   return new Response(JSON.stringify({ success: true, data }), { status: 200 });
 };
 
 // POST: Crear una nueva cotización amarrada al cliente
-export const POST: APIRoute = async ({ request }) => {
+export const POST: APIRoute = async ({ request, locals }) => {
   try {
+    const supabase = locals.admin.db;
     const body = await request.json();
     const {
       cliente_id,
@@ -77,7 +79,7 @@ export const POST: APIRoute = async ({ request }) => {
       return new Response(JSON.stringify({ error: 'Faltan campos requeridos.' }), { status: 400 });
     }
 
-    const folio = await generateNextFolio();
+    const folio = await generateNextFolio(supabase);
 
     const { data, error } = await supabase
       .from('cotizaciones_proyectos')
@@ -100,7 +102,7 @@ export const POST: APIRoute = async ({ request }) => {
 
     if (error) {
       console.error('[POST Cotizacion Error]:', error.message);
-      return new Response(JSON.stringify({ error: error.message }), { status: 500 });
+      return new Response(JSON.stringify({ error: 'No se pudo completar la operación.' }), { status: 500 });
     }
 
     return new Response(JSON.stringify({ success: true, data }), { status: 200 });
@@ -111,8 +113,9 @@ export const POST: APIRoute = async ({ request }) => {
 };
 
 // PUT: Editar cambios de la cotización
-export const PUT: APIRoute = async ({ request }) => {
+export const PUT: APIRoute = async ({ request, locals }) => {
   try {
+    const supabase = locals.admin.db;
     const body = await request.json();
     const {
       id,
@@ -152,7 +155,7 @@ export const PUT: APIRoute = async ({ request }) => {
 
     if (error) {
       console.error('[PUT Cotizacion Error]:', error.message);
-      return new Response(JSON.stringify({ error: error.message }), { status: 500 });
+      return new Response(JSON.stringify({ error: 'No se pudo completar la operación.' }), { status: 500 });
     }
 
     return new Response(JSON.stringify({ success: true, data }), { status: 200 });
@@ -163,7 +166,8 @@ export const PUT: APIRoute = async ({ request }) => {
 };
 
 // DELETE: Eliminar cotización de la base de datos (?id=...)
-export const DELETE: APIRoute = async ({ request }) => {
+export const DELETE: APIRoute = async ({ request, locals }) => {
+  const supabase = locals.admin.db;
   const url = new URL(request.url);
   const id = url.searchParams.get('id');
 
@@ -178,7 +182,7 @@ export const DELETE: APIRoute = async ({ request }) => {
 
   if (error) {
     console.error('[DELETE Cotizacion Error]:', error.message);
-    return new Response(JSON.stringify({ error: error.message }), { status: 500 });
+    return new Response(JSON.stringify({ error: 'No se pudo completar la operación.' }), { status: 500 });
   }
 
   return new Response(JSON.stringify({ success: true }), { status: 200 });

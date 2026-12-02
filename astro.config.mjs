@@ -21,7 +21,7 @@ import sitemap from '@astrojs/sitemap';
 // https://astro.build/config
 export default defineConfig({
   site: 'https://www.acute.mx',
-  integrations: [tailwind(), react(), sitemap()],
+  integrations: [tailwind(), react(), sitemap({ filter: (page) => !/\/(admin|api)(\/|$)/.test(page) })],
   output: 'static',
   adapter: vercel(),
 

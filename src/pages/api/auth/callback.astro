@@ -22,49 +22,60 @@ export const prerender = false;
   <script>
     import { supabase } from '../../../lib/supabase';
 
+    // Envía los tokens al servidor, que los verifica y crea la sesión en cookies HttpOnly.
+    async function crearSesionEnServidor(session) {
+      const res = await fetch('/api/auth/session', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          access_token: session.access_token,
+          refresh_token: session.refresh_token
+        })
+      });
+      // Los tokens ya no deben quedarse en el navegador (localStorage).
+      await supabase.auth.signOut({ scope: 'local' });
+      return res;
+    }
+
     async function procesarSesionCliente() {
       try {
         const url = new URL(window.location.href);
         const code = url.searchParams.get('code');
         const oauthError = url.searchParams.get('error');
-        const errorDesc = url.searchParams.get('error_description');
 
         if (oauthError) {
-          console.error("Error de OAuth:", oauthError, errorDesc);
           window.location.href = '/admin/login?error=error_auth';
           return;
         }
 
+        let session = null;
         if (code) {
-          // Intercambiar el código por sesión en el cliente (donde reside el code_verifier en localStorage)
           const { data, error } = await supabase.auth.exchangeCodeForSession(code);
           if (error) {
-            console.error("Error al intercambiar código por sesión:", error);
             window.location.href = '/admin/login?error=error_auth';
             return;
           }
-
-          if (data?.session?.user?.email) {
-            const emailReal = data.session.user.email.trim().toLowerCase();
-            // Inyectamos la cookie de forma limpia con el email real de Google para el guardián de index.astro
-            document.cookie = "acute_admin_session=" + encodeURIComponent(emailReal) + "; path=/; max-age=" + (60*60*24) + "; SameSite=Lax; Secure";
-            window.location.href = '/admin?tab=mensajes';
-            return;
-          }
+          session = data?.session ?? null;
+        } else {
+          const { data } = await supabase.auth.getSession();
+          session = data?.session ?? null;
         }
 
-        // Fallback: Si no hay código pero sí hay sesión ya activa
-        const { data: { session } } = await supabase.auth.getSession();
-        if (session?.user?.email) {
-          const emailReal = session.user.email.trim().toLowerCase();
-          document.cookie = "acute_admin_session=" + encodeURIComponent(emailReal) + "; path=/; max-age=" + (60*60*24) + "; SameSite=Lax; Secure";
+        if (!session) {
+          window.location.href = '/admin/login?error=error_auth';
+          return;
+        }
+
+        const res = await crearSesionEnServidor(session);
+        if (res.ok) {
           window.location.href = '/admin?tab=mensajes';
+        } else if (res.status === 403) {
+          window.location.href = '/admin/login?error=no_autorizado';
         } else {
-          console.warn("No se encontró código ni sesión activa.");
           window.location.href = '/admin/login?error=error_auth';
         }
       } catch (err) {
-        console.error("Error crítico en callback:", err);
+        console.error('Error en el callback de autenticación:', err);
         window.location.href = '/admin/login?error=error_auth';
       }
     }

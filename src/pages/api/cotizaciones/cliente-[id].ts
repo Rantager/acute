@@ -1,10 +1,10 @@
 export const prerender = false;
 
 import type { APIRoute } from 'astro';
-import { supabase } from '../../../lib/supabase';
 
-export const GET: APIRoute = async ({ params }) => {
+export const GET: APIRoute = async ({ params, locals }) => {
   try {
+    const supabase = locals.admin.db;
     const { id } = params;
 
     if (!id) {
@@ -19,7 +19,7 @@ export const GET: APIRoute = async ({ params }) => {
 
     if (error) {
       console.error('[GET Cliente Cotizaciones Error]:', error.message);
-      return new Response(JSON.stringify({ error: error.message }), { status: 500 });
+      return new Response(JSON.stringify({ error: 'No se pudo completar la operación.' }), { status: 500 });
     }
 
     return new Response(JSON.stringify({ success: true, data }), { status: 200 });

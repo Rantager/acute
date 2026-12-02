@@ -1,7 +1,8 @@
 ---
 export const prerender = false; // Ejecución 100% en el servidor para leer datos reales
 
-import { supabase } from '../../lib/supabase';
+// El middleware ya validó la sesión; usamos el cliente del usuario autenticado.
+const supabase = Astro.locals.admin.db;
 
 // Estructura de mensajes para TypeScript
 interface Mensaje {
@@ -181,7 +182,7 @@ const mensajes = (dbMensajes || []) as Mensaje[];
         button.textContent = 'Procesando...';
 
         try {
-          const response = await fetch('/api/mensajes-status', {
+          const response = await fetch('/api/mensajes-contacto', {
             method: 'PATCH',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ id, leido: true })
@@ -207,7 +208,7 @@ const mensajes = (dbMensajes || []) as Mensaje[];
         button.textContent = 'Eliminando...';
 
         try {
-          const response = await fetch('/api/mensajes-status', {
+          const response = await fetch('/api/mensajes-contacto', {
             method: 'DELETE',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ id })

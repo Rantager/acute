@@ -1,5 +1,5 @@
 ---
-import { supabase } from '../../lib/supabase';
+const supabase = Astro.locals.admin.db;
 import ContenedorCotizaciones from './cotizaciones/ContenedorCotizaciones';
 
 // Consultamos la tabla de clientes reales en lugar de los mensajes

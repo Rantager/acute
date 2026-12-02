@@ -1,6 +1,6 @@
 ---
 // src/components/admin/TabMensajes.astro
-import { supabase } from '../../lib/supabase';
+const supabase = Astro.locals.admin.db;
 
 // Traemos los mensajes ordenados cronológicamente (más recientes arriba)
 const { data: mensajes, error } = await supabase
