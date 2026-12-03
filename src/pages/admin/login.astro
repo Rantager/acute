@@ -13,23 +13,71 @@ if (url.searchParams.get("error") === "no_autorizado") {
 ---
 
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Acute | Control</title>
+  <!-- Mismo tema que el sitio público: claro por defecto y se recuerda en este navegador -->
+  <script is:inline>
+    try {
+      document.documentElement.setAttribute('data-theme', localStorage.getItem('acute-theme') === 'dark' ? 'dark' : 'light');
+    } catch (e) {}
+  </script>
   <link rel="icon" type="image/svg+xml" href="/img/acute-logo.png" />
+  <style is:global>
+    html[data-theme='dark'] { color-scheme: dark; }
+    html[data-theme='light'] { color-scheme: light; }
+    html[data-theme='dark'] .icon-moon, html[data-theme='light'] .icon-sun { display: none; }
+
+    /* Tema claro: mismo diseño, solo cambian los colores */
+    html[data-theme='light'] body.admin-login,
+    html[data-theme='light'] .admin-login .login-acceso { background: #f1f5f9; color: #0f172a; }
+    html[data-theme='light'] .admin-login .login-lado { background: linear-gradient(to bottom right, #ffffff, #eff6ff, #e0e7ff); border-color: #e2e8f0; }
+    html[data-theme='light'] .admin-login .logo-img { filter: invert(1); }
+    html[data-theme='light'] .admin-login .text-white { color: #0f172a; }
+    html[data-theme='light'] .admin-login .text-slate-300 { color: #334155; }
+    html[data-theme='light'] .admin-login .text-slate-400,
+    html[data-theme='light'] .admin-login .text-slate-500 { color: #475569; }
+    html[data-theme='light'] .admin-login .text-transparent { background-image: linear-gradient(to right, #1d4ed8, #0e7490, #4338ca); }
+    html[data-theme='light'] .admin-login .border-slate-900 { border-color: #e2e8f0; }
+    html[data-theme='light'] .admin-login .text-rose-300,
+    html[data-theme='light'] .admin-login .text-rose-400 { color: #be123c; }
+    html[data-theme='light'] .admin-login #btn-google-login { border: 1px solid #cbd5e1; }
+    html[data-theme='light'] .admin-login #theme-toggle { border-color: #cbd5e1; color: #0f172a; }
+  </style>
 </head>
-<body class="bg-[#0b1120] text-[#f8fafc] font-sans antialiased min-h-screen">
+<body class="admin-login bg-[#0b1120] text-[#f8fafc] font-sans antialiased min-h-screen">
+
+  <button type="button" id="theme-toggle" class="fixed right-4 top-4 z-20 flex h-11 w-11 items-center justify-center rounded-xl border border-slate-700 text-slate-200 hover:bg-slate-500/20" aria-label="Cambiar tema">
+    <svg class="icon-moon h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"></path></svg>
+    <svg class="icon-sun h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path stroke-linecap="round" d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4l1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4m11.4-11.4l1.4-1.4"></path></svg>
+  </button>
+  <script is:inline>
+    (function () {
+      var root = document.documentElement;
+      var btn = document.getElementById('theme-toggle');
+      function etiqueta() {
+        btn.setAttribute('aria-label', root.getAttribute('data-theme') === 'dark' ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro');
+      }
+      btn.addEventListener('click', function () {
+        var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        try { localStorage.setItem('acute-theme', next); } catch (e) {}
+        etiqueta();
+      });
+      etiqueta();
+    })();
+  </script>
   
   <div class="flex min-h-screen flex-col md:flex-row">
     
-    <div class="hidden md:flex md:w-1/2 bg-gradient-to-br from-[#0f172a] via-[#0b1120] to-[#1e1b4b] border-r border-slate-800/60 p-12 flex-col justify-between relative overflow-hidden">
+    <div class="login-lado hidden md:flex md:w-1/2 bg-gradient-to-br from-[#0f172a] via-[#0b1120] to-[#1e1b4b] border-r border-slate-800/60 p-12 flex-col justify-between relative overflow-hidden">
       <div class="absolute -top-40 -left-40 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl"></div>
       <div class="absolute -bottom-40 -right-40 w-96 h-96 bg-cyan-500/10 rounded-full blur-3xl"></div>
       
       <div class="flex items-center gap-3 relative z-10">
-        <img src="/img/logo.svg" alt="Acute Logo" class="h-[120px] w-[120px] object-contain" />
+        <img src="/img/logo.svg" alt="Acute Logo" class="logo-img h-[120px] w-[120px] object-contain" />
         <span class="text-xl font-bold tracking-tight text-white font-mono"></span>
       </div>
 
@@ -63,11 +111,11 @@ if (url.searchParams.get("error") === "no_autorizado") {
       </div>
     </div>
 
-    <div class="w-full md:w-1/2 flex flex-col justify-center px-6 py-12 lg:px-16 xl:px-24 bg-[#090d16]">
+    <div class="login-acceso w-full md:w-1/2 flex flex-col justify-center px-6 py-12 lg:px-16 xl:px-24 bg-[#090d16]">
       <div class="mx-auto w-full max-w-sm">
         
         <div class="md:hidden flex flex-col items-center mb-8 text-center">
-          <img src="/img/logo.svg" alt="Acute Logo" class="h-16 w-16 object-contain mb-4" />
+          <img src="/img/logo.svg" alt="Acute Logo" class="logo-img h-16 w-16 object-contain mb-4" />
           <h2 class="text-3xl font-extrabold tracking-tight text-white">Control</h2>
         </div>
 

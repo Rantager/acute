@@ -33,7 +33,10 @@ export const prerender = false;
         })
       });
       // Los tokens ya no deben quedarse en el navegador (localStorage).
-      await supabase.auth.signOut({ scope: 'local' });
+      // No usar signOut(): también anula la sesión en Supabase y el servidor la rechazaría.
+      Object.keys(localStorage)
+        .filter((key) => key.startsWith('sb-'))
+        .forEach((key) => localStorage.removeItem(key));
       return res;
     }
 
