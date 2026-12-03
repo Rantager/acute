@@ -73,11 +73,11 @@ const estatusPosibles = ['En Desarrollo', 'En Pruebas', 'Terminado'];
             data-entrega={p.fecha_entrega_estimada || 'Indefinida'}
           >
             <td>
-              <button type="button" class="text-left font-semibold text-ink hover:text-accent">{p.nombre_app}</button>
+              <button type="button" class="min-h-[32px] text-left font-semibold text-ink hover:text-accent">{p.nombre_app}</button>
               <div class="text-sm text-ink-2">{p.nombreEmpresa}</div>
             </td>
 
-            <td data-sin-detalle>
+            <td class="a-half" data-label="Estatus" data-sin-detalle>
               <form method="POST">
                 <input type="hidden" name="accion" value="cambiar_estatus" />
                 <input type="hidden" name="id" value={p.id} />
@@ -87,12 +87,12 @@ const estatusPosibles = ['En Desarrollo', 'En Pruebas', 'Terminado'];
               </form>
             </td>
 
-            <td>
+            <td class="a-half" data-label="Saldo">
               <div class:list={['font-semibold', p.esLiquidado ? 'text-ink-2' : 'text-ink']}>${p.saldo.toLocaleString('en-US')}</div>
               <div class="text-sm text-ink-2">de ${p.total.toLocaleString('en-US')}</div>
             </td>
 
-            <td data-sin-detalle>
+            <td data-label="Abono" data-sin-detalle>
               {!p.esLiquidado ? (
                 <form method="POST" class="flex items-center gap-2">
                   <input type="hidden" name="accion" value="abonar" />

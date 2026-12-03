@@ -76,13 +76,17 @@ export default function BlogInteractivo({ categorias }: Props) {
     if (e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
     irA(`?articulo=${art.slug}`);
+    // En pantallas angostas el texto queda debajo de la lista: se lleva a la persona hasta él
+    if (window.matchMedia('(max-width: 1023px)').matches) {
+      document.getElementById('articulo')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
   };
 
   return (
     <div className="flex flex-col gap-8">
 
       {/* 1. TEMAS (pestañas superiores) */}
-      <div className="flex flex-wrap gap-3 border-b border-line/10 pb-6" role="group" aria-label="Temas del blog">
+      <div className="grid grid-cols-2 gap-2 border-b border-line/10 pb-6 sm:flex sm:flex-wrap sm:gap-3" role="group" aria-label="Temas del blog">
         {categorias.map(cat => {
           const activa = cat.slug === categoriaActiva.slug;
           return (
@@ -134,7 +138,7 @@ export default function BlogInteractivo({ categorias }: Props) {
         </aside>
 
         {/* 3. ARTÍCULO: fondo sólido para que el texto largo se lea sin esfuerzo */}
-        <section className="rounded-2xl border border-line/10 bg-ink/[0.04] p-6 sm:p-8 lg:col-span-3">
+        <section id="articulo" className="scroll-mt-28 rounded-2xl border border-line/10 bg-ink/[0.04] p-6 sm:p-8 lg:col-span-3">
           <article>
             <header className="mb-6 border-b border-line/10 pb-6">
               <h2 className="mb-3 text-balance font-display text-2xl font-bold text-ink sm:text-3xl">

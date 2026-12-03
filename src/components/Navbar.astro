@@ -20,14 +20,14 @@ const isCurrent = (href: string) => (href === '/' ? path === '/' : path === href
         <img src="/img/logo.svg" alt="" class="logo-img h-10 w-auto object-contain" width="120" height="40" />
       </a>
 
-      <ul class="hidden items-center gap-1 md:flex">
+      <ul class="hidden items-center gap-1 lg:flex">
         {links.map((link) => (
           <li>
             <a
               href={link.href}
               aria-current={isCurrent(link.href) ? 'page' : undefined}
               class:list={[
-                'rounded-lg px-2 py-2 text-base font-medium transition-colors duration-200 lg:px-3',
+                'whitespace-nowrap rounded-lg px-2 py-2 text-base font-medium transition-colors duration-200 lg:px-3',
                 isCurrent(link.href) ? 'text-accent underline decoration-2 underline-offset-8' : 'text-ink-2 hover:text-ink'
               ]}
             >
@@ -48,12 +48,12 @@ const isCurrent = (href: string) => (href === '/' ? path === '/' : path === href
           </svg>
         </button>
 
-        <a href="/cotizar" class="btn btn-primary ml-2 hidden !min-h-[44px] whitespace-nowrap !py-2 md:inline-flex">Solicitar cotización</a>
+        <a href="/cotizar" class="btn btn-primary ml-2 hidden !min-h-[44px] whitespace-nowrap !py-2 lg:inline-flex">Solicitar cotización</a>
 
         <button
           id="mobile-menu-btn"
           type="button"
-          class="btn-icon md:hidden"
+          class="btn-icon lg:hidden"
           aria-label="Abrir menú"
           aria-expanded="false"
           aria-controls="mobile-menu"
@@ -65,7 +65,7 @@ const isCurrent = (href: string) => (href === '/' ? path === '/' : path === href
       </div>
     </div>
 
-    <div id="mobile-menu" class="hidden border-t border-line/10 pb-4 md:hidden">
+    <div id="mobile-menu" class="hidden border-t border-line/10 pb-4 lg:hidden">
       <ul class="space-y-1 pt-3">
         {links.map((link) => (
           <li>

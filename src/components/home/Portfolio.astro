@@ -133,7 +133,7 @@ const portfolioSchema = {
               {project.features.slice(0, 3).map((feat) => <li>{feat}</li>)}
             </ul>
             {project.projectUrl ? (
-              <a href={project.projectUrl} target="_blank" rel="noopener noreferrer" class="link mt-6 inline-block">
+              <a href={project.projectUrl} target="_blank" rel="noopener noreferrer" class="link mt-4 inline-block py-2">
                 Visitar sitio →
                 <span class="visually-hidden">de {project.title} (se abre en una pestaña nueva)</span>
               </a>

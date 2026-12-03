@@ -18,13 +18,13 @@ const secciones = [
       <img src="/img/logo.svg" alt="" class="logo-img h-9 w-auto object-contain" width="120" height="40" />
     </a>
 
-    <nav aria-label="Secciones del panel" class="order-last -mx-1 flex w-full gap-6 overflow-x-auto px-1 md:order-none md:h-full md:w-auto">
+    <nav aria-label="Secciones del panel" class="order-last -mx-1 flex w-full justify-between gap-2 overflow-x-auto px-1 sm:justify-start sm:gap-6 md:order-none md:h-full md:w-auto">
       {secciones.map((s) => (
         <a
           href={`?tab=${s.tab}`}
           aria-current={seccionActiva === s.tab ? 'page' : undefined}
           class:list={[
-            'flex min-h-[48px] items-center whitespace-nowrap border-b-[3px] font-medium',
+            'flex min-h-[48px] items-center whitespace-nowrap border-b-[3px] text-sm font-medium max-[359px]:text-[13px] sm:text-base',
             seccionActiva === s.tab ? 'border-accent text-accent' : 'border-transparent text-ink-2 hover:text-ink'
           ]}
         >

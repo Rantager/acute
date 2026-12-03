@@ -43,7 +43,7 @@ export function initExcel(root: HTMLElement) {
   <div class="bg-slate-100 p-4 sm:p-6" data-stage="antes">
     <div class="grid gap-5 xl:grid-cols-[1.6fr_1fr]">
       <div class="min-w-0 overflow-hidden rounded-xl border border-slate-300 bg-white shadow-lg">
-        <div class="flex items-center gap-1 bg-emerald-800 px-3 py-1.5 text-sm text-white" aria-hidden="true"><span class="font-bold">Excel</span><span class="mx-2 opacity-60">|</span><span>Archivo</span><span class="ml-3">Inicio</span><span class="ml-3">Insertar</span><span class="ml-3">Datos</span></div>
+        <div class="flex items-center gap-1 overflow-hidden whitespace-nowrap bg-emerald-800 px-3 py-1.5 text-sm text-white" aria-hidden="true"><span class="font-bold">Excel</span><span class="mx-2 opacity-60">|</span><span>Archivo</span><span class="ml-3">Inicio</span><span class="ml-3 hidden sm:inline">Insertar</span><span class="ml-3 hidden sm:inline">Datos</span></div>
         <div class="flex items-center gap-2 border-b border-slate-300 bg-white px-3 py-1.5 text-sm"><span class="w-12 rounded border border-slate-300 px-2 py-0.5 text-center tabular-nums text-slate-700" data-cellref>A1</span><span class="text-slate-500" aria-hidden="true">fx</span><span class="min-w-0 flex-1 truncate text-slate-900" data-formula>Cliente</span></div>
         <div class="overflow-x-auto">
           <table class="w-full min-w-[560px] border-collapse text-left text-sm" data-sheet>

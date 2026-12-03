@@ -45,7 +45,7 @@ export function initSistemas(root: HTMLElement) {
         <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-500 font-display text-base font-bold text-slate-900" aria-hidden="true">CM</span>
         <div><p class="text-base font-bold text-white">Café Montaña</p><p class="text-sm text-slate-300">Sucursal Centro</p></div>
       </div>
-      <div class="flex gap-1 overflow-x-auto px-3 pb-3 lg:flex-1 lg:flex-col lg:overflow-visible lg:pb-0" role="tablist" aria-orientation="vertical" aria-label="Secciones del sistema" data-tablist>
+      <div class="grid grid-cols-2 gap-1 px-3 pb-3 sm:flex sm:overflow-x-auto lg:flex-1 lg:flex-col lg:overflow-visible lg:pb-0" role="tablist" aria-orientation="vertical" aria-label="Secciones del sistema" data-tablist>
         ${nav.map(([k, i, l], idx) => `<button type="button" role="tab" id="sis-t-${k}" aria-controls="sis-p-${k}" aria-selected="${idx === 0}" tabindex="${idx === 0 ? 0 : -1}" data-tab="${k}" class="dm-nav">${icon(i, 'h-5 w-5 shrink-0')}${l}</button>`).join('')}
       </div>
       <div class="hidden items-center gap-3 border-t border-white/10 px-4 py-4 lg:flex">

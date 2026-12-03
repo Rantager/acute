@@ -22,7 +22,7 @@ const servicios = [
   <nav aria-label="Servicios">
     <ul class="border-t border-line/15 lg:border-t-0">
       {servicios.map((s) => (
-        <li class="border-b border-line/15">
+        <li class="border-b border-line/15 max-lg:last:border-b-0">
           <a href={s.href} class="group flex items-center justify-between gap-4 py-5 font-display text-xl font-bold text-ink hover:text-accent sm:text-2xl">
             {s.nombre}
             <span class="transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true">→</span>

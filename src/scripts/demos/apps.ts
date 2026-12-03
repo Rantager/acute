@@ -34,7 +34,7 @@ export function initApps(root: HTMLElement) {
       <p class="mb-2 text-center text-base font-semibold text-slate-800">En el celular del repartidor</p>
       <div class="overflow-hidden rounded-[2.5rem] border-[9px] border-slate-800 bg-white shadow-2xl">
         <div class="flex items-center justify-between bg-slate-800 px-5 py-2 text-sm text-white"><span class="font-semibold tabular-nums">9:41</span>
-          <button type="button" class="rounded-full bg-white/15 px-3 py-1 text-sm font-semibold text-white hover:bg-white/25" data-net aria-pressed="false">En línea</button></div>
+          <button type="button" class="min-h-[40px] rounded-full bg-white/15 px-3 py-1 text-sm font-semibold text-white hover:bg-white/25" data-net aria-pressed="false">En línea</button></div>
         <p class="bg-amber-100 px-4 py-2 text-sm font-medium text-amber-900" role="status" data-queue hidden></p>
         <div class="min-h-[560px]">
           <div data-screen="lista" class="p-4">
@@ -64,8 +64,8 @@ export function initApps(root: HTMLElement) {
       <p class="text-center text-base font-semibold text-slate-800 xl:text-left">En el panel de la dueña del negocio</p>
       <div class="dm-card">
         <div class="flex flex-wrap items-center justify-between gap-3"><h3 class="text-lg font-bold text-slate-900">Operación en vivo · Ruta 3</h3><span class="dm-chip dm-ok" data-sync>Sincronizado</span></div>
-        <dl class="mt-3 grid grid-cols-3 gap-3 text-center">
-          ${[['pending', 'Pendientes'], ['route', 'En ruta'], ['done', 'Entregados']].map(([k, l]) => `<div class="dm-soft"><dt class="text-sm text-slate-600">${l}</dt><dd class="text-3xl font-bold tabular-nums text-slate-900" data-c="${k}">0</dd></div>`).join('')}
+        <dl class="mt-3 grid grid-cols-3 gap-2 text-center">
+          ${[['pending', 'Pendientes'], ['route', 'En ruta'], ['done', 'Entregados']].map(([k, l]) => `<div class="dm-soft min-w-0 max-sm:!px-1"><dt class="text-xs text-slate-600 sm:text-sm">${l}</dt><dd class="text-3xl font-bold tabular-nums text-slate-900" data-c="${k}">0</dd></div>`).join('')}
         </dl>
       </div>
       <div class="dm-card"><h3 class="text-base font-bold text-slate-900">Mapa de la ruta</h3><div class="mt-3 overflow-hidden rounded-xl border border-slate-200 bg-slate-50" data-map></div>

@@ -37,8 +37,8 @@ const { listaClientes = [] } = Astro.props as Props;
         {listaClientes.map((c) => (
           <tr>
             <td class="font-semibold text-ink">{c.nombre_empresa}</td>
-            <td class="text-ink">{c.nombre_contacto}</td>
-            <td>
+            <td class="text-ink" data-label="Contacto">{c.nombre_contacto}</td>
+            <td class="break-all" data-label="Correo y teléfono">
               <div class="text-ink">{c.correo || 'Sin correo'}</div>
               <div class="text-sm text-ink-2">{c.telefono || 'Sin teléfono'}</div>
             </td>
