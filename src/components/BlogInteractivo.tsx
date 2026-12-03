@@ -20,71 +20,62 @@ interface Props {
   categorias: Categoria[];
 }
 
-export default function BlogInteractivo({ categorias }: Props) {
-  if (!categorias || categorias.length === 0) return null;
-
-  // Iniciamos por defecto con la primera categoría y su primer artículo
-  const [categoriaActiva, setCategoriaActiva] = useState<Categoria>(categorias[0]);
-  const [articuloActivo, setArticuloActivo] = useState<Articulo>(categorias[0].articulos[0]);
-
-  // Escuchamos los parámetros de la URL para redirecciones externas o del Index
-  useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
-    const temaParam = params.get('tema'); 
-    const articuloParam = params.get('articulo');
-
-    // Prioridad 1: Si el usuario dio clic en una tarjeta del Index (?articulo=slug)
-    if (articuloParam) {
-      const artEncontrado = categorias
-        .flatMap(c => c.articulos)
-        .find(a => a.slug === articuloParam);
-
-      if (artEncontrado) {
-        const catAsociada = categorias.find(c => c.slug === artEncontrado.categoriaSlug);
-        if (catAsociada) {
-          setCategoriaActiva(catAsociada);
-          setArticuloActivo(artEncontrado);
-          return; // Terminamos la ejecución
-        }
-      }
-    }
-
-    // Prioridad 2: Si el clic viene de la navegación general (?tema=slug)
-    if (temaParam) {
-      const catEncontrada = categorias.find(c => c.slug === temaParam);
-      if (catEncontrada && catEncontrada.articulos.length > 0) {
-        setCategoriaActiva(catEncontrada);
-        setArticuloActivo(catEncontrada.articulos[0]);
-      } else {
-        // Si no es categoría, verificamos si es un slug de artículo viejo en el parámetro tema
-        for (const cat of categorias) {
-          const artEncontrado = cat.articulos.find(a => a.slug === temaParam);
-          if (artEncontrado) {
-            setCategoriaActiva(cat);
-            setArticuloActivo(artEncontrado);
-            break;
-          }
-        }
-      }
-    }
-  }, [categorias]);
-
-  // Manejar el clic en un Tema Principal (pestañas superiores)
-  const seleccionarCategoria = (cat: Categoria) => {
-    setCategoriaActiva(cat);
-    // Validamos que la categoría contenga artículos antes de asignar el primero
-    if (cat.articulos && cat.articulos.length > 0) {
-      setArticuloActivo(cat.articulos[0]);
-      const nuevaUrl = `${window.location.pathname}?tema=${cat.slug}`;
-      window.history.pushState({ path: nuevaUrl }, '', nuevaUrl);
+// Traduce los parámetros de la URL al tema y artículo que deben mostrarse
+function leerUrl(categorias: Categoria[], search: string): [Categoria, Articulo] {
+  const params = new URLSearchParams(search);
+  const temaParam = params.get('tema');
+  const articuloParam = params.get('articulo');
+  const buscarArticulo = (slug: string | null): [Categoria, Articulo] | undefined => {
+    for (const cat of categorias) {
+      const art = cat.articulos.find(a => a.slug === slug);
+      if (art) return [cat, art];
     }
   };
 
-  // Manejar el clic en un Subtema/Pregunta (menú lateral)
-  const seleccionarArticulo = (art: Articulo) => {
-    setArticuloActivo(art);
-    const nuevaUrl = `${window.location.pathname}?articulo=${art.slug}`;
-    window.history.pushState({ path: nuevaUrl }, '', nuevaUrl);
+  // Prioridad 1: enlace directo a un artículo (?articulo=slug)
+  const porArticulo = buscarArticulo(articuloParam);
+  if (porArticulo) return porArticulo;
+
+  // Prioridad 2: enlace a un tema (?tema=slug)
+  const cat = categorias.find(c => c.slug === temaParam);
+  if (cat && cat.articulos.length > 0) return [cat, cat.articulos[0]];
+
+  // Enlaces antiguos con el slug de un artículo en "tema"; si no, el primer artículo
+  return buscarArticulo(temaParam) ?? [categorias[0], categorias[0].articulos[0]];
+}
+
+export default function BlogInteractivo({ categorias }: Props) {
+  // Iniciamos por defecto con la primera categoría y su primer artículo
+  const [[categoriaActiva, articuloActivo], setSeleccion] = useState<[Categoria?, Articulo?]>(
+    () => [categorias?.[0], categorias?.[0]?.articulos[0]]
+  );
+
+  // La URL manda: al cargar y al usar los botones Atrás y Adelante del navegador
+  useEffect(() => {
+    if (!categorias?.length) return;
+    const sincronizar = () => setSeleccion(leerUrl(categorias, window.location.search));
+    sincronizar();
+    window.addEventListener('popstate', sincronizar);
+    return () => window.removeEventListener('popstate', sincronizar);
+  }, [categorias]);
+
+  if (!categoriaActiva || !articuloActivo) return null;
+
+  const irA = (search: string) => {
+    window.history.pushState(null, '', `${window.location.pathname}${search}`);
+    setSeleccion(leerUrl(categorias, search));
+  };
+
+  // Manejar el clic en un Tema Principal (pestañas superiores)
+  const seleccionarCategoria = (cat: Categoria) => {
+    if (cat.articulos.length > 0) irA(`?tema=${cat.slug}`);
+  };
+
+  // Clic en un artículo del menú lateral. Con Ctrl, Mayús o Cmd el navegador abre el enlace aparte.
+  const seleccionarArticulo = (e: React.MouseEvent, art: Articulo) => {
+    if (e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    irA(`?articulo=${art.slug}`);
   };
 
   return (
@@ -123,18 +114,18 @@ export default function BlogInteractivo({ categorias }: Props) {
                 const esActivo = art.slug === articuloActivo.slug;
                 return (
                   <li key={art.slug}>
-                    <button
-                      type="button"
-                      onClick={() => seleccionarArticulo(art)}
-                      aria-current={esActivo ? 'true' : undefined}
-                      className={`w-full rounded-xl border-2 px-4 py-3 text-left text-base font-medium transition-colors duration-200 ${
+                    <a
+                      href={`?articulo=${art.slug}`}
+                      onClick={(e) => seleccionarArticulo(e, art)}
+                      aria-current={esActivo ? 'page' : undefined}
+                      className={`block w-full rounded-xlborder-2 px-4 py-3 text-left text-base font-medium transition-colors duration-200 ${
                         esActivo
                           ? 'border-accent bg-accent/10 text-ink'
                           : 'border-transparent text-ink-2 hover:bg-ink/5 hover:text-ink'
                       }`}
                     >
                       {art.title}
-                    </button>
+                    </a>
                   </li>
                 );
               })}

@@ -25,6 +25,15 @@ export default defineConfig({
   output: 'static',
   adapter: vercel(),
 
+  // Dominios propios: sin esto, Astro ignora el dominio que envía Vercel, cree que está en
+  // "localhost" y el panel rechaza sus propias peticiones ("Origen no permitido").
+  security: {
+    allowedDomains: [
+      { hostname: 'www.acute.mx', protocol: 'https' },
+      { hostname: 'acute.mx', protocol: 'https' }
+    ]
+  },
+
   vite: {
     build: {
       rollupOptions: {
