@@ -37,7 +37,7 @@ export default function ContenedorCotizaciones({ clientesIniciales }: Contenedor
     };
 
     return (
-        <div className="flex flex-col md:flex-row gap-6 items-start w-full">
+        <div className="grid w-full grid-cols-1 items-start gap-6 md:grid-cols-[280px_1fr]">
             {/* Columna Izquierda: Lista de Clientes */}
             <ListaClientesCotizaciones
                 clientes={clientesIniciales}

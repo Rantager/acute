@@ -1,0 +1,42 @@
+/* Panel de administración: mismos colores y tipografías que el sitio público, sin vidrio. */
+html[data-theme='light'] { --c-surface: 255 255 255; --c-warn: 180 83 9; }
+html[data-theme='dark'] { --c-surface: 17 26 46; --c-warn: 251 191 36; }
+
+.a-box { @apply relative rounded-2xl border border-line/10; background: rgb(var(--c-surface)); }
+
+.a-head { @apply mb-6 flex flex-wrap items-center justify-between gap-4; }
+.a-head h1 { @apply text-3xl font-bold text-ink; }
+.a-head p { @apply text-ink-2; }
+
+.a-btn { @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[10px] border border-line/20 px-4 py-2 text-[15px] font-semibold text-ink transition-colors hover:bg-ink/5 disabled:opacity-50; }
+.a-btn-primary { @apply border-transparent bg-accent-solid text-accent-on hover:bg-accent-solid-hover; }
+.a-btn-danger { @apply text-err hover:bg-err/10; }
+.a-icon { @apply inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-[10px] text-ink-2 transition-colors hover:bg-ink/10 hover:text-ink; }
+
+.a-label { @apply mb-1.5 block text-sm font-semibold text-ink; }
+.a-input { @apply w-full rounded-[10px] border border-field px-3 py-2.5 text-base text-ink placeholder:text-ink-2/70; background: rgb(var(--c-surface)); }
+
+.a-table { @apply w-full min-w-[640px] text-left; }
+.a-table th { @apply border-b border-line/10 px-5 py-3.5 text-[13px] font-semibold text-ink-2; }
+.a-table td { @apply border-b border-line/10 px-5 py-4 align-middle; }
+.a-table tbody tr:last-child td { @apply border-b-0; }
+
+.a-tag { @apply inline-block rounded-full bg-accent/10 px-2.5 py-0.5 text-[13px] font-semibold text-accent; }
+.a-empty { @apply px-5 py-14 text-center text-ink-2; }
+
+/* Panel lateral para altas y detalles */
+dialog.a-drawer {
+  @apply m-0 ml-auto h-full max-h-full w-full max-w-md border-0 border-l border-line/10 p-0 text-ink;
+  height: 100dvh;
+  background: rgb(var(--c-surface));
+}
+dialog.a-modal {
+  @apply w-[calc(100%-2rem)] max-w-3xl rounded-2xl border border-line/10 p-0 text-ink;
+  max-height: 90dvh;
+  background: rgb(var(--c-surface));
+}
+dialog.a-drawer::backdrop,
+dialog.a-modal::backdrop { background: rgb(2 6 23 / 0.55); }
+
+html[data-theme='dark'] .icon-moon,
+html[data-theme='light'] .icon-sun { display: none; }

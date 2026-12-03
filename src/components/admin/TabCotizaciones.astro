@@ -21,11 +21,11 @@ const clientesMapeados = (dbClientes || []).map(cliente => ({
 }));
 ---
 
-<div class="space-y-4 w-full">
-  <div class="flex flex-col gap-1 mb-2">
-    <h1 class="text-2xl font-bold tracking-tight text-white">Gestión de Cotizaciones</h1>
-    <p class="text-xs text-slate-400">Selecciona un cliente de tu base de datos para redactar propuestas formales de desarrollo de software o revisar su historial.</p>
+<div class="a-head">
+  <div>
+    <h1>Cotizaciones</h1>
+    <p>Elige un cliente para ver su historial o redactar una propuesta.</p>
   </div>
-
-  <ContenedorCotizaciones clientesIniciales={clientesMapeados} client:load />
 </div>
+
+<ContenedorCotizaciones clientesIniciales={clientesMapeados} client:load />

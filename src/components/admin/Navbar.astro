@@ -4,192 +4,109 @@ const admin = Astro.locals.admin;
 const adminEmail = admin?.email ?? "";
 const adminName = admin?.name ?? "Administrador Acute";
 const adminAvatar = admin?.avatar ?? "";
+
+const secciones = [
+  { tab: 'clientes', label: 'Clientes' },
+  { tab: 'proyectos', label: 'Proyectos' },
+  { tab: 'mensajes', label: 'Mensajes' },
+  { tab: 'cotizaciones', label: 'Cotizaciones' }
+];
 ---
-<nav class="bg-slate-900 border-b border-slate-800 sticky top-0 z-40 backdrop-blur-md bg-opacity-80">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="flex items-center justify-between h-16">
-      
-      <div class="flex items-center gap-4 md:gap-8">
-        <button 
-          id="mobile-menu-button" 
-          type="button" 
-          class="inline-flex items-center justify-center p-2 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800 focus:outline-none md:hidden transition-colors"
-          aria-controls="mobile-menu" 
-          aria-expanded="false"
+<header class="sticky top-0 z-40 border-b border-line/10" style="background: rgb(var(--c-surface))">
+  <div class="mx-auto flex max-w-6xl flex-wrap items-center gap-x-8 px-4 sm:px-6 md:h-[68px] md:flex-nowrap">
+    <a href="/admin?tab=mensajes" class="flex h-16 shrink-0 items-center" aria-label="Acute, panel de administración">
+      <img src="/img/logo.svg" alt="" class="logo-img h-9 w-auto object-contain" width="120" height="40" />
+    </a>
+
+    <nav aria-label="Secciones del panel" class="order-last -mx-1 flex w-full gap-6 overflow-x-auto px-1 md:order-none md:h-full md:w-auto">
+      {secciones.map((s) => (
+        <a
+          href={`?tab=${s.tab}`}
+          aria-current={seccionActiva === s.tab ? 'page' : undefined}
+          class:list={[
+            'flex min-h-[48px] items-center whitespace-nowrap border-b-[3px] font-medium',
+            seccionActiva === s.tab ? 'border-accent text-accent' : 'border-transparent text-ink-2 hover:text-ink'
+          ]}
         >
-          <span class="sr-only">Abrir menú de navegación</span>
-          <svg id="hamburger-icon" class="block h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
-          </svg>
-          <svg id="close-icon" class="hidden h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-          </svg>
+          {s.label}
+        </a>
+      ))}
+    </nav>
+
+    <div class="ml-auto flex items-center gap-1">
+      <button type="button" id="theme-toggle" class="a-icon" aria-label="Cambiar tema">
+        <svg class="icon-moon h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"></path></svg>
+        <svg class="icon-sun h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path stroke-linecap="round" d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4l1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4m11.4-11.4l1.4-1.4"></path></svg>
+      </button>
+
+      <div class="relative">
+        <button type="button" id="profile-menu-button" class="flex h-11 w-11 items-center justify-center rounded-full" aria-expanded="false" aria-label="Menú de tu cuenta">
+          {adminAvatar ? (
+            <img class="pointer-events-none h-9 w-9 rounded-full object-cover" src={adminAvatar} alt="" referrerpolicy="no-referrer" />
+          ) : (
+            <span class="pointer-events-none flex h-9 w-9 items-center justify-center rounded-full bg-accent/10 font-bold text-accent">{adminName.charAt(0).toUpperCase()}</span>
+          )}
         </button>
 
-        <div class="flex items-center gap-2">
-          <img src="/img/logo.svg" alt="Acute Logo" class="w-14 h-14 md:w-20 md:h-20 object-contain" />
-          <span class="font-bold text-xl text-white tracking-tight"></span>
-        </div>
-
-        {/* --- DESKTOP MENU --- */}
-        <div class="hidden md:flex space-x-1">
-          <a href="?tab=clientes" class={`px-4 py-2 rounded-xl text-sm font-medium transition-colors ${seccionActiva === 'clientes' ? 'bg-blue-600 text-white' : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/50'}`}>
-            Clientes
-          </a>
-          <a href="?tab=proyectos" class={`px-4 py-2 rounded-xl text-sm font-medium transition-colors ${seccionActiva === 'proyectos' ? 'bg-blue-600 text-white' : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/50'}`}>
-            Proyectos y Finanzas
-          </a>
-          <a href="?tab=mensajes" class={`px-4 py-2 rounded-xl text-sm font-medium transition-colors ${seccionActiva === 'mensajes' ? 'bg-blue-600 text-white' : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/50'}`}>
-            Gestionar Mensajes 
-          </a>
-          {/* NUEVO BOTÓN: Cotizaciones Escritorio */}
-          <a href="?tab=cotizaciones" class={`px-4 py-2 rounded-xl text-sm font-medium transition-colors ${seccionActiva === 'cotizaciones' ? 'bg-blue-600 text-white' : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/50'}`}>
-            Cotizaciones
-          </a>
-        </div>
-      </div>
-      
-      <div class="flex items-center gap-4">
-        <span class="hidden sm:inline bg-slate-800/60 text-slate-400 text-[10px] uppercase tracking-wider font-mono px-3 py-1.5 rounded-full border border-slate-800/80">
-          Enterprise CRM
-        </span>
-        
-        <div class="relative" id="profile-dropdown-container">
-          <button 
-            id="profile-menu-button" 
-            class="flex items-center gap-2 focus:outline-none focus:ring-2 focus:ring-blue-500/50 rounded-full p-0.5 transition-all hover:scale-[1.02] active:scale-[0.98]"
-            aria-expanded="false"
-            aria-haspopup="true"
-          >
-            <img 
-              id="user-avatar" 
-              class="w-8 h-8 rounded-full border border-slate-700 bg-slate-800 object-cover" 
-              src={adminAvatar || "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%2394a3b8'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M17.982 18.725A7.488 7.488 0 0012 15.75a7.488 7.488 0 00-5.982 2.975m11.963 0a9 9 0 10-11.963 0m11.963 0A8.966 8.966 0 0112 21a8.966 8.966 0 01-5.982-2.275M15 9.75a3 3 0 11-6 0 3 3 0 016 0z'/%3E%3C/svg%3E"} 
-              alt="Avatar" referrerpolicy="no-referrer" 
-            />
-          </button>
-
-          <div 
-            id="profile-dropdown-menu" 
-            class="hidden absolute right-0 mt-2 w-64 rounded-2xl bg-slate-900 border border-slate-800 shadow-2xl py-2 z-50 text-sm transform opacity-0 scale-95 transition-all duration-200"
-          >
-            <div class="px-4 py-3 border-b border-slate-800/80">
-              <p class="text-[10px] text-blue-400 font-bold uppercase tracking-wider font-mono">Consola Central</p>
-              <p id="user-name" class="font-semibold text-white truncate mt-1">{adminName}</p>
-              <p id="user-email" class="text-xs text-slate-400 truncate font-mono mt-0.5">{adminEmail}</p>
-            </div>
-            <div class="p-1">
-              <button 
-                id="btn-logout" 
-                class="w-full flex items-center gap-2 px-3 py-2.5 rounded-xl text-rose-400 hover:bg-rose-500/10 hover:text-rose-300 transition-colors font-semibold text-left"
-              >
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 01-3-3h4a3 3 0 013 3v1" />
-                </svg>
-                Cerrar Sesión
-              </button>
-            </div>
+        <div id="profile-dropdown-menu" class="a-box !absolute right-0 z-50 mt-2 w-64 py-2 shadow-xl" hidden>
+          <div class="border-b border-line/10 px-4 py-2">
+            <p class="truncate font-semibold text-ink">{adminName}</p>
+            <p class="truncate text-sm text-ink-2">{adminEmail}</p>
+          </div>
+          <div class="p-1">
+            <button type="button" id="btn-logout" class="a-btn a-btn-danger w-full !justify-start !border-transparent">Cerrar sesión</button>
           </div>
         </div>
       </div>
-
     </div>
   </div>
-
-  {/* --- MENÚ MÓVIL --- */}
-  <div id="mobile-menu" class="hidden md:hidden bg-slate-950 border-t border-slate-800/60 px-4 py-3 space-y-2 shadow-inner">
-    <a href="?tab=clientes" class={`block px-4 py-3 rounded-xl text-base font-medium transition-colors ${seccionActiva === 'clientes' ? 'bg-blue-600 text-white' : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/50'}`}>
-      Clientes
-    </a>
-    <a href="?tab=proyectos" class={`block px-4 py-3 rounded-xl text-base font-medium transition-colors ${seccionActiva === 'proyectos' ? 'bg-blue-600 text-white' : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/50'}`}>
-      Proyectos y Finanzas
-    </a>
-    <a href="?tab=mensajes" class={`block px-4 py-3 rounded-xl text-base font-medium transition-colors ${seccionActiva === 'mensajes' ? 'bg-blue-600 text-white' : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/50'}`}>
-      Gestionar Mensajes
-    </a>
-    {/* NUEVO BOTÓN: Cotizaciones Móvil */}
-    <a href="?tab=cotizaciones" class={`block px-4 py-3 rounded-xl text-base font-medium transition-colors ${seccionActiva === 'cotizaciones' ? 'bg-blue-600 text-white' : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/50'}`}>
-      Cotizaciones
-    </a>
-  </div>
-</nav>
+</header>
 
 <script>
-  // Lógica para el Menú Hamburguesa Móvil
-  const mobileMenuBtn = document.getElementById('mobile-menu-button');
-  const mobileMenu = document.getElementById('mobile-menu');
-  const hamburgerIcon = document.getElementById('hamburger-icon');
-  const closeIcon = document.getElementById('close-icon');
+  // Tema claro / oscuro (compartido con el sitio público)
+  const root = document.documentElement;
+  const themeBtn = document.getElementById('theme-toggle');
+  const etiquetaTema = () =>
+    themeBtn?.setAttribute('aria-label', root.getAttribute('data-theme') === 'dark' ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro');
+  themeBtn?.addEventListener('click', () => {
+    const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('acute-theme', next); } catch (e) {}
+    etiquetaTema();
+  });
+  etiquetaTema();
 
-  if (mobileMenuBtn && mobileMenu && hamburgerIcon && closeIcon) {
-    mobileMenuBtn.addEventListener('click', () => {
-      const isExpanded = mobileMenuBtn.getAttribute('aria-expanded') === 'true';
-      
-      if (isExpanded) {
-        mobileMenu.classList.add('hidden');
-        hamburgerIcon.classList.remove('hidden');
-        closeIcon.classList.add('hidden');
-        mobileMenuBtn.setAttribute('aria-expanded', 'false');
-      } else {
-        mobileMenu.classList.remove('hidden');
-        hamburgerIcon.classList.add('hidden');
-        closeIcon.classList.remove('hidden');
-        mobileMenuBtn.setAttribute('aria-expanded', 'true');
-      }
-    });
-  }
-
-  // Lógica del Dropdown de Perfil
+  // Menú de la cuenta
   const profileBtn = document.getElementById('profile-menu-button');
-  const dropdownMenu = document.getElementById('profile-dropdown-menu');
+  const menu = document.getElementById('profile-dropdown-menu');
+  const mostrarMenu = (abrir: boolean) => {
+    if (!menu || !profileBtn) return;
+    menu.hidden = !abrir;
+    profileBtn.setAttribute('aria-expanded', String(abrir));
+  };
+  profileBtn?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    mostrarMenu(Boolean(menu?.hidden));
+  });
+  document.addEventListener('click', (e) => {
+    if (!menu?.contains(e.target as Node)) mostrarMenu(false);
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') mostrarMenu(false);
+  });
 
-  if (profileBtn && dropdownMenu) {
-    profileBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      const isHidden = dropdownMenu.classList.contains('hidden');
-      if (isHidden) {
-        dropdownMenu.classList.remove('hidden');
-        setTimeout(() => {
-          dropdownMenu.classList.remove('opacity-0', 'scale-95');
-          dropdownMenu.classList.add('opacity-100', 'scale-100');
-        }, 10);
-        profileBtn.setAttribute('aria-expanded', 'true');
-      } else {
-        ocultarDropdown();
-      }
-    });
-
-    document.addEventListener('click', (e) => {
-      if (!dropdownMenu.contains(e.target as Node) && e.target !== profileBtn) {
-        ocultarDropdown();
-      }
-    });
-  }
-
-  function ocultarDropdown() {
-    if (!dropdownMenu || !profileBtn) return;
-    dropdownMenu.classList.remove('opacity-100', 'scale-100');
-    dropdownMenu.classList.add('opacity-0', 'scale-95');
-    profileBtn.setAttribute('aria-expanded', 'false');
-    setTimeout(() => {
-      dropdownMenu.classList.add('hidden');
-    }, 200);
-  }
-
-  const btnLogout = document.getElementById('btn-logout');
-  if (btnLogout) {
-    btnLogout.addEventListener('click', async () => {
-      btnLogout.setAttribute('disabled', 'true');
-      btnLogout.innerHTML = 'Cerrando sesión...';
-      try {
-        await fetch('/api/auth/session', { method: 'DELETE' });
-        window.location.href = '/admin/login';
-      } catch (err) {
-        console.error("Error al cerrar sesión:", err);
-        alert("Error al cerrar sesión de forma segura.");
-        btnLogout.removeAttribute('disabled');
-        btnLogout.innerHTML = 'Cerrar Sesión';
-      }
-    });
-  }
+  const btnLogout = document.getElementById('btn-logout') as HTMLButtonElement | null;
+  btnLogout?.addEventListener('click', async () => {
+    btnLogout.disabled = true;
+    btnLogout.textContent = 'Cerrando sesión…';
+    try {
+      await fetch('/api/auth/session', { method: 'DELETE' });
+      window.location.href = '/admin/login';
+    } catch (err) {
+      console.error('Error al cerrar sesión:', err);
+      alert('Error al cerrar sesión de forma segura.');
+      btnLogout.disabled = false;
+      btnLogout.textContent = 'Cerrar sesión';
+    }
+  });
 </script>

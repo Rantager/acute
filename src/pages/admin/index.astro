@@ -1,9 +1,9 @@
 ---
 export const prerender = false; // Forzamos SSR en cada visita para verificar la sesión
 
+import '../../styles/global.css';
+import '../../styles/admin.css';
 import Navbar from '../../components/admin/Navbar.astro';
-
-import Kpis from '../../components/admin/Kpis.astro';
 import TabClientes from '../../components/admin/TabClientes.astro';
 import TabProyectos from '../../components/admin/TabProyectos.astro';
 import TabMensajes from '../../components/admin/TabMensajes.astro';
@@ -148,23 +148,32 @@ const cuentasPorCobrar = ingresosTotales - dineroEnMano;
 ---
 
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
   <title>{tituloPanel}</title>
-  <link rel="icon" type="image/svg+xml" href="/img/acute-logo.png" />
+  <!-- Mismo tema que el sitio público: claro por defecto y se recuerda en este navegador -->
+  <script is:inline>
+    try {
+      document.documentElement.setAttribute('data-theme', localStorage.getItem('acute-theme') === 'dark' ? 'dark' : 'light');
+    } catch (e) {}
+  </script>
+  <link rel="icon" type="image/png" href="/img/acute-logo.png" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Sans:wght@400;500;600;700&display=swap" />
 </head>
-<body class="bg-[#0b1120] text-[#f8fafc] font-sans antialiased overflow-x-hidden">
-  
+<body class="min-h-screen bg-page font-sans text-ink antialiased">
+
   <Navbar seccionActiva={seccionActiva} />
 
-  <main class="max-w-7xl mx-auto p-4 sm:p-8 space-y-6">
-    
+  <main class="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
+
     {mensajeFeedBack && (
-      <div class="bg-blue-950/40 border border-blue-800/60 p-4 rounded-xl text-sm text-blue-300 max-w-md">
+      <p role="status" class:list={['mb-6 rounded-[10px] px-4 py-3 font-medium', mensajeFeedBack.startsWith('Error') ? 'bg-err/10 text-err' : 'bg-accent/10 text-accent']}>
         {mensajeFeedBack}
-      </div>
+      </p>
     )}
 
     {seccionActiva === "clientes" && (
@@ -172,120 +181,32 @@ const cuentasPorCobrar = ingresosTotales - dineroEnMano;
     )}
 
     {seccionActiva === "proyectos" && (
-      <div class="space-y-6">
-        <Kpis ingresosTotales={ingresosTotales} dineroEnMano={dineroEnMano} cuentasPorCobrar={cuentasPorCobrar} />
-        <TabProyectos proyectosConCalculo={proyectosConCalculo} listaClientes={listaClientes} />
-      </div>
+      <TabProyectos
+        proyectosConCalculo={proyectosConCalculo}
+        listaClientes={listaClientes}
+        totales={{ ingresosTotales, dineroEnMano, cuentasPorCobrar }}
+      />
     )}
 
     {seccionActiva === "mensajes" && (
       <TabMensajes />
     )}
 
-    {/* 3. ACTUALIZACIÓN: Renderizamos la nueva sección si está seleccionada en la URL */}
     {seccionActiva === "cotizaciones" && (
       <TabCotizaciones />
     )}
 
   </main>
 
-  <div id="backdrop-panel" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 hidden opacity-0 transition-opacity duration-300">
-    <div id="drawer-panel" class="absolute right-0 top-0 bottom-0 w-full max-w-md sm:max-w-lg bg-slate-900 border-l border-slate-800 h-full p-6 sm:p-8 shadow-2xl flex flex-col justify-between transform translate-x-full transition-transform duration-300 ease-out overflow-y-auto">
-      <div class="space-y-6">
-        <div class="flex justify-between items-start border-b border-slate-800 pb-4">
-          <div>
-            <span id="det-estatus" class="bg-blue-500/10 text-blue-400 text-[10px] uppercase font-mono px-2 py-0.5 rounded border border-blue-500/20 font-bold"></span>
-            <h3 id="det-nombre" class="text-xl font-bold text-white mt-2 tracking-tight"></h3>
-            <p id="det-empresa" class="text-sm text-slate-400 font-medium"></p>
-          </div>
-          <button id="cerrar-panel" class="text-slate-500 hover:text-slate-300 p-1.5 rounded-lg hover:bg-slate-800 transition-colors">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
-          </button>
-        </div>
-        <div class="space-y-2">
-          <h4 class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Descripción del Desarrollo</h4>
-          <p id="det-descripcion" class="text-sm text-slate-300 leading-relaxed bg-slate-950 p-4 rounded-xl border border-slate-800/60"></p>
-        </div>
-        <div class="space-y-2">
-          <h4 class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Tecnologías Clave</h4>
-          <div id="det-tecnologias" class="text-sm font-mono text-blue-400 bg-slate-950/60 border border-slate-800/40 px-3 py-2 rounded-xl"></div>
-        </div>
-        <div class="grid grid-cols-2 gap-4 bg-slate-950/40 border border-slate-800/40 p-4 rounded-xl text-xs font-mono">
-          <div><span class="text-slate-600 block mb-0.5">Fecha Inicio:</span><span id="det-inicio" class="text-slate-300 font-medium"></span></div>
-          <div><span class="text-slate-600 block mb-0.5">Entrega Estimada:</span><span id="det-entrega" class="text-slate-300 font-medium"></span></div>
-        </div>
-        <div class="space-y-2 border-t border-slate-800 pt-4">
-          <h4 class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Contacto del Cliente</h4>
-          <div class="bg-slate-950 p-4 rounded-xl border border-slate-800/60 space-y-2 text-xs">
-            <div><span class="text-slate-500">Representante:</span> <span id="det-contacto" class="text-slate-200 font-medium"></span></div>
-            <div><span class="text-slate-500">Correo:</span> <span id="det-correo" class="text-slate-300 font-mono"></span></div>
-            <div><span class="text-slate-500">Teléfono:</span> <span id="det-telefono" class="text-slate-300 font-mono"></span></div>
-          </div>
-        </div>
-      </div>
-      <div class="border-t border-slate-800 pt-5 mt-6 bg-slate-900 sticky bottom-0 space-y-4">
-        <h4 class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Desglose Monetario ($ MX)</h4>
-        <div class="grid grid-cols-3 gap-3 text-center text-xs">
-          <div class="bg-slate-950 p-2.5 rounded-lg border border-slate-800"><span class="text-slate-500 block text-[10px]">Total</span><span id="det-total" class="font-mono text-white font-bold text-sm block mt-1"></span></div>
-          <div class="bg-slate-950 p-2.5 rounded-lg border border-slate-800"><span class="text-slate-500 block text-[10px]">Cobrado</span><span id="det-abonado" class="font-mono text-emerald-400 font-bold text-sm block mt-1"></span></div>
-          <div class="bg-slate-950 p-2.5 rounded-lg border border-slate-800"><span class="text-slate-500 block text-[10px]">Restante</span><span id="det-saldo" class="font-mono text-amber-500 font-bold text-sm block mt-1"></span></div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <script is:inline>
-    const backdrop = document.getElementById('backdrop-panel');
-    const drawer = document.getElementById('drawer-panel');
-    const btnCerrar = document.getElementById('cerrar-panel');
-
-    const detNombre = document.getElementById('det-nombre');
-    const detEmpresa = document.getElementById('det-empresa');
-    const detEstatus = document.getElementById('det-estatus');
-    const detDescripcion = document.getElementById('det-descripcion');
-    const detTecnologias = document.getElementById('det-tecnologias');
-    const detInicio = document.getElementById('det-inicio');
-    const detEntrega = document.getElementById('det-entrega');
-    const detContacto = document.getElementById('det-contacto');
-    const detCorreo = document.getElementById('det-correo');
-    const detTelefono = document.getElementById('det-telefono');
-    const detTotal = document.getElementById('det-total');
-    const detAbonado = document.getElementById('det-abonado');
-    const detSaldo = document.getElementById('det-saldo');
-
+  <script>
+    // Paneles laterales: se abren con data-open y se cierran con data-close, Escape o clic fuera
     document.addEventListener('click', (e) => {
-      const fila = e.target.closest('.btn-detalles');
-      if (!fila) return;
-
-      if (detNombre) detNombre.textContent = fila.getAttribute('data-nombre');
-      if (detEmpresa) detEmpresa.textContent = fila.getAttribute('data-empresa');
-      if (detEstatus) detEstatus.textContent = fila.getAttribute('data-estatus');
-      if (detDescripcion) detDescripcion.textContent = fila.getAttribute('data-descripcion');
-      if (detTecnologias) detTecnologias.textContent = fila.getAttribute('data-tecnologias');
-      if (detInicio) detInicio.textContent = fila.getAttribute('data-inicio');
-      if (detEntrega) detEntrega.textContent = fila.getAttribute('data-entrega');
-      if (detContacto) detContacto.textContent = fila.getAttribute('data-contacto');
-      if (detCorreo) detCorreo.textContent = fila.getAttribute('data-correo');
-      if (detTelefono) detTelefono.textContent = fila.getAttribute('data-telefono');
-      if (detTotal) detTotal.textContent = `$${fila.getAttribute('data-total')}`;
-      if (detAbonado) detAbonado.textContent = `$${fila.getAttribute('data-abonado')}`;
-      if (detSaldo) detSaldo.textContent = `$${fila.getAttribute('data-saldo')}`;
-
-      if (backdrop) {
-        backdrop.classList.remove('hidden');
-        setTimeout(() => backdrop.classList.remove('opacity-0'), 10);
-      }
-      if (drawer) drawer.classList.remove('translate-x-full');
+      const el = e.target as HTMLElement;
+      const abrir = el.closest<HTMLElement>('[data-open]');
+      if (abrir) (document.getElementById(abrir.dataset.open!) as HTMLDialogElement | null)?.showModal();
+      if (el.closest('[data-close]')) el.closest('dialog')?.close();
+      if (el instanceof HTMLDialogElement) el.close();
     });
-
-    function ocultarPanel() {
-      if (backdrop) backdrop.classList.add('opacity-0');
-      if (drawer) drawer.classList.add('translate-x-full');
-      setTimeout(() => { if (backdrop) backdrop.classList.add('hidden'); }, 300);
-    }
-
-    if (btnCerrar) btnCerrar.addEventListener('click', ocultarPanel);
-    if (backdrop) backdrop.addEventListener('click', (e) => { if (e.target === backdrop) ocultarPanel(); });
   </script>
 </body>
 </html>
