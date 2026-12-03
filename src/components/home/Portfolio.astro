@@ -1,5 +1,5 @@
 ---
-// DATOS DE PROYECTOS
+// DATOS DE LOS CASOS DE ÉXITO
 const projects = [
   {
     id: 'rant',
@@ -12,7 +12,6 @@ const projects = [
       'Comandas digitales que llegan al instante a cocina.',
       'Menú interactivo con acceso rápido por código QR.'
     ],
-    techStack: ['React', 'Node.js', 'PostgreSQL', 'Tailwind CSS'],
     imageUrl: '/img/rantLogo.jpg',
     projectUrl: 'https://rant.mx/'
   },
@@ -27,7 +26,6 @@ const projects = [
       'Seguimiento de pagos atrasados y abonos pendientes.',
       'Registro de enganches, operaciones y utilidades.'
     ],
-    techStack: ['Next.js', 'Firebase', 'Tailwind CSS', 'Vercel'],
     imageUrl: '/img/laAvenidaLogo.jpg',
     projectUrl: ''
   },
@@ -42,87 +40,105 @@ const projects = [
       'Voces sintéticas de alta calidad.',
       'Plantillas pensadas para redes sociales.'
     ],
-    techStack: ['React', 'Node.js', 'FFMPEG', 'AWS S3', 'OpenAI API'],
     imageUrl: '/img/remoteLogo.jpg',
     projectUrl: 'https://recless.net/'
+  },
+  {
+    id: 'skia',
+    title: 'Skiá',
+    category: 'Tienda de cortinas a la medida',
+    description: 'Tienda en línea donde el cliente diseña su cortina: elige tela, color y medidas y ve cómo queda.',
+    features: [
+      'Vista previa de la cortina según la elección.',
+      'Selección de mecanismo, telas y colores.',
+      'Precios por metro cuadrado a la vista.',
+      'Cotización y contacto por WhatsApp.'
+    ],
+    imageUrl: '/img/skiaLogo.png',
+    projectUrl: 'https://skia.com.mx/tienda/cortina-doble'
+  },
+  {
+    id: 'carismma',
+    title: 'Tacos Carismma',
+    category: 'Menú y pedidos para negocio de comida',
+    description: 'Sitio para un negocio de Tecomán con su menú, precios y pedido por WhatsApp.',
+    features: [
+      'Menú organizado en tacos, entamalados y bebidas.',
+      'Armado del pedido desde el sitio.',
+      'Contacto directo por WhatsApp.',
+      'Ubicación en el mapa y redes sociales.'
+    ],
+    imageUrl: '/img/carismmaLogo.jpg',
+    projectUrl: 'https://tacos-carissma.web.app/menu.html'
   }
 ];
+
+// Capturas de cada sitio; los casos sin captura muestran su logo en grande
+const capturas: Record<string, string> = {
+  skia: '/img/casos/skia.jpg',
+  carismma: '/img/casos/tacos.jpg',
+  recless: '/img/casos/recless.jpg'
+};
+const orden = ['skia', 'carismma', 'recless', 'rant', 'laavenida'];
+const casos = [...projects].sort((a, b) => orden.indexOf(a.id) - orden.indexOf(b.id));
 
 const portfolioSchema = {
   '@context': 'https://schema.org',
   '@type': 'CollectionPage',
-  name: 'Proyectos de Acute',
+  name: 'Casos de éxito de Acute',
   description: 'Sistemas web, automatizaciones y soluciones digitales desarrolladas por Acute para negocios de México.',
   hasPart: projects.map((project) => ({
     '@type': 'CreativeWork',
     name: project.title,
     description: project.description,
     url: project.projectUrl || 'https://www.acute.mx/proyectos',
-    about: project.category,
-    keywords: project.techStack.join(', ')
+    about: project.category
   }))
 };
 ---
 
 <section aria-labelledby="proyectos-titulo">
   <div class="max-w-3xl">
-    <h1 id="proyectos-titulo" class="text-balance text-4xl font-bold text-ink sm:text-5xl">Proyectos desarrollados</h1>
+    <h1 id="proyectos-titulo" class="text-balance text-4xl font-bold text-ink sm:text-5xl">Casos de éxito</h1>
     <p class="mt-4 text-lg leading-relaxed text-ink-2">
-      Una selección de los sistemas que hemos desarrollado, desde Colima, para distintos giros de negocio.
+      Soluciones que hemos desarrollado, desde Colima, para negocios de distintos giros.
     </p>
   </div>
 
-  <div class="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-    {projects.map((project) => {
-      const isOnline = Boolean(project.projectUrl);
+  <div class="mt-6">
+    {casos.map((project, i) => {
+      const captura = capturas[project.id];
       return (
-        <article class="glass flex flex-col overflow-hidden">
-          <div class="flex h-48 items-center justify-center border-b border-line/10 bg-white p-6">
-            <img
-              src={project.imageUrl}
-              alt={`Logo de ${project.title}`}
-              class="max-h-full w-auto object-contain"
-              loading="lazy"
-              width="280"
-              height="160"
-            />
+        <article class="grid items-center gap-8 border-b border-line/15 py-12 last:border-b-0 lg:grid-cols-[1.2fr_1fr] lg:gap-14">
+          <div class:list={['relative aspect-[16/10] overflow-hidden rounded-2xl border border-line/15 bg-white shadow-lg shadow-ink/5', i % 2 === 1 && 'lg:order-2']}>
+            {captura ? (
+              <img src={captura} alt={`Captura del sitio de ${project.title}`} class="absolute inset-0 h-full w-full object-cover object-top" loading={i ? 'lazy' : 'eager'} width="1280" height="800" />
+            ) : (
+              <div class="absolute inset-0 flex items-center justify-center">
+                <img src={project.imageUrl} alt={`Logo de ${project.title}`} class="h-3/5 w-auto object-contain" loading="lazy" width="280" height="160" />
+              </div>
+            )}
           </div>
 
-          <div class="flex flex-1 flex-col p-6">
-            <div class="flex items-center justify-between gap-3 text-sm">
-              <p class="font-medium text-ink-2">{project.category}</p>
-              <p class:list={['font-semibold', isOnline ? 'text-ok' : 'text-ink-2']}>{isOnline ? 'En línea' : 'Uso interno'}</p>
-            </div>
-
-            <h2 class="mt-2 text-xl font-bold text-ink">{project.title}</h2>
-            <p class="mt-2 text-base leading-relaxed text-ink-2">{project.description}</p>
-
-            <details class="group mt-4 border-t border-line/10 pt-4">
-              <summary class="cursor-pointer list-none font-semibold text-accent underline underline-offset-4 hover:no-underline">
-                <span class="group-open:hidden">Ver qué incluye</span>
-                <span class="hidden group-open:inline">Ocultar</span>
-              </summary>
-              <ul class="mt-3 space-y-2">
-                {project.features.map((feat) => (
-                  <li class="flex items-start gap-2 text-base text-ink-2">
-                    <svg class="mt-1 h-4 w-4 shrink-0 text-accent" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>
-                    <span>{feat}</span>
-                  </li>
-                ))}
-              </ul>
-            </details>
-
-            <ul class="mt-5 flex flex-wrap gap-2">
-              {project.techStack.map((tech) => (
-                <li class="rounded-lg border border-line/20 bg-ink/5 px-2.5 py-1 text-sm text-ink">{tech}</li>
-              ))}
+          <div>
+            {captura && (
+              <span class="mb-4 flex h-16 w-16 items-center justify-center overflow-hidden rounded-2xl border border-line/15 bg-white">
+                <img src={project.imageUrl} alt={`Logo de ${project.title}`} class="max-h-full max-w-full object-contain" loading="lazy" width="64" height="64" />
+              </span>
+            )}
+            <p class="text-base text-ink-2">{project.category}</p>
+            <h2 class="mt-1 text-3xl font-bold text-ink">{project.title}</h2>
+            <p class="mt-3 text-lg leading-relaxed text-ink">{project.description}</p>
+            <ul class="mt-4 list-disc space-y-1 pl-5 text-base text-ink-2 marker:text-accent">
+              {project.features.slice(0, 3).map((feat) => <li>{feat}</li>)}
             </ul>
-
-            {isOnline && (
-              <a href={project.projectUrl} target="_blank" rel="noopener noreferrer" class="btn btn-primary mt-6">
-                Visitar sitio web
+            {project.projectUrl ? (
+              <a href={project.projectUrl} target="_blank" rel="noopener noreferrer" class="link mt-6 inline-block">
+                Visitar sitio →
                 <span class="visually-hidden">de {project.title} (se abre en una pestaña nueva)</span>
               </a>
+            ) : (
+              <p class="mt-6 text-base font-semibold text-ink-2">Sistema de uso interno</p>
             )}
           </div>
         </article>

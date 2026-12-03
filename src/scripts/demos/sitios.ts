@@ -1,17 +1,17 @@
-// Ejemplo ilustrativo: sitio web de una panadería con pedido por WhatsApp (datos ficticios).
+// Ejemplo: sitio de Tacos Carismma (Tecomán) con pedido por WhatsApp. Menú real; el envío es simulado.
 import { WA_PATH } from '../../lib/dm-icons';
-import { browserBar, esc, footnote, hhmm, icon, mxn, q, qa, setPressed, task, toast } from './common';
+import { browserBar, esc, hhmm, icon, mxn, q, qa, setPressed, task, toast } from './common';
 
 type Item = { id: string; name: string; desc: string; price: number };
 
 export function initSitios(root: HTMLElement) {
   const menu: Item[] = [
-    { id: 'concha', name: 'Concha', desc: 'Pan dulce tradicional, vainilla o chocolate.', price: 14 },
-    { id: 'bolillo', name: 'Bolillo', desc: 'Crujiente por fuera, suave por dentro.', price: 6 },
-    { id: 'empanada', name: 'Empanada de cajeta', desc: 'Hojaldre recién horneado.', price: 22 },
-    { id: 'rol', name: 'Rol de canela', desc: 'Con glaseado de queso crema.', price: 28 },
-    { id: 'pastel', name: 'Pastel de tres leches', desc: 'Para 8 personas. Pedir con un día de anticipación.', price: 380 },
-    { id: 'caja', name: 'Caja para eventos', desc: '24 piezas surtidas.', price: 450 }
+    { id: 'puerco', name: 'Taco de puerco', desc: 'Doradito, de carne de puerco.', price: 14 },
+    { id: 'chicharron', name: 'Taco de chicharrón', desc: 'Doradito, de chicharrón.', price: 14 },
+    { id: 'mixto', name: 'Taco mixto', desc: 'Doradito, con relleno mixto.', price: 18 },
+    { id: 'entres', name: 'Entamalado de res', desc: 'Relleno de carne de res.', price: 38 },
+    { id: 'entfrijol', name: 'Entamalado de frijol', desc: 'Relleno de frijol.', price: 30 },
+    { id: 'agua', name: 'Agua de sabor grande', desc: 'El complemento perfecto.', price: 30 }
   ];
   const cart = new Map<string, number>();
   const widths: Record<string, string> = { desktop: '100%', tablet: '600px', mobile: '340px' };
@@ -29,11 +29,11 @@ export function initSitios(root: HTMLElement) {
   <div class="grid gap-6 bg-slate-100 p-4 sm:p-6 xl:grid-cols-[1fr_340px]">
     <div class="min-w-0">
       <div class="mx-auto w-full overflow-hidden rounded-2xl border border-slate-300 bg-white shadow-2xl transition-[max-width] duration-300 dm-site" data-device-frame="desktop" data-frame style="max-width:100%">
-        ${browserBar('www.panaderiaelhorno.mx')}
+        ${browserBar('tacos-carissma.web.app')}
         <div class="relative">
           <div class="max-h-[640px] overflow-y-auto scroll-smooth text-slate-900" data-scroller>
             <header class="sticky top-0 z-10 flex items-center justify-between gap-3 border-b border-slate-200 bg-white/95 px-5 py-3 backdrop-blur">
-              <p class="font-display text-xl font-bold text-amber-900">El Horno</p>
+              <p class="font-display text-xl font-bold text-amber-900">Tacos Carismma</p>
               <nav class="dm-links flex gap-1" aria-label="Menú del sitio de ejemplo">
                 <button type="button" class="rounded-md px-3 py-1.5 text-sm font-semibold text-slate-700 hover:bg-slate-100" data-go="inicio">Inicio</button>
                 <button type="button" class="rounded-md px-3 py-1.5 text-sm font-semibold text-slate-700 hover:bg-slate-100" data-go="menu">Menú</button>
@@ -44,18 +44,22 @@ export function initSitios(root: HTMLElement) {
 
             <section id="sit-inicio" class="dm-hero grid items-center gap-6 bg-amber-50 px-5 py-10 sm:grid-cols-[1.1fr_1fr]" data-section="inicio">
               <div>
-                <p class="text-sm font-bold uppercase tracking-wide text-amber-900">Horneado cada mañana</p>
-                <h3 class="dm-hero-title mt-2 font-display text-4xl font-bold leading-tight">Pan artesanal para tu mesa y tus eventos.</h3>
-                <p class="mt-3 text-base text-slate-700">Haz tu pedido en línea y lo recibes caliente, en tu casa u oficina.</p>
+                <p class="text-sm font-bold uppercase tracking-wide text-amber-900">Sabor de casa, hecho con cariño</p>
+                <h3 class="dm-hero-title mt-2 font-display text-4xl font-bold leading-tight">Un antojo que se disfruta.</h3>
+                <p class="mt-3 text-base text-slate-700">Tacos, entamalados y bebidas preparados para compartir los buenos momentos.</p>
                 <button type="button" class="mt-5 inline-flex min-h-[44px] items-center rounded-lg bg-amber-800 px-5 text-base font-semibold text-white hover:bg-amber-900" data-go="menu">Ver el menú</button>
               </div>
               <svg viewBox="0 0 220 150" class="mx-auto h-44 w-auto" aria-hidden="true">
-                <ellipse cx="110" cy="128" rx="92" ry="14" fill="#92400e" opacity=".18"/>
-                <path d="M30 70h160l-14 52a10 10 0 01-10 8H54a10 10 0 01-10-8z" fill="#b45309"/>
-                <path d="M30 70h160" stroke="#78350f" stroke-width="5" stroke-linecap="round"/>
-                <rect x="44" y="34" width="62" height="30" rx="15" fill="#f59e0b"/><path d="M60 38l8 22M76 38l8 22M92 38l8 22" stroke="#fffbeb" stroke-width="4" stroke-linecap="round"/>
-                <circle cx="140" cy="48" r="26" fill="#fbbf24"/><circle cx="140" cy="48" r="26" fill="none" stroke="#d97706" stroke-width="3" stroke-dasharray="6 7"/>
-                <rect x="118" y="20" width="40" height="22" rx="11" fill="#d97706" transform="rotate(-18 138 31)"/>
+                <ellipse cx="110" cy="128" rx="96" ry="14" fill="#92400e" opacity=".18"/>
+                <ellipse cx="110" cy="118" rx="92" ry="13" fill="#b45309"/>
+                <ellipse cx="110" cy="115" rx="78" ry="8" fill="#d97706"/>
+                <g>
+                  <circle cx="62" cy="68" r="12" fill="#65a30d"/><circle cx="84" cy="55" r="13" fill="#92400e"/><circle cx="108" cy="52" r="13" fill="#65a30d"/><circle cx="133" cy="56" r="13" fill="#dc2626"/><circle cx="156" cy="69" r="12" fill="#65a30d"/>
+                  <path d="M42 114a68 62 0 01136 0z" fill="#fbbf24" stroke="#d97706" stroke-width="4" stroke-linejoin="round"/>
+                  <path d="M58 104a52 46 0 0136-38" fill="none" stroke="#fef3c7" stroke-width="5" stroke-linecap="round"/>
+                  <circle cx="112" cy="84" r="3" fill="#d97706"/><circle cx="134" cy="96" r="3" fill="#d97706"/><circle cx="92" cy="98" r="3" fill="#d97706"/>
+                </g>
+                <circle cx="188" cy="104" r="15" fill="#84cc16"/><circle cx="188" cy="104" r="10" fill="#ecfccb"/><path d="M188 94v20M178 104h20M181 97l14 14M195 97l-14 14" stroke="#84cc16" stroke-width="1.5"/>
               </svg>
             </section>
 
@@ -75,7 +79,7 @@ export function initSitios(root: HTMLElement) {
               <p class="mt-2 min-h-[1.5rem] text-sm font-semibold text-red-700" role="alert" data-error></p>
               <button type="button" class="mt-1 inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-lg bg-emerald-700 px-5 text-base font-semibold text-white hover:bg-emerald-800 disabled:opacity-50" data-send disabled>
                 <svg class="h-5 w-5 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="${WA_PATH}"></path></svg> Pedir por WhatsApp</button>
-              <p class="mt-6 text-sm text-slate-600">Av. Ejemplo 123, Col. Centro · Abierto de 6:00 a 20:00</p>
+              <p class="mt-6 text-sm text-slate-600">Av. Carlos de la Madrid #18, Col. Santa Elena, Tecomán, Colima</p>
             </section>
           </div>
           <span class="pointer-events-none absolute bottom-4 right-4 flex h-12 w-12 items-center justify-center rounded-full bg-emerald-700 text-white shadow-xl" aria-hidden="true"><svg class="h-6 w-6 fill-current" viewBox="0 0 24 24"><path d="${WA_PATH}"></path></svg></span>
@@ -87,16 +91,16 @@ export function initSitios(root: HTMLElement) {
       <div class="dm-card">
         <h4 class="text-base font-bold text-slate-900">Lo que le llega al negocio</h4>
         <div class="mt-3 overflow-hidden rounded-xl border border-slate-200">
-          <div class="flex items-center gap-2 bg-emerald-800 px-3 py-2 text-white"><span class="flex h-8 w-8 items-center justify-center rounded-full bg-white/20 text-sm font-bold" aria-hidden="true">EH</span><span class="text-base font-semibold">Panadería El Horno</span></div>
+          <div class="flex items-center gap-2 bg-emerald-800 px-3 py-2 text-white"><span class="flex h-8 w-8 items-center justify-center rounded-full bg-white/20 text-sm font-bold" aria-hidden="true">TC</span><span class="text-base font-semibold">Tacos Carismma</span></div>
           <div class="min-h-[150px] bg-[#e5ddd5] p-3" data-chat><p class="rounded-lg bg-white/80 px-3 py-2 text-sm text-slate-700">Cuando el cliente pida, el mensaje llegará aquí, ya ordenado.</p></div>
         </div>
       </div>
       <div class="dm-card">
         <h4 class="text-base font-bold text-slate-900">Así aparece en Google</h4>
         <div class="mt-3 rounded-lg bg-slate-50 p-3">
-          <p class="truncate text-sm text-slate-600">www.panaderiaelhorno.mx</p>
-          <p class="mt-0.5 text-lg font-medium leading-snug text-blue-800">Panadería El Horno | Pan artesanal a domicilio en Colima</p>
-          <p class="mt-1 text-sm text-slate-700">Pan dulce, pasteles y cajas para eventos, horneados cada mañana. Haz tu pedido en línea.</p>
+          <p class="truncate text-sm text-slate-600">tacos-carissma.web.app</p>
+          <p class="mt-0.5 text-lg font-medium leading-snug text-blue-800">Tacos Carismma en Tecomán, Colima | Menú</p>
+          <p class="mt-1 text-sm text-slate-700">Tacos, entamalados y bebidas. Consulta el menú y arma tu pedido.</p>
         </div>
       </div>
       <ul class="dm-card space-y-2 text-base text-slate-800">
@@ -104,7 +108,7 @@ export function initSitios(root: HTMLElement) {
       </ul>
     </aside>
   </div>
-  ${footnote('Agrega productos, cambia a celular y envía el pedido.')}`;
+  <p class="border-t border-slate-200 bg-white px-4 py-2.5 text-sm text-slate-600">Ejemplo basado en el menú de Tacos Carismma. El envío del pedido es simulado. <a class="font-semibold text-blue-700 underline underline-offset-4" href="https://tacos-carissma.web.app/menu.html" target="_blank" rel="noopener">Ver el sitio real</a></p>`;
 
   const frame = q(root, '[data-frame]');
   const scroller = q(root, '[data-scroller]');

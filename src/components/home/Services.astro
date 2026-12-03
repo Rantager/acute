@@ -21,13 +21,13 @@ const services = [
     title: 'Sitios web profesionales',
     description: 'Sitios optimizados para aparecer en Google, con diseño adaptable a cualquier pantalla y canales de contacto directos con tu negocio.',
     tags: ['Diseño', 'Google (SEO)', 'Formularios'],
-    scenario: 'Una panadería que recibía pedidos en mensajes sueltos. Con su sitio, el cliente elige lo que quiere y el pedido llega ordenado a su WhatsApp. Además aparece cuando alguien busca «pan artesanal» en Google.',
+    scenario: 'Tacos Carismma, un negocio de tacos, entamalados y bebidas en Tecomán, Colima. Con su sitio, el cliente elige lo que quiere y arma su pedido para enviarlo por WhatsApp.',
     tasks: [
       { key: 'agregar', label: 'Agrega productos al pedido' },
       { key: 'celular', label: 'Cambia la vista a «Celular»' },
       { key: 'enviar', label: 'Envía el pedido por WhatsApp' }
     ],
-    includes: ['Diseño adaptable a celular y computadora', 'Optimización para buscadores (SEO)', 'Formularios y contacto por WhatsApp', 'Velocidad de carga cuidada']
+    includes: ['Diseño adaptable a celular y computadora', 'Optimización para buscadores (SEO)', 'Formularios y contacto por WhatsApp', 'Velocidad de carga cuidada'],
   },
   {
     id: 'apps',
@@ -41,7 +41,7 @@ const services = [
       { key: 'offline', label: 'Pon el teléfono «Sin conexión» y avanza un pedido' },
       { key: 'sync', label: 'Vuelve a conectar y mira el panel' }
     ],
-    includes: ['Disponibles en iPhone y Android', 'Sincronización con tu sistema', 'Operación con conexión limitada', 'Notificaciones a los usuarios']
+    includes: ['Disponibles en iPhone y Android', 'Sincronización con tu sistema', 'Operación con conexión limitada', 'Notificaciones a los usuarios'],
   },
   {
     id: 'excel',
@@ -84,7 +84,7 @@ const services = [
       { key: 'aplicar', label: 'Marca una recomendación como aplicada' },
       { key: 'meta', label: 'Lleva la puntuación a 85 o más' }
     ],
-    includes: ['Diagnóstico de rendimiento', 'Revisión de accesos y seguridad', 'Informe priorizado de hallazgos', 'Plan de corrección']
+    includes: ['Diagnóstico de rendimiento', 'Revisión de accesos y seguridad', 'Informe priorizado de hallazgos', 'Plan de corrección'],
   }
 ];
 
@@ -141,63 +141,51 @@ const serviceSchema = {
   </div>
 
   <!-- Vista 2: el ejemplo toma el protagonismo -->
-  <div data-detail class="mt-8" hidden>
-    <div class="space-y-3">
-      <button type="button" class="btn btn-ghost !min-h-[44px] !py-2" data-close>
-        <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"></path></svg>
-        Todos los servicios
-      </button>
-      <nav aria-label="Cambiar de servicio" class="-mx-4 overflow-x-auto px-4 pb-1 sm:mx-0 sm:px-0">
-        <ul class="flex min-w-max gap-2">
-          {services.map((s) => (
-            <li>
-              <button
-                type="button"
-                data-switch={s.id}
-                aria-current="false"
-                class="min-h-[44px] whitespace-nowrap rounded-xl border-2 border-line/20 bg-ink/5 px-4 py-2 text-base font-semibold text-ink transition-colors duration-200 hover:bg-ink/10 aria-[current=true]:border-transparent aria-[current=true]:bg-accent-solid aria-[current=true]:text-accent-on"
-              >
-                {s.short}
-              </button>
-            </li>
-          ))}
-        </ul>
-      </nav>
-    </div>
-
-    <div class="mt-10">
+  <div data-detail hidden>
+    <div>
       {services.map((s) => (
         <article id={`panel-${s.id}`} data-svc data-id={s.id} aria-labelledby={`h-${s.id}`}>
-          <!-- 1. Qué es -->
-          <div class="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-            <div class="max-w-3xl">
-              <h2 id={`h-${s.id}`} tabindex="-1" class="text-balance text-3xl font-bold text-ink focus:outline-none sm:text-4xl">{s.title}</h2>
-              <p class="mt-3 text-lg leading-relaxed text-ink-2">{s.description}</p>
+            <div class="flex flex-wrap items-end justify-between gap-x-8 gap-y-2">
+              <div>
+                <button type="button" class="py-1 font-semibold text-ink-2 hover:text-ink hover:underline hover:underline-offset-4" data-close>
+                  <span class="visually-hidden">Volver a </span>Servicios
+                </button>
+                <div class="relative" data-menu>
+                  <h2 id={`h-${s.id}`} tabindex="-1" class="text-2xl font-bold text-ink focus:outline-none sm:text-3xl">
+                    <button type="button" class="flex min-h-[44px] items-center gap-2 text-left" aria-expanded="false" aria-controls={`menu-${s.id}`} data-menu-btn>
+                      {s.short}
+                      <svg class="h-5 w-5 shrink-0 text-accent" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"></path></svg>
+                      <span class="visually-hidden">: cambiar de servicio</span>
+                    </button>
+                  </h2>
+                  <nav id={`menu-${s.id}`} aria-label="Cambiar de servicio" class="absolute left-0 top-full z-40 mt-1 w-72 max-w-[calc(100vw-2rem)] rounded-xl border border-line/15 bg-page p-2 shadow-2xl" data-menu-list hidden>
+                    <ul>
+                      {services.map((o) => (
+                        <li>
+                          <button type="button" data-switch={o.id} aria-current="false" class="min-h-[44px] w-full rounded-lg px-3 text-left font-semibold text-ink hover:bg-ink/10 aria-[current=true]:bg-accent-solid aria-[current=true]:text-accent-on">
+                            {o.short}
+                          </button>
+                        </li>
+                      ))}
+                    </ul>
+                  </nav>
+                </div>
+              </div>
+              <p class="pb-2 text-base text-ink-2" aria-live="polite" data-steps>
+                <span data-step-count>Paso 1 de {s.tasks.length}:</span>{' '}
+                <strong class="text-ink" data-step-label>{s.tasks[0].label}</strong>
+                {s.tasks.map((t) => (<span data-step={t.key} data-label={t.label} hidden></span>))}
+              </p>
             </div>
-            <a href="/cotizar" class="btn btn-primary shrink-0 self-start lg:self-auto">Cotizar este servicio</a>
-          </div>
-
-          <!-- 2. Escenario y pasos para probar -->
-          <div class="glass mt-8 grid gap-6 p-6 lg:grid-cols-[1.3fr_1fr] lg:p-8">
-            <div>
-              <h3 class="text-lg font-bold text-ink">El escenario</h3>
-              <p class="mt-2 text-base leading-relaxed text-ink-2">{s.scenario}</p>
-            </div>
-            <div>
-              <h3 class="text-lg font-bold text-ink">Pruébalo tú mismo</h3>
-              <ol class="mt-2 space-y-2">
-                {s.tasks.map((t, i) => (
-                  <li class="flex items-start gap-3" data-task={t.key}>
-                    <span class="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full border-2 border-line/30 text-sm font-bold text-ink" data-task-badge aria-hidden="true">{i + 1}</span>
-                    <span class="text-base text-ink-2">{t.label}<span class="visually-hidden" data-task-done hidden> (completado)</span></span>
-                  </li>
-                ))}
-              </ol>
-            </div>
-          </div>
 
           <!-- 3. El ejemplo, grande -->
-          <div class="mt-8" data-demo={s.id}></div>
+          <div class="svc-stage mt-3" data-demo={s.id}></div>
+
+          <div class="mt-12 max-w-3xl">
+            <h3 class="text-2xl font-bold text-ink">El escenario</h3>
+            <p class="mt-2 text-lg leading-relaxed text-ink-2">{s.description}</p>
+            <p class="mt-3 text-base leading-relaxed text-ink-2">{s.scenario}</p>
+          </div>
 
           <!-- 4. Qué incluye -->
           <h3 class="mt-12 text-2xl font-bold text-ink">Qué incluye este servicio</h3>
@@ -210,7 +198,7 @@ const serviceSchema = {
             ))}
           </ul>
 
-          <!-- 5. Cierre -->
+          <!-- 5. Cierre: único botón hacia el formulario en esta vista -->
           <div class="glass mt-8 flex flex-col items-start justify-between gap-4 p-6 md:flex-row md:items-center md:p-8">
             <p class="max-w-xl text-lg font-semibold text-ink">¿Te serviría algo así en tu negocio? Cuéntanos cómo trabajas y lo adaptamos.</p>
             <a href="/cotizar" class="btn btn-primary shrink-0">Cotizar este servicio</a>
@@ -223,7 +211,7 @@ const serviceSchema = {
 
 <script type="application/ld+json" set:html={JSON.stringify(serviceSchema)}></script>
 
-<section class="glass mt-16 flex flex-col items-start justify-between gap-6 p-8 md:flex-row md:items-center md:p-10" aria-labelledby="auditoria">
+<section class="glass mt-16 flex flex-col items-start justify-between gap-6 p-8 md:flex-row md:items-center md:p-10" aria-labelledby="auditoria" data-audit>
   <div class="max-w-xl">
     <h2 id="auditoria" class="text-2xl font-bold text-ink">¿Ya cuentas con un sistema que presenta lentitud o fallas?</h2>
     <p class="mt-2 text-base leading-relaxed text-ink-2">

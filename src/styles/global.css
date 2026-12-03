@@ -326,3 +326,31 @@ html[data-theme='light'] .logo-img {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+
+/* Servicios: en escritorio, el ejemplo se ajusta a la altura de la pantalla */
+@media (min-width: 1024px) {
+  .svc-stage.dm-window {
+    display: flex;
+    flex-direction: column;
+    max-height: max(560px, calc(100vh - 13.75rem));
+  }
+  .svc-stage[data-demo='sistemas'] {
+    height: max(560px, calc(100vh - 13.75rem));
+    max-height: 60rem;
+  }
+  .svc-stage.dm-window > .svc-scroll {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+  }
+  .svc-stage[data-demo='sistemas'] > .grid {
+    flex: 1;
+    min-height: 0;
+    grid-template-rows: minmax(0, 1fr);
+  }
+  .svc-stage[data-demo='sistemas'] > .grid > :last-child {
+    min-height: 0;
+    overflow-y: auto;
+  }
+}
