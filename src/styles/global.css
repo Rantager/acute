@@ -224,11 +224,6 @@ html[data-theme='light'] .logo-img {
   }
 }
 
-/* Blog en pantallas angostas: al leer un artículo se oculta la presentación */
-@media (max-width: 1023px) {
-  .leyendo-articulo #blog-intro { display: none; }
-}
-
 /* ------------------------------------------------------------------
    Servicios: cada servicio tiene su color (--svc) para el fondo de sus pantallas
 ------------------------------------------------------------------- */

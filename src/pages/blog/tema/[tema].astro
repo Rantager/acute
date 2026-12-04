@@ -1,0 +1,17 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import BlogVista from '../../../components/BlogVista.astro';
+import { TEMAS } from '../../../lib/blog';
+
+export function getStaticPaths() {
+  return TEMAS.map((tema) => ({ params: { tema: tema.slug }, props: { tema } }));
+}
+const { tema } = Astro.props;
+---
+
+<Layout
+  title={`${tema.nombre}: blog | Acute`}
+  description={`Artículos de ${tema.nombre} para negocios, explicados sin rodeos desde su efecto en los costos y los resultados.`}
+>
+  <BlogVista tema={tema} />
+</Layout>

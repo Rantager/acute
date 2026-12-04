@@ -1,63 +1,22 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import BlogInteractivo from '../components/BlogInteractivo';
-
-// Escaneamos la carpeta de artículos en src/content/blog/
-const archivosMarkdown = await Astro.glob('../content/blog/**/*.md');
-
-// Si falta un slug, se toma del nombre del archivo
-// En Astro 5 compiledContent() es asíncrono: hay que esperarlo o el artículo se ve como "[object Promise]"
-const ARTICULOS = await Promise.all(
-  archivosMarkdown.map(async (archivo) => ({
-    slug: archivo.frontmatter.slug || archivo.file.split('/').pop()?.replace('.md', '') || '',
-    categoriaSlug: archivo.frontmatter.categoriaSlug,
-    categoriaNombre: archivo.frontmatter.categoriaNombre,
-    title: archivo.frontmatter.title,
-    description: archivo.frontmatter.description,
-    content: await archivo.compiledContent()
-  }))
-);
-
-type Articulo = (typeof ARTICULOS)[0];
-type Categoria = { nombre: string; articulos: Articulo[] };
-
-// Agrupamos por categoría
-const temasAgrupados = ARTICULOS.reduce((acc: Record<string, Categoria>, articulo) => {
-  if (!articulo.categoriaSlug) return acc;
-
-  if (!acc[articulo.categoriaSlug]) {
-    acc[articulo.categoriaSlug] = {
-      nombre: articulo.categoriaNombre || articulo.categoriaSlug,
-      articulos: []
-    };
-  }
-  acc[articulo.categoriaSlug].articulos.push(articulo);
-  return acc;
-}, {});
-
-const dataEstructurada = Object.entries(temasAgrupados).map(([slug, data]) => ({
-  slug,
-  nombre: data.nombre,
-  articulos: data.articulos
-}));
+import BlogVista from '../components/BlogVista.astro';
 ---
 
 <Layout
   title="Blog de tecnología para negocios | Acute"
   description="Artículos sobre software, seguridad y organización para negocios, explicados desde su efecto en los costos y los resultados."
 >
-  <header id="blog-intro" class="mb-6 max-w-3xl lg:mb-10">
-    <h1 class="text-balance text-4xl font-bold text-ink sm:text-5xl">El blog de Acute</h1>
-    <p class="mt-4 text-lg leading-relaxed text-ink-2">
-      Artículos sobre software, seguridad y orden operativo, explicados desde su impacto en los costos y en los resultados de tu negocio.
-    </p>
-  </header>
-
-  {dataEstructurada.length > 0 ? (
-    <BlogInteractivo client:load categorias={dataEstructurada} />
-  ) : (
-    <div class="glass p-8 text-center">
-      <p class="text-base text-ink-2">Por el momento no hay artículos publicados.</p>
-    </div>
-  )}
+  <!-- Enlaces antiguos (?articulo= y ?tema=): se envían a la dirección nueva -->
+  <script is:inline>
+    (function () {
+      var p = new URLSearchParams(location.search);
+      var limpio = function (v) { return v && /^[a-z0-9-]+$/.test(v) ? v : null; };
+      var a = limpio(p.get('articulo'));
+      var t = limpio(p.get('tema'));
+      if (a) location.replace('/blog/' + a);
+      else if (t) location.replace('/blog/tema/' + t);
+    })();
+  </script>
+  <BlogVista />
 </Layout>

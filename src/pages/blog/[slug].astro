@@ -1,0 +1,29 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import BlogVista from '../../components/BlogVista.astro';
+import { ARTICULOS, TEMAS } from '../../lib/blog';
+import { SITE } from '../../lib/site';
+
+export function getStaticPaths() {
+  return ARTICULOS.map((articulo) => ({ params: { slug: articulo.slug }, props: { articulo } }));
+}
+const { articulo } = Astro.props;
+const tema = TEMAS.find((t) => t.slug === articulo.categoriaSlug)!;
+
+const articuloSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: articulo.title,
+  description: articulo.description,
+  articleSection: tema.nombre,
+  inLanguage: 'es-MX',
+  mainEntityOfPage: new URL(`/blog/${articulo.slug}`, SITE.url).href,
+  author: { '@type': 'Organization', name: 'Acute', url: SITE.url },
+  publisher: { '@type': 'Organization', name: 'Acute', url: SITE.url }
+};
+---
+
+<Layout title={`${articulo.title} | Acute`} description={articulo.description}>
+  <BlogVista tema={tema} articulo={articulo} />
+  <script type="application/ld+json" set:html={JSON.stringify(articuloSchema)}></script>
+</Layout>

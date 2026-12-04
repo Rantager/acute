@@ -1,0 +1,118 @@
+---
+// Vista del blog. Cada tema y cada artículo tiene su propia dirección, así que todo son enlaces normales:
+// el botón "atrás" funciona solo y Google puede encontrar cada artículo por separado.
+// En celular y tableta vertical se ve la lista o el artículo, nunca los dos juntos.
+import { TEMAS, urlArticulo, urlTema, type Tema, type Articulo } from '../lib/blog';
+
+interface Props {
+  tema?: Tema;
+  /** Solo en la página de un artículo */
+  articulo?: Articulo;
+}
+const { tema = TEMAS[0], articulo } = Astro.props as Props;
+
+const leyendo = Boolean(articulo);
+const visible = articulo ?? tema.articulos[0];
+const contenido = await visible.html();
+const siguiente = tema.articulos[(tema.articulos.indexOf(visible) + 1) % tema.articulos.length];
+const Intro = leyendo ? 'p' : 'h1';
+const Titulo = leyendo ? 'h1' : 'h2';
+---
+
+<header class:list={['mb-6 max-w-3xl lg:mb-10', leyendo && 'max-lg:hidden']}>
+  <Intro class="text-balance font-display text-4xl font-bold text-ink sm:text-5xl">El blog de Acute</Intro>
+  <p class="mt-4 text-lg leading-relaxed text-ink-2">
+    Artículos sobre software, seguridad y orden operativo, explicados desde su impacto en los costos y en los resultados de tu negocio.
+  </p>
+</header>
+
+<div class="flex flex-col gap-4 lg:gap-8">
+  <!-- 1. Temas -->
+  <nav
+    aria-label="Temas del blog"
+    data-temas
+    class:list={['-mx-4 flex gap-2 overflow-x-auto px-4 py-1 [scrollbar-width:none] sm:-mx-6 sm:px-6 lg:mx-0 lg:flex-wrap lg:gap-3 lg:overflow-visible lg:border-b lg:border-line/10 lg:px-0 lg:pb-6 lg:pt-0', leyendo && 'max-lg:hidden']}
+  >
+    {TEMAS.map((t) => (
+      <a
+        href={urlTema(t)}
+        aria-current={t.slug === tema.slug ? 'true' : undefined}
+        class:list={['flex min-h-[44px] shrink-0 items-center whitespace-nowrap rounded-full border px-4 py-2 text-base font-medium transition-colors duration-200 lg:rounded-xl lg:border-2 lg:font-semibold', t.slug === tema.slug ? 'border-transparent bg-accent-solid text-accent-on' : 'border-line/20 bg-ink/5 text-ink hover:bg-ink/10']}
+      >
+        {t.nombre}
+      </a>
+    ))}
+  </nav>
+
+  <div class="grid grid-cols-1 gap-8 lg:grid-cols-4">
+    <!-- 2. Artículos del tema -->
+    <aside class:list={['lg:col-span-1', leyendo && 'max-lg:hidden']}>
+      <h2 class="mb-3 px-2 font-display text-lg font-bold text-ink max-lg:sr-only">Artículos del tema</h2>
+      <nav aria-label="Artículos del tema">
+        <ul class="max-lg:divide-y max-lg:divide-line/15 lg:space-y-1">
+          {tema.articulos.map((a) => (
+            <li>
+              <a
+                href={urlArticulo(a)}
+                aria-current={a === articulo ? 'page' : undefined}
+                class:list={['block w-full py-4 text-left transition-colors duration-200 lg:rounded-xl lg:border-2 lg:px-4 lg:py-3 lg:text-base lg:font-medium', a === visible ? 'lg:border-accent lg:bg-accent/10 lg:text-ink' : 'lg:border-transparent lg:text-ink-2 lg:hover:bg-ink/5 lg:hover:text-ink']}
+              >
+                <span class="block max-lg:font-display max-lg:text-lg max-lg:font-bold max-lg:leading-snug max-lg:text-ink">{a.title}</span>
+                <span class="mt-1 line-clamp-2 text-[15px] leading-relaxed text-ink-2 lg:hidden">{a.description}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </aside>
+
+    <!-- 3. Artículo: fondo sólido para que el texto largo se lea sin esfuerzo -->
+    <section class:list={['lg:col-span-3 lg:rounded-2xl lg:border lg:border-line/10 lg:bg-ink/[0.04] lg:p-8', !leyendo && 'max-lg:hidden']}>
+      <a href={urlTema(tema)} data-volver class="mb-4 inline-flex min-h-[44px] items-center gap-2 font-semibold text-accent lg:hidden">
+        <span aria-hidden="true">←</span> Artículos
+      </a>
+      <article class="mx-auto max-w-3xl lg:mx-0 lg:max-w-none">
+        <p class="mb-2 text-sm font-semibold text-accent lg:hidden">{tema.nombre}</p>
+        <header class="mb-6 border-b border-line/10 pb-6">
+          <Titulo class="mb-3 text-balance font-display text-2xl font-bold text-ink sm:text-3xl">{visible.title}</Titulo>
+          <p class="text-lg text-ink-2">{visible.description}</p>
+        </header>
+
+        <div
+          class="max-w-3xl text-lg leading-relaxed text-ink-2 [&>p]:mb-6 [&>h3]:mb-4 [&>h3]:mt-10 [&>h3]:font-display [&>h3]:text-2xl [&>h3]:font-bold [&>h3]:text-ink [&>blockquote]:my-8 [&>blockquote]:rounded-r-lg [&>blockquote]:border-l-4 [&>blockquote]:border-accent [&>blockquote]:bg-accent/5 [&>blockquote]:py-2 [&>blockquote]:pl-5 [&>blockquote]:italic [&>blockquote]:text-ink [&>ul]:mb-6 [&>ul]:list-disc [&>ul]:space-y-3 [&>ul]:pl-6 [&>ol]:mb-6 [&>ol]:list-decimal [&>ol]:space-y-3 [&>ol]:pl-6 [&_strong]:font-semibold [&_strong]:text-ink [&_a]:text-accent [&_a]:underline"
+          set:html={contenido}
+        />
+      </article>
+
+      {tema.articulos.length > 1 && (
+        <a href={urlArticulo(siguiente)} class="mx-auto mt-10 flex max-w-3xl items-center justify-between gap-4 rounded-2xl border border-line/15 p-4 lg:hidden">
+          <span>
+            <span class="block text-sm text-ink-2">Siguiente artículo</span>
+            <span class="block font-display font-bold leading-snug text-ink">{siguiente.title}</span>
+          </span>
+          <span class="text-accent" aria-hidden="true">→</span>
+        </a>
+      )}
+    </section>
+  </div>
+</div>
+
+<script>
+  // La etiqueta del tema elegido queda a la vista dentro de la fila
+  const fila = document.querySelector<HTMLElement>('[data-temas]');
+  const activa = fila?.querySelector<HTMLElement>('[aria-current="true"]');
+  if (fila && activa) fila.scrollLeft = activa.offsetLeft - fila.offsetLeft - 16;
+
+  // "← Artículos": si se llegó desde la lista, regresa a ella en el mismo punto
+  const volver = document.querySelector<HTMLAnchorElement>('[data-volver]');
+  volver?.addEventListener('click', (e) => {
+    if (!document.referrer || history.length < 2) return;
+    const anterior = new URL(document.referrer);
+    const ruta = anterior.pathname.replace(/\/+$/, '');
+    const lista = new URL(volver.href).pathname;
+    if (anterior.origin === location.origin && (ruta === lista || ruta === '/blog')) {
+      e.preventDefault();
+      history.back();
+    }
+  });
+</script>
