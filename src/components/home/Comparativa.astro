@@ -1,0 +1,272 @@
+---
+// Vista "antes y después" de cada servicio. Cada uno tiene su propia pantalla y color.
+// Los datos son ficticios, salvo el menú de Tacos Carismma.
+// Los colores son fijos: la ventana representa una pantalla y se ve igual en tema claro y oscuro.
+import { ICONS } from '../../lib/dm-icons';
+
+interface Props {
+  id: string;
+}
+const { id } = Astro.props as Props;
+
+const casos: Record<string, { ventana: string; antes: string; despues: string; fondoAntes: string; fondoDespues: string }> = {
+  sistemas: { ventana: 'app.cafemontana.mx', antes: 'Hoy, en el cuaderno', despues: 'Con tu sistema', fondoAntes: 'bg-stone-100', fondoDespues: 'bg-[#2b1d16] text-white' },
+  sitios: { ventana: 'tacos-carissma.web.app', antes: 'Sin sitio web', despues: 'Con tu sitio', fondoAntes: 'bg-stone-100', fondoDespues: 'bg-[#fdf3dc]' },
+  apps: { ventana: 'Reparto a domicilio', antes: 'Hoy, por teléfono', despues: 'Con la aplicación', fondoAntes: 'bg-stone-100', fondoDespues: 'bg-gradient-to-br from-blue-600 to-indigo-900 text-white' },
+  excel: { ventana: 'Clientes', antes: 'Hoy, en Excel', despues: 'En tu sistema', fondoAntes: 'bg-stone-100', fondoDespues: 'bg-teal-50' },
+  integraciones: { ventana: 'Pedido #1042', antes: 'Hoy, a mano', despues: 'Con todo conectado', fondoAntes: 'bg-stone-100', fondoDespues: 'bg-gradient-to-br from-violet-950 to-slate-900 text-white' },
+  revision: { ventana: 'Informe de revisión', antes: 'Antes de la revisión', despues: 'Después de corregir', fondoAntes: 'bg-stone-100', fondoDespues: 'bg-gradient-to-b from-emerald-50 to-white' }
+};
+const caso = casos[id];
+
+// Sistemas
+const semana = [['L', 52], ['M', 68], ['M', 41], ['J', 79], ['V', 60], ['S', 100], ['Hoy', 72]] as const;
+const existencias = [
+  { nombre: 'Café descafeinado', quedan: 4, ancho: '28%', color: 'bg-orange-400', nota: 'Surtir' },
+  { nombre: 'Filtros de papel', quedan: 6, ancho: '40%', color: 'bg-orange-400', nota: 'Surtir' },
+  { nombre: 'Café en grano', quedan: 12, ancho: '86%', color: 'bg-lime-400', nota: 'Bien' }
+];
+// Sitios
+const tacos = [['Taco de puerco', '$14'], ['Taco de chicharrón', '$14'], ['Taco mixto', '$18']];
+// Excel
+const clientes = [
+  { iniciales: 'JP', nombre: 'Juan Pérez', dato: '312 555 0123 · Colima', color: 'bg-teal-600' },
+  { iniciales: 'AL', nombre: 'Ana López', dato: '312 555 0101 · Tecomán', color: 'bg-indigo-600' },
+  { iniciales: 'CR', nombre: 'Carlos Ruiz', dato: '313 555 0144 · Colima', color: 'bg-rose-600' }
+];
+// Integraciones
+const conexiones = [
+  { icono: ICONS.card, titulo: 'Pago cobrado', dato: '$480 con tarjeta', color: 'bg-emerald-500' },
+  { icono: ICONS.receipt, titulo: 'Factura emitida', dato: 'Enviada al correo', color: 'bg-sky-500' },
+  { icono: ICONS.box, titulo: 'Inventario al día', dato: '16 → 14 piezas', color: 'bg-amber-500' },
+  { icono: ICONS.bell, titulo: 'Cliente avisado', dato: 'Por WhatsApp', color: 'bg-fuchsia-500' }
+];
+// Revisión
+const mejoras = [
+  { nombre: 'Velocidad', antes: '9 s', despues: '1 s', ancho: '94%' },
+  { nombre: 'Seguridad', antes: 'Claves compartidas', despues: 'Acceso por persona', ancho: '90%' },
+  { nombre: 'Respaldos', antes: 'Ninguno', despues: 'Diarios', ancho: '100%' }
+];
+---
+<figure class="overflow-hidden rounded-2xl border border-slate-200 bg-white text-slate-900 shadow-xl">
+  <div class="flex items-center gap-2 border-b border-slate-200 bg-slate-100 px-4 py-3" aria-hidden="true">
+    <span class="h-2.5 w-2.5 rounded-full bg-slate-300"></span>
+    <span class="h-2.5 w-2.5 rounded-full bg-slate-300"></span>
+    <span class="h-2.5 w-2.5 rounded-full bg-slate-300"></span>
+    <span class="ml-2 min-w-0 truncate rounded-md bg-white px-3 py-0.5 text-sm text-slate-600">{caso.ventana}</span>
+  </div>
+
+  <div class="grid md:grid-cols-[1fr_1.55fr]">
+    <!-- ANTES: apagado y desordenado -->
+    <div class:list={['flex flex-col p-5 sm:p-7', caso.fondoAntes]}>
+      <h3 class="font-semibold text-stone-600">{caso.antes}</h3>
+      <div class="flex flex-1 flex-col justify-center py-4">
+        {id === 'sistemas' && (
+          <ul class="-rotate-2 rounded-sm bg-[#fffdf3] px-5 py-3 text-lg leading-[2.2] text-stone-600 shadow-md [background-image:repeating-linear-gradient(transparent,transparent_38px,#dbe4f0_39px)] [font-family:'Segoe_Print','Bradley_Hand',cursive]">
+            <li>café descaf. — 4??</li>
+            <li><s>filtros 8</s> 6 (pedir)</li>
+            <li>molino: 3 o 2</li>
+            <li>ventas lunes ≈ 1800</li>
+          </ul>
+        )}
+
+        {id === 'sitios' && (
+          <ul class="space-y-2.5 text-[15px] text-stone-700">
+            <li class="w-fit max-w-[88%] rounded-2xl rounded-bl-sm bg-white px-3.5 py-2 shadow-sm">¿Qué venden?</li>
+            <li class="w-fit max-w-[88%] rounded-2xl rounded-bl-sm bg-white px-3.5 py-2 shadow-sm">¿Me pasan el menú?</li>
+            <li class="w-fit max-w-[88%] rounded-2xl rounded-bl-sm bg-white px-3.5 py-2 shadow-sm">¿Cuánto cuesta el taco?</li>
+            <li class="text-sm text-stone-500">3 mensajes sin responder</li>
+          </ul>
+        )}
+
+        {id === 'apps' && (
+          <ul class="divide-y divide-stone-200 rounded-xl bg-white text-[15px] shadow-sm">
+            {[['Repartidor', 'Llamada perdida'], ['Repartidor', 'Llamada perdida'], ['Marta Solís', '¿Dónde va mi pedido?'], ['Repartidor', 'No contesta']].map(([quien, que]) => (
+              <li class="px-4 py-2.5"><span class="block font-semibold text-stone-700">{quien}</span><span class="text-red-700">{que}</span></li>
+            ))}
+          </ul>
+        )}
+
+        {id === 'excel' && (
+          <table class="w-full border-collapse bg-white text-sm text-stone-700 shadow-sm">
+            <thead><tr class="bg-emerald-800 text-white"><th class="px-3 py-1.5 text-left">Cliente</th><th class="px-3 py-1.5 text-left">Teléfono</th></tr></thead>
+            <tbody>
+              {[['Juan Pérez', '3125550123'], ['juan perez', '(vacío)'], ['Ana López', '312-555-0101'], ['ANA LOPEZ', '3125550101'], ['C. Ruiz', '#¡VALOR!'], ['Carlos Ruiz', '313 555 0144']].map(([a, b], i) => (
+                <tr class:list={[[1, 3, 4].includes(i) && 'bg-red-50']}>
+                  <td class="border border-stone-200 px-3 py-1.5">{a}</td>
+                  <td class="border border-stone-200 px-3 py-1.5">{b}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        )}
+
+        {id === 'integraciones' && (
+          <ul class="grid grid-cols-2 gap-3 text-lg leading-snug text-stone-700 [font-family:'Segoe_Print','Bradley_Hand',cursive]">
+            <li class="-rotate-3 bg-yellow-200 p-3 shadow-md">cobrar tarjeta</li>
+            <li class="rotate-2 bg-pink-200 p-3 shadow-md">¡falta factura!</li>
+            <li class="rotate-1 bg-sky-200 p-3 shadow-md">¿bajaron el inventario?</li>
+            <li class="-rotate-2 bg-lime-200 p-3 shadow-md">avisar a Marta</li>
+          </ul>
+        )}
+
+        {id === 'revision' && (
+          <div class="overflow-hidden rounded-xl border border-red-200 bg-white shadow-sm">
+            <p class="bg-red-700 px-4 py-2 text-sm font-semibold text-white">El sistema no responde</p>
+            <div class="p-4">
+              <p class="font-display text-5xl font-bold text-red-700">48<span class="text-lg text-stone-500"> / 100</span></p>
+              <ul class="mt-3 space-y-1.5 text-[15px] text-stone-700">
+                <li>Reportes que tardan 9 segundos</li>
+                <li>Contraseñas compartidas</li>
+                <li>Sin respaldos</li>
+              </ul>
+            </div>
+          </div>
+        )}
+      </div>
+    </div>
+
+    <!-- DESPUÉS: cada servicio con su propia pantalla -->
+    <div class:list={['flex min-w-0 flex-col p-5 sm:p-7', caso.fondoDespues]}>
+      <h3 class="font-semibold">{caso.despues}</h3>
+      <div class="flex flex-1 flex-col justify-center pt-4">
+        {id === 'sistemas' && (
+          <div>
+            <div class="flex flex-wrap items-end justify-between gap-4">
+              <div>
+                <p class="text-sm text-amber-200">Ventas de hoy en Café Montaña</p>
+                <p class="font-display text-5xl font-bold tabular-nums">$1,865</p>
+              </div>
+              <p class="rounded-full bg-lime-400 px-3 py-1 text-sm font-bold text-[#2b1d16]">+8 % vs. ayer</p>
+            </div>
+            <div class="mt-5 flex h-28 items-end gap-2" role="img" aria-label="Gráfica de ventas de la semana">
+              {semana.map(([dia, alto], i) => (
+                <div class="flex h-full flex-1 flex-col items-center justify-end gap-1.5">
+                  <span class:list={['w-full rounded-t-md', i === 6 ? 'bg-amber-400' : 'bg-white/20']} style={`height:${alto}%`}></span>
+                  <span class="text-xs text-amber-100">{dia}</span>
+                </div>
+              ))}
+            </div>
+            <ul class="mt-5 space-y-3 rounded-xl bg-white/10 p-4">
+              {existencias.map((e) => (
+                <li>
+                  <p class="flex justify-between gap-3 text-sm"><span>{e.nombre} · {e.quedan}</span><span class="font-semibold">{e.nota}</span></p>
+                  <span class="mt-1.5 block h-2 rounded-full bg-white/15"><span class:list={['block h-full rounded-full', e.color]} style={`width:${e.ancho}`}></span></span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+
+        {id === 'sitios' && (
+          <div class="overflow-hidden rounded-2xl bg-white shadow-xl">
+            <div class="flex items-center justify-between gap-3 px-4 py-3">
+              <p class="font-display text-base font-bold text-amber-900 sm:text-lg">Tacos Carismma</p>
+              <p class="shrink-0 whitespace-nowrap rounded-full bg-amber-100 px-3 py-1 text-sm font-bold text-amber-900">Pedido: $46</p>
+            </div>
+            <div class="grid items-center gap-2 bg-amber-100 px-4 py-4 sm:grid-cols-[1.2fr_1fr]">
+              <p class="font-display text-2xl font-bold leading-tight text-amber-950">Un antojo que se disfruta.</p>
+              <svg viewBox="0 0 220 150" class="mx-auto h-28 w-auto max-w-full" aria-hidden="true">
+                <ellipse cx="110" cy="128" rx="96" ry="14" fill="#92400e" opacity=".18"/><ellipse cx="110" cy="118" rx="92" ry="13" fill="#b45309"/><ellipse cx="110" cy="115" rx="78" ry="8" fill="#d97706"/>
+                <circle cx="62" cy="68" r="12" fill="#65a30d"/><circle cx="84" cy="55" r="13" fill="#92400e"/><circle cx="108" cy="52" r="13" fill="#65a30d"/><circle cx="133" cy="56" r="13" fill="#dc2626"/><circle cx="156" cy="69" r="12" fill="#65a30d"/>
+                <path d="M42 114a68 62 0 01136 0z" fill="#fbbf24" stroke="#d97706" stroke-width="4" stroke-linejoin="round"/><path d="M58 104a52 46 0 0136-38" fill="none" stroke="#fef3c7" stroke-width="5" stroke-linecap="round"/>
+                <circle cx="112" cy="84" r="3" fill="#d97706"/><circle cx="134" cy="96" r="3" fill="#d97706"/><circle cx="92" cy="98" r="3" fill="#d97706"/>
+              </svg>
+            </div>
+            <ul class="divide-y divide-amber-100 px-4">
+              {tacos.map(([nombre, precio]) => (
+                <li class="flex items-center justify-between gap-3 py-2.5"><span class="min-w-0 font-semibold">{nombre}</span><span class="shrink-0 rounded-lg bg-amber-800 px-3 py-1 text-sm font-bold text-white">{precio}</span></li>
+              ))}
+            </ul>
+            <p class="m-3 rounded-xl bg-emerald-700 py-3 text-center font-semibold text-white">Pedir por WhatsApp</p>
+          </div>
+        )}
+
+        {id === 'apps' && (
+          <div class="mx-auto w-full max-w-[290px] overflow-hidden rounded-[2rem] border-[7px] border-slate-950 bg-white text-slate-900 shadow-2xl">
+            <div class="relative bg-sky-100">
+              <svg viewBox="0 -60 280 250" class="block w-full" role="img" aria-label="Mapa con la ruta de entrega">
+                <path d="M0 45h280M0 105h280M0 160h280M55 -60v250M140 -60v250M225 -60v250M0 -15h280" stroke="#fff" stroke-width="12"/>
+                <rect x="70" y="58" width="55" height="34" rx="5" fill="#bbf7d0"/><rect x="155" y="118" width="55" height="29" rx="5" fill="#bae6fd"/>
+                <path d="M30 160H140V105H225V45" fill="none" stroke="#2563eb" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="30" cy="160" r="9" fill="#0f172a"/><circle cx="140" cy="105" r="9" fill="#16a34a"/>
+                <circle cx="225" cy="45" r="17" fill="#2563eb" stroke="#fff" stroke-width="4"/><path d="M218 45l5 5 9-10" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>
+              </svg>
+              <p class="absolute left-3 right-3 top-3 rounded-xl bg-white/95 px-3 py-2 text-sm shadow-lg"><strong>Entrega confirmada</strong><span class="block text-slate-600">La dueña ya la ve en su panel</span></p>
+            </div>
+            <div class="p-4">
+              <p class="font-display text-lg font-bold">Marta Solís</p>
+              <p class="text-sm text-slate-600">Av. Madero 120, Centro</p>
+              <div class="mt-3 flex gap-1.5" aria-hidden="true"><span class="h-2 flex-1 rounded-full bg-green-600"></span><span class="h-2 flex-1 rounded-full bg-blue-600"></span><span class="h-2 flex-1 rounded-full bg-slate-200"></span><span class="h-2 flex-1 rounded-full bg-slate-200"></span></div>
+              <p class="mt-2 text-sm font-semibold text-green-700">1 de 4 entregas completadas</p>
+            </div>
+          </div>
+        )}
+
+        {id === 'excel' && (
+          <div>
+            <p class="flex items-center gap-3 rounded-full bg-white px-4 py-3 text-slate-600 shadow-md ring-2 ring-teal-600">
+              <svg class="h-5 w-5 shrink-0 text-teal-700" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" viewBox="0 0 24 24" aria-hidden="true"><path d={ICONS.search}></path></svg>
+              Buscar cliente…
+            </p>
+            <ul class="mt-4 space-y-3">
+              {clientes.map((c) => (
+                <li class="flex items-center gap-3 rounded-2xl bg-white p-3.5 shadow-sm">
+                  <span class:list={['flex h-12 w-12 shrink-0 items-center justify-center rounded-full font-display font-bold text-white', c.color]} aria-hidden="true">{c.iniciales}</span>
+                  <span class="min-w-0"><span class="block font-bold">{c.nombre}</span><span class="block text-sm text-slate-600">{c.dato}</span></span>
+                </li>
+              ))}
+            </ul>
+            <p class="mt-4 text-center text-sm font-semibold text-teal-800">Sin repetidos, completo y respaldado</p>
+          </div>
+        )}
+
+        {id === 'integraciones' && (
+          <div>
+            <p class="mx-auto w-fit rounded-2xl bg-white px-5 py-3 text-center text-slate-900 shadow-xl"><span class="block text-sm text-slate-600">Entra una venta</span><strong class="font-display text-2xl">$480</strong></p>
+            <span class="mx-auto block h-6 w-0.5 bg-violet-300" aria-hidden="true"></span>
+            <span class="mx-auto block h-0.5 w-1/2 bg-violet-300 max-sm:hidden" aria-hidden="true"></span>
+            <ul class="grid gap-3 sm:grid-cols-2 sm:pt-3">
+              {conexiones.map((c) => (
+                <li class="flex items-center gap-3 rounded-2xl border border-white/15 bg-white/10 p-3.5">
+                  <span class:list={['flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-white', c.color]} aria-hidden="true">
+                    <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d={c.icono}></path></svg>
+                  </span>
+                  <span class="min-w-0"><span class="block font-semibold">{c.titulo}</span><span class="block text-sm text-violet-200">{c.dato}</span></span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+
+        {id === 'revision' && (
+          <div>
+            <div class="relative mx-auto h-40 w-40" role="img" aria-label="Puntuación de 92 sobre 100">
+              <svg viewBox="0 0 120 120" class="h-full w-full -rotate-90" aria-hidden="true">
+                <circle cx="60" cy="60" r="50" fill="none" stroke="#d1fae5" stroke-width="12"/>
+                <circle cx="60" cy="60" r="50" fill="none" stroke="#059669" stroke-width="12" stroke-linecap="round" stroke-dasharray="289 314"/>
+              </svg>
+              <p class="absolute inset-0 flex flex-col items-center justify-center" aria-hidden="true"><span class="font-display text-5xl font-bold text-emerald-800">92</span><span class="text-sm text-slate-600">de 100</span></p>
+            </div>
+            <ul class="mt-5 space-y-3.5">
+              {mejoras.map((m) => (
+                <li>
+                  <p class="flex flex-wrap items-baseline justify-between gap-x-3 text-[15px]"><span class="font-semibold">{m.nombre}</span><span><s class="text-slate-500">{m.antes}</s> <strong class="text-emerald-800">{m.despues}</strong></span></p>
+                  <span class="mt-1.5 block h-2.5 rounded-full bg-emerald-100"><span class="block h-full rounded-full bg-emerald-600" style={`width:${m.ancho}`}></span></span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </div>
+    </div>
+  </div>
+
+  <figcaption class="border-t border-slate-200 px-4 py-2.5 text-sm text-slate-600">
+    {id === 'sitios' ? (
+      <>Menú de Tacos Carismma. <a class="font-semibold text-blue-700 underline underline-offset-4" href="https://tacos-carissma.web.app/menu.html" target="_blank" rel="noopener">Ver el sitio real</a></>
+    ) : (
+      'Datos ficticios.'
+    )}
+  </figcaption>
+</figure>

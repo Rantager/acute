@@ -1,11 +1,4 @@
-// Sección Servicios: tarjetas -> ejemplo ampliado a todo el ancho.
-// Las seis interfaces de ejemplo viven en src/scripts/demos/*.ts (datos ficticios).
-import { initApps } from './demos/apps';
-import { initExcel } from './demos/excel';
-import { initIntegraciones } from './demos/integraciones';
-import { initRevision } from './demos/revision';
-import { initSistemas } from './demos/sistemas';
-import { initSitios } from './demos/sitios';
+// Sección Servicios: tarjetas -> un servicio ampliado a todo el ancho.
 import { q, qa, reduceMotion } from './demos/common';
 
 export function initServices() {
@@ -23,35 +16,6 @@ export function initServices() {
   let current: string | null = null;
   let lastOpener: HTMLElement | null = null;
 
-  const inits: Record<string, (el: HTMLElement) => void> = {
-    sistemas: initSistemas,
-    sitios: initSitios,
-    apps: initApps,
-    excel: initExcel,
-    integraciones: initIntegraciones,
-    revision: initRevision
-  };
-  Object.entries(inits).forEach(([key, fn]) => {
-    const el = section.querySelector<HTMLElement>(`[data-demo="${key}"]`);
-    if (!el) return;
-    fn(el);
-    // Entre la barra de título y la nota al pie queda una zona con desplazamiento propio.
-    // "sistemas" no la necesita: su menú queda fijo y solo se desplaza el contenido.
-    if (key === 'sistemas') return;
-    const body = document.createElement('div');
-    body.className = 'svc-scroll';
-    body.append(...Array.from(el.children).slice(1, -1));
-    el.insertBefore(body, el.lastElementChild);
-  });
-
-  // Pasos de prueba: solo se muestra el primero pendiente
-  const updateSteps = (box: HTMLElement) => {
-    const steps = qa(box, '[data-step]');
-    const next = steps.findIndex((s) => !s.dataset.done);
-    q(box, '[data-step-count]').textContent = next < 0 ? '✓ Listo:' : `Paso ${next + 1} de ${steps.length}:`;
-    q(box, '[data-step-label]').textContent = next < 0 ? 'completaste todos los pasos' : steps[next].dataset.label!;
-  };
-
   // Menú para cambiar de servicio desde el título
   const closeMenus = () => {
     qa(section, '[data-menu-list]').forEach((m) => (m.hidden = true));
@@ -68,15 +32,6 @@ export function initServices() {
   );
   document.addEventListener('click', (e) => {
     if (!(e.target as HTMLElement).closest('[data-menu]')) closeMenus();
-  });
-
-  // Pasos de "Pruébalo tú mismo": se marcan solos cuando la persona los hace
-  window.addEventListener('dm-task', (e) => {
-    const { demo, key } = (e as CustomEvent).detail as { demo: string; key: string };
-    const step = section.querySelector<HTMLElement>(`[data-svc][data-id="${demo}"] [data-step="${key}"]`);
-    if (!step || step.dataset.done) return;
-    step.dataset.done = '1';
-    updateSteps(step.closest<HTMLElement>('[data-steps]')!);
   });
 
   const scrollTop = () => section.scrollIntoView({ behavior: reduceMotion() ? 'auto' : 'smooth', block: 'start' });

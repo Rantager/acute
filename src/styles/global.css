@@ -313,6 +313,11 @@ html[data-theme='light'] .logo-img {
   .dm-site .dm-hero svg { max-width: 100%; height: auto; }
 }
 
+/* Blog en pantallas angostas: al leer un artículo se oculta la presentación */
+@media (max-width: 1023px) {
+  .leyendo-articulo #blog-intro { display: none; }
+}
+
 /* Anillo de puntuación */
 .dm-ring-bar {
   transition: stroke-dashoffset 0.6s ease, stroke 0.3s;

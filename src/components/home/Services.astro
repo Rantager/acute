@@ -1,4 +1,6 @@
 ---
+import Comparativa from './Comparativa.astro';
+
 const services = [
   {
     id: 'sistemas',
@@ -7,11 +9,6 @@ const services = [
     description: 'Desarrollamos sistemas para controlar inventario, ventas, pedidos, citas o clientes, diseñados a partir de los procesos reales de tu negocio.',
     tags: ['Paneles de control', 'Reportes', 'Usuarios y permisos'],
     scenario: 'Una cafetería con una sucursal que hoy lleva el inventario en cuadernos. Este es el sistema que usaría su dueña: ve las ventas del día, cobra desde cualquier computadora o celular y recibe avisos cuando algo se está acabando.',
-    tasks: [
-      { key: 'venta', label: 'Cobra una venta en «Nueva venta»' },
-      { key: 'resumen', label: 'Abre «Resumen» y mira cómo cambió el día' },
-      { key: 'restock', label: 'Reabastece un producto con stock bajo' }
-    ],
     includes: ['Usuarios con permisos por función', 'Reportes de ventas y existencias', 'Historial de cada operación', 'Acceso desde computadora y celular'],
     wide: true
   },
@@ -22,11 +19,6 @@ const services = [
     description: 'Sitios optimizados para aparecer en Google, con diseño adaptable a cualquier pantalla y canales de contacto directos con tu negocio.',
     tags: ['Diseño', 'Google (SEO)', 'Formularios'],
     scenario: 'Tacos Carismma, un negocio de tacos, entamalados y bebidas en Tecomán, Colima. Con su sitio, el cliente elige lo que quiere y arma su pedido para enviarlo por WhatsApp.',
-    tasks: [
-      { key: 'agregar', label: 'Agrega productos al pedido' },
-      { key: 'celular', label: 'Cambia la vista a «Celular»' },
-      { key: 'enviar', label: 'Envía el pedido por WhatsApp' }
-    ],
     includes: ['Diseño adaptable a celular y computadora', 'Optimización para buscadores (SEO)', 'Formularios y contacto por WhatsApp', 'Velocidad de carga cuidada'],
   },
   {
@@ -36,11 +28,6 @@ const services = [
     description: 'Aplicaciones para iPhone y Android que permiten a tu equipo o a tus clientes consultar y registrar información desde cualquier lugar.',
     tags: ['iPhone', 'Android', 'Sin internet'],
     scenario: 'Un negocio con reparto a domicilio. El repartidor usa una app en su celular y la dueña ve en su panel, al momento, qué se entregó y qué sigue pendiente, incluso si el repartidor se queda sin señal.',
-    tasks: [
-      { key: 'ruta', label: 'Abre un pedido e inicia la ruta' },
-      { key: 'offline', label: 'Pon el teléfono «Sin conexión» y avanza un pedido' },
-      { key: 'sync', label: 'Vuelve a conectar y mira el panel' }
-    ],
     includes: ['Disponibles en iPhone y Android', 'Sincronización con tu sistema', 'Operación con conexión limitada', 'Notificaciones a los usuarios'],
   },
   {
@@ -50,11 +37,6 @@ const services = [
     description: 'Trasladamos la información que hoy administras en hojas de cálculo a un sistema centralizado, depurada y con respaldos.',
     tags: ['Excel', 'Nube', 'Respaldos'],
     scenario: 'Un negocio que guarda a sus clientes en un archivo de Excel con nombres repetidos, teléfonos incompletos y fechas de todo tipo. Aquí se ve cómo ese archivo se limpia y se convierte en un sistema donde encontrar a un cliente toma segundos.',
-    tasks: [
-      { key: 'problema', label: 'Toca un problema para ver dónde está' },
-      { key: 'importar', label: 'Pulsa «Importar y depurar»' },
-      { key: 'busqueda', label: 'Busca un cliente en el sistema' }
-    ],
     includes: ['Depuración de duplicados y formatos', 'Carga validada de la información', 'Respaldos automáticos', 'Búsqueda y reportes inmediatos'],
     wide: true
   },
@@ -64,11 +46,7 @@ const services = [
     title: 'Integración de herramientas',
     description: 'Conectamos facturación, pagos, CRM y mensajería para que la información fluya entre sistemas sin captura duplicada.',
     tags: ['Facturación', 'Pagos en línea', 'WhatsApp'],
-    scenario: 'Cuando alguien compra en la tienda en línea, normalmente una persona tiene que cobrar, facturar, descontar el inventario y avisar al cliente, cada cosa por separado. Aquí todo ocurre solo; apaga una integración para ver qué tendrías que hacer a mano.',
-    tasks: [
-      { key: 'simular', label: 'Simula una venta' },
-      { key: 'apagar', label: 'Apaga una integración y simula otra vez' }
-    ],
+    scenario: 'Cuando alguien compra en la tienda en línea, normalmente una persona tiene que cobrar, facturar, descontar el inventario y avisar al cliente, cada cosa por separado. Con las herramientas conectadas, todo ocurre solo.',
     includes: ['Facturación electrónica', 'Pasarelas de pago en línea', 'Notificaciones por WhatsApp o correo', 'Sincronización de inventario'],
     wide: true
   },
@@ -79,11 +57,6 @@ const services = [
     description: 'Evaluamos el rendimiento, la seguridad y el orden de un sistema existente, y entregamos un informe con prioridades y recomendaciones.',
     tags: ['Velocidad', 'Seguridad'],
     scenario: 'Una distribuidora cuyo sistema se volvió lento y le preocupa su seguridad. Esto es lo que recibe después de una revisión: un informe claro con qué arreglar primero y cuánto mejora el sistema al corregirlo.',
-    tasks: [
-      { key: 'filtrar', label: 'Filtra los hallazgos de prioridad «Alta»' },
-      { key: 'aplicar', label: 'Marca una recomendación como aplicada' },
-      { key: 'meta', label: 'Lleva la puntuación a 85 o más' }
-    ],
     includes: ['Diagnóstico de rendimiento', 'Revisión de accesos y seguridad', 'Informe priorizado de hallazgos', 'Plan de corrección'],
   }
 ];
@@ -107,7 +80,7 @@ const serviceSchema = {
   <div class="max-w-3xl" data-intro>
     <h1 id="servicios-titulo" class="text-balance text-4xl font-bold text-ink sm:text-5xl">Servicios de desarrollo de software</h1>
     <p class="mt-4 text-lg leading-relaxed text-ink-2">
-      Desarrollamos soluciones a la medida para negocios en <strong class="text-ink">Colima, Tecomán</strong> y todo México. Elige un servicio para abrir un ejemplo interactivo de cómo funciona.
+      Desarrollamos soluciones a la medida para negocios en <strong class="text-ink">Colima, Tecomán</strong> y todo México. Elige un servicio para ver cómo funciona.
     </p>
   </div>
 
@@ -132,7 +105,7 @@ const serviceSchema = {
             aria-controls={`panel-${s.id}`}
             class="inline-flex items-center gap-1.5 font-semibold text-accent underline underline-offset-4 after:absolute after:inset-0 after:content-[''] group-hover:no-underline"
           >
-            Ver ejemplo interactivo<span class="visually-hidden">: {s.title}</span>
+            Ver cómo funciona<span class="visually-hidden">: {s.title}</span>
             <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path></svg>
           </button>
         </div>
@@ -140,7 +113,7 @@ const serviceSchema = {
     ))}
   </div>
 
-  <!-- Vista 2: el ejemplo toma el protagonismo -->
+  <!-- Vista 2: un servicio a todo el ancho -->
   <div data-detail hidden>
     <div>
       {services.map((s) => (
@@ -171,15 +144,11 @@ const serviceSchema = {
                   </nav>
                 </div>
               </div>
-              <p class="pb-2 text-base text-ink-2" aria-live="polite" data-steps>
-                <span data-step-count>Paso 1 de {s.tasks.length}:</span>{' '}
-                <strong class="text-ink" data-step-label>{s.tasks[0].label}</strong>
-                {s.tasks.map((t) => (<span data-step={t.key} data-label={t.label} hidden></span>))}
-              </p>
             </div>
 
-          <!-- 3. El ejemplo, grande -->
-          <div class="svc-stage mt-3" data-demo={s.id}></div>
+          <div class="mt-4">
+            <Comparativa id={s.id} />
+          </div>
 
           <div class="mt-12 max-w-3xl">
             <h3 class="text-2xl font-bold text-ink">El escenario</h3>
