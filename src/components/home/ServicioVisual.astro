@@ -1,0 +1,342 @@
+---
+// Pantalla estática que acompaña cada punto de "Lo que resuelve".
+// Representa la herramienta funcionando; los colores son fijos (se ve igual en tema claro y oscuro).
+// Los datos son ficticios, salvo el menú de Tacos Carismma.
+import { ICONS } from '../../lib/dm-icons';
+
+interface Props {
+  id: string;
+  n: number;
+}
+const { id, n } = Astro.props as Props;
+const k = `${id}-${n}`;
+
+const card = 'w-full max-w-sm rounded-2xl bg-white p-4 text-[15px] text-slate-900 shadow-xl sm:p-5';
+const phone = 'w-[236px] max-w-full overflow-hidden rounded-[2rem] border-[8px] border-slate-950 bg-white text-sm text-slate-900 shadow-2xl';
+const fila = 'flex items-center justify-between gap-3 border-b border-slate-100 py-2 last:border-0';
+const chip = 'shrink-0 rounded-full px-2.5 py-0.5 text-xs font-semibold';
+const ico = (name: string) => ICONS[name];
+
+const semana = [40, 55, 48, 70, 62, 88, 74];
+const tacos = [['Taco de puerco', '$14'], ['Taco de chicharrón', '$14'], ['Taco mixto', '$18'], ['Agua de horchata', '$20']];
+const equipo = [
+  ['A', 'Ana', 'Dueña', 'Todo', 'bg-blue-600'],
+  ['L', 'Luis', 'Cajero', 'Cobrar', 'bg-teal-600'],
+  ['M', 'Marta', 'Almacén', 'Inventario', 'bg-amber-600']
+];
+const clientes = [
+  ['JP', 'Juan Pérez', '312 555 0123 · Colima', 'bg-teal-600'],
+  ['JM', 'Juana Martínez', '312 555 0188 · Villa de Álvarez', 'bg-indigo-600']
+];
+const conexiones = [
+  ['card', 'Pago cobrado', 'bg-emerald-500'],
+  ['receipt', 'Factura enviada', 'bg-sky-500'],
+  ['box', 'Inventario al día', 'bg-amber-500'],
+  ['bell', 'Cliente avisado', 'bg-fuchsia-500']
+];
+---
+<div class="flex w-full justify-center" aria-hidden="true">
+  {/* ---------------- Sistemas de gestión ---------------- */}
+  {k === 'sistemas-0' && (
+    <div class="w-full max-w-sm rounded-2xl bg-[#2b1d16] p-5 text-white shadow-xl">
+      <p class="text-sm text-amber-200">Ventas de hoy</p>
+      <p class="flex flex-wrap items-center gap-3 font-display text-4xl font-bold tabular-nums">$1,865 <span class="rounded-full bg-lime-400 px-2.5 py-0.5 font-sans text-xs font-bold text-[#2b1d16]">+8 % vs. ayer</span></p>
+      <div class="mt-5 flex h-24 items-end gap-2">
+        {semana.map((h, i) => <span class:list={['flex-1 rounded-t-md', i === 5 ? 'bg-amber-400' : 'bg-white/20']} style={`height:${h}%`}></span>)}
+      </div>
+      <div class="mt-1.5 flex justify-between text-xs text-amber-100/80">{['L', 'M', 'M', 'J', 'V', 'Hoy', 'D'].map((d) => <span class="flex-1 text-center">{d}</span>)}</div>
+      <p class="mt-4 rounded-xl bg-white/10 px-3 py-2 text-sm">Lo más vendido: <strong>Café americano</strong></p>
+    </div>
+  )}
+  {k === 'sistemas-1' && (
+    <div class={card}>
+      <p class="mb-1 font-semibold">Inventario</p>
+      {[['Café en grano', '22', ''], ['Termo de acero', '8', ''], ['Café descafeinado', '4', 'Surtir'], ['Filtros de papel', '36', '']].map(([p, c, s]) => (
+        <p class={fila}><span>{p}</span><span class="flex items-center gap-2 font-bold tabular-nums">{s && <span class:list={[chip, 'bg-orange-100 text-orange-800']}>{s}</span>}<span class:list={[s && 'text-orange-700']}>{c}</span></span></p>
+      ))}
+      <p class="mt-3 rounded-xl bg-slate-50 px-3 py-2 text-sm text-slate-600">Venta de las 12:41 · <strong class="text-slate-900">Termo de acero 9 → 8</strong></p>
+    </div>
+  )}
+  {k === 'sistemas-2' && (
+    <div class={phone}>
+      <div class="h-[300px] bg-gradient-to-b from-slate-800 to-slate-600 px-3 pt-10 text-white">
+        <p class="text-center font-display text-4xl font-semibold">9:41</p>
+        <p class="mb-6 text-center text-xs text-white/70">martes 4 de diciembre</p>
+        <div class="rounded-2xl bg-white/95 px-3 py-2.5 text-slate-900">
+          <p class="text-[11px] uppercase text-slate-500">Café Brasa · ahora</p>
+          <p class="font-semibold leading-snug">Quedan 4: Café descafeinado</p>
+          <p class="text-xs text-slate-600">Pídelo al proveedor antes del fin de semana.</p>
+        </div>
+      </div>
+    </div>
+  )}
+  {k === 'sistemas-3' && (
+    <div class={card}>
+      <p class="mb-1 font-semibold">Equipo</p>
+      {equipo.map(([i, nom, rol, acc, bg]) => (
+        <div class={fila}>
+          <span class="flex items-center gap-3"><span class:list={['flex h-9 w-9 items-center justify-center rounded-full font-semibold text-white', bg]}>{i}</span><span><strong class="block">{nom}</strong><span class="text-sm text-slate-500">{rol}</span></span></span>
+          <span class:list={[chip, 'bg-slate-100 text-slate-700']}>{acc}</span>
+        </div>
+      ))}
+    </div>
+  )}
+
+  {/* ---------------- Sitios web ---------------- */}
+  {k === 'sitios-0' && (
+    <div class={card}>
+      <p class="mb-4 flex items-center gap-2 rounded-full border border-slate-300 px-4 py-2 text-slate-600"><svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" viewBox="0 0 24 24"><path d={ico('search')}></path></svg>tacos en tecomán</p>
+      <div class="rounded-xl bg-emerald-50 p-3 ring-2 ring-emerald-600/40">
+        <p class="text-xs text-slate-500">tacos-carissma.web.app</p>
+        <p class="text-lg leading-snug text-[#1a0dab]">Tacos Carismma · Menú y pedidos</p>
+        <p class="text-sm text-slate-600"><span class="text-emerald-700">Abierto ahora</span> · Tecomán, Colima</p>
+      </div>
+      <div class="mt-3 px-3 opacity-50"><p class="text-xs text-slate-500">directorio-local.com</p><p class="text-[#1a0dab]">Taquerías en Colima</p></div>
+    </div>
+  )}
+  {k === 'sitios-1' && (
+    <div class={phone}>
+      <div class="bg-amber-900 px-4 py-3 text-white"><p class="font-display text-lg font-bold">Tacos Carismma</p><p class="text-xs text-amber-100">Abierto · 7 pm a 1 am</p></div>
+      {tacos.map(([t, p]) => <p class="flex justify-between border-b border-amber-100 px-4 py-2.5"><span>{t}</span><strong class="text-amber-900">{p}</strong></p>)}
+      <p class="m-3 rounded-xl bg-emerald-700 py-2.5 text-center font-semibold text-white">Pedir por WhatsApp</p>
+    </div>
+  )}
+  {k === 'sitios-2' && (
+    <div class={phone}>
+      <div class="bg-[#075e54] px-4 py-3 font-semibold text-white">Tacos Carismma</div>
+      <div class="h-[230px] bg-[#e5ddd5] p-3">
+        <div class="ml-auto w-[88%] rounded-xl bg-[#dcf8c6] px-3 py-2 shadow-sm">
+          Hola, quiero:<br />2 × Taco de puerco<br />1 × Taco mixto<br /><strong>Total $46</strong>
+          <span class="block text-right text-[11px] text-slate-500">12:41 ✓✓</span>
+        </div>
+        <div class="mt-2 w-[70%] rounded-xl bg-white px-3 py-2 shadow-sm">¡Listo! En 20 min sale tu pedido.</div>
+      </div>
+    </div>
+  )}
+  {k === 'sitios-3' && (
+    <div class="flex items-end gap-4">
+      <div class="w-[220px] overflow-hidden rounded-xl bg-white shadow-xl sm:w-[260px]">
+        <div class="flex items-center justify-between bg-amber-900 px-3 py-2 text-xs font-semibold text-white"><span>Tacos Carismma</span><span>Menú · Contacto</span></div>
+        <div class="grid grid-cols-2 gap-2 p-3">{tacos.map(([t, p]) => <span class="rounded-lg bg-amber-50 p-2 text-[11px] text-amber-950">{t}<strong class="block">{p}</strong></span>)}</div>
+      </div>
+      <div class="w-[84px] overflow-hidden rounded-2xl border-[5px] border-slate-950 bg-white">
+        <div class="bg-amber-900 px-1.5 py-1 text-[8px] font-semibold text-white">Tacos Carismma</div>
+        <div class="grid gap-1 p-1.5">{tacos.map(([t, p]) => <span class="rounded bg-amber-50 px-1 py-0.5 text-[7px] text-amber-950">{t} <strong>{p}</strong></span>)}</div>
+      </div>
+    </div>
+  )}
+
+  {/* ---------------- Aplicaciones móviles ---------------- */}
+  {k === 'apps-0' && (
+    <div class={phone}>
+      <div class="relative bg-sky-100">
+        <svg viewBox="0 -40 280 230" class="block w-full">
+          <path d="M0 45h280M0 105h280M0 160h280M55 -40v230M140 -40v230M225 -40v230" stroke="#fff" stroke-width="12" />
+          <rect x="70" y="58" width="55" height="34" rx="5" fill="#bbf7d0" /><rect x="155" y="118" width="55" height="29" rx="5" fill="#bae6fd" />
+          <path d="M30 160H140V105H225V45" fill="none" stroke="#2563eb" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="30" cy="160" r="9" fill="#0f172a" /><circle cx="140" cy="105" r="10" fill="#16a34a" /><path d="M135 105l4 4 7-8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" />
+          <circle cx="225" cy="45" r="14" fill="#2563eb" stroke="#fff" stroke-width="4" />
+        </svg>
+      </div>
+      <div class="p-3">
+        <p class="font-semibold">Ruta de hoy</p>
+        {[['Marta Solís', 'Entregado', 'bg-green-100 text-green-800'], ['Jorge Ríos', 'En camino', 'bg-blue-100 text-blue-800'], ['Lucía Gil', 'Pendiente', 'bg-slate-100 text-slate-700']].map(([c, e, cls]) => (
+          <p class={fila}><span>{c}</span><span class:list={[chip, cls]}>{e}</span></p>
+        ))}
+      </div>
+    </div>
+  )}
+  {k === 'apps-1' && (
+    <div class={phone}>
+      <div class="bg-blue-600 px-4 py-3 text-white"><p class="text-xs text-blue-100">Entrega 1 de 4</p><p class="font-semibold">Marta Solís · Av. Madero 120</p></div>
+      <div class="p-3">
+        <div class="flex h-24 items-center justify-center rounded-xl bg-gradient-to-br from-amber-100 to-amber-200">
+          <svg class="h-12 w-12 text-amber-700" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" viewBox="0 0 24 24"><path d={ico('box')}></path></svg>
+        </div>
+        <p class="mt-1 text-xs text-slate-500">Foto de la entrega · 12:41</p>
+        <div class="mt-2 rounded-xl border border-dashed border-slate-300 p-2">
+          <svg viewBox="0 0 200 40" class="h-9 w-full"><path d="M10 28c15-20 25 12 38-2s18-18 26 2 20-6 30-10 16 14 30 6 24-10 40-4" fill="none" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round" /></svg>
+          <p class="text-center text-xs text-slate-500">Firma del cliente</p>
+        </div>
+        <p class="mt-3 rounded-xl bg-green-600 py-2.5 text-center font-semibold text-white">✓ Entrega confirmada</p>
+      </div>
+    </div>
+  )}
+  {k === 'apps-2' && (
+    <div class={phone}>
+      <p class="bg-amber-100 px-4 py-2 text-xs font-semibold text-amber-900">Sin señal · se enviará al reconectar</p>
+      <div class="p-3">
+        <p class="font-semibold">Guardado en el celular</p>
+        {[['Entrega Marta Solís', '12:41'], ['Entrega Jorge Ríos', '13:05'], ['Cobro en efectivo $260', '13:06']].map(([t, h]) => (
+          <p class={fila}><span class="flex items-center gap-2"><svg class="h-4 w-4 shrink-0 text-amber-600" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" viewBox="0 0 24 24"><path d={ico('clock')}></path></svg>{t}</span><span class="text-xs text-slate-500">{h}</span></p>
+        ))}
+        <p class="mt-3 rounded-xl bg-slate-100 px-3 py-2 text-center text-xs text-slate-600">3 registros esperando señal</p>
+      </div>
+    </div>
+  )}
+  {k === 'apps-3' && (
+    <div class={phone}>
+      <div class="h-[300px] bg-gradient-to-b from-indigo-900 to-blue-700 px-3 pt-10 text-white">
+        <p class="text-center font-display text-4xl font-semibold">1:12</p>
+        <p class="mb-6 text-center text-xs text-white/70">martes 4 de diciembre</p>
+        <div class="rounded-2xl bg-white/95 px-3 py-2.5 text-slate-900">
+          <p class="text-[11px] uppercase text-slate-500">Florería Lirio · ahora</p>
+          <p class="font-semibold leading-snug">Tu pedido va en camino</p>
+          <p class="text-xs text-slate-600">Llega en unos 15 minutos.</p>
+        </div>
+      </div>
+    </div>
+  )}
+
+  {/* ---------------- Migración de Excel ---------------- */}
+  {k === 'excel-0' && (
+    <div class="w-full max-w-sm">
+      <p class="flex items-center gap-3 rounded-full bg-white px-4 py-3 text-slate-900 shadow-md ring-2 ring-teal-600">
+        <svg class="h-5 w-5 shrink-0 text-teal-700" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" viewBox="0 0 24 24"><path d={ico('search')}></path></svg>
+        jua
+      </p>
+      <ul class="mt-3 space-y-2.5">
+        {clientes.map(([ini, nom, dato, bg]) => (
+          <li class="flex items-center gap-3 rounded-2xl bg-white p-3 text-slate-900 shadow-sm">
+            <span class:list={['flex h-11 w-11 shrink-0 items-center justify-center rounded-full font-display font-bold text-white', bg]}>{ini}</span>
+            <span class="min-w-0"><strong class="block">{nom}</strong><span class="block text-sm text-slate-600">{dato}</span></span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )}
+  {k === 'excel-1' && (
+    <div class={card}>
+      <p class="mb-2 text-sm font-semibold text-slate-500">3 registros encontrados</p>
+      {['juan perez', 'JUAN PÉREZ', 'J. Perez'].map((x) => <p class="border-b border-slate-100 py-1.5 text-slate-500 line-through decoration-red-400">{x}</p>)}
+      <p class="my-2 text-center text-teal-700">↓</p>
+      <p class="flex items-center justify-between rounded-xl bg-teal-50 px-3 py-2.5 ring-1 ring-teal-600/30"><span><strong class="block">Juan Pérez</strong><span class="text-sm text-slate-600">312 555 0123 · Colima</span></span><span class:list={[chip, 'bg-teal-600 text-white']}>1 solo</span></p>
+    </div>
+  )}
+  {k === 'excel-2' && (
+    <div class={card}>
+      <p class="font-semibold">Ana López</p>
+      <p class="text-sm text-slate-600">Saldo pendiente: <strong class="text-slate-900">$1,200</strong></p>
+      <p class="mt-3 rounded-xl bg-teal-50 px-3 py-2 text-sm text-teal-900">Actualizado hace 1 min por <strong>Luis</strong></p>
+      <div class="mt-4 flex items-center justify-between">
+        {[['L', 'bg-teal-600', 'Cobranza'], ['A', 'bg-indigo-600', 'Ventas'], ['R', 'bg-rose-600', 'Dirección']].map(([i, bg, area]) => (
+          <span class="flex flex-col items-center gap-1 text-xs text-slate-600"><span class:list={['flex h-9 w-9 items-center justify-center rounded-full font-semibold text-white', bg]}>{i}</span>{area}</span>
+        ))}
+      </div>
+      <p class="mt-3 text-center text-xs text-slate-500">Los tres ven el mismo dato</p>
+    </div>
+  )}
+  {k === 'excel-3' && (
+    <div class={card}>
+      <p class="mb-1 flex items-center gap-2 font-semibold"><svg class="h-5 w-5 text-teal-700" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d={ico('database')}></path></svg>Copias de seguridad</p>
+      {['Hoy, 3:00 am', 'Ayer, 3:00 am', 'Domingo, 3:00 am', 'Sábado, 3:00 am'].map((d) => (
+        <p class={fila}><span>{d}</span><span class:list={[chip, 'bg-emerald-100 text-emerald-800']}>✓ Guardada</span></p>
+      ))}
+    </div>
+  )}
+
+  {/* ---------------- Integraciones ---------------- */}
+  {k === 'integraciones-0' && (
+    <div class="w-full max-w-sm rounded-2xl bg-gradient-to-br from-violet-950 to-slate-900 p-5 text-white shadow-xl">
+      <p class="mx-auto w-fit rounded-2xl bg-white px-5 py-2.5 text-center text-slate-900"><span class="block text-xs text-slate-500">Entra una venta</span><strong class="font-display text-2xl">$480</strong></p>
+      <span class="mx-auto block h-5 w-0.5 bg-violet-300"></span>
+      <ul class="grid grid-cols-2 gap-2.5">
+        {conexiones.map(([i, t, bg]) => (
+          <li class="flex items-center gap-2 rounded-xl border border-white/15 bg-white/10 p-2.5 text-sm">
+            <span class:list={['flex h-8 w-8 shrink-0 items-center justify-center rounded-lg', bg]}><svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d={ico(i)}></path></svg></span>{t}
+          </li>
+        ))}
+      </ul>
+    </div>
+  )}
+  {k === 'integraciones-1' && (
+    <div class={card}>
+      <p class="text-xs text-slate-500">Para: cliente@correo.com</p>
+      <p class="mt-1 font-semibold">Tu factura de Ferretería El Tornillo</p>
+      <p class="mt-2 text-sm text-slate-600">Gracias por tu compra. Adjuntamos tu factura por <strong class="text-slate-900">$480.00</strong>.</p>
+      <div class="mt-3 flex gap-2">
+        {['Factura.pdf', 'Factura.xml'].map((f) => <span class="flex items-center gap-1.5 rounded-lg border border-slate-200 px-2.5 py-1.5 text-sm"><svg class="h-4 w-4 text-violet-700" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d={ico('file')}></path></svg>{f}</span>)}
+      </div>
+      <p class="mt-3 text-xs text-slate-500">Enviada automáticamente · 12:41</p>
+    </div>
+  )}
+  {k === 'integraciones-2' && (
+    <div class={card}>
+      <p class="mb-1 font-semibold">Cobros de hoy</p>
+      {[['Tarjeta', '$480'], ['Transferencia', '$1,250'], ['Tarjeta', '$315']].map(([m, c]) => (
+        <p class={fila}><span><strong class="block tabular-nums">{c}</strong><span class="text-sm text-slate-500">{m}</span></span><span class:list={[chip, 'bg-violet-100 text-violet-800']}>✓ Registrado</span></p>
+      ))}
+      <p class="mt-3 flex justify-between rounded-xl bg-slate-50 px-3 py-2 text-sm"><span>Total del día</span><strong class="tabular-nums">$2,045</strong></p>
+    </div>
+  )}
+  {k === 'integraciones-3' && (
+    <div class={phone}>
+      <div class="bg-[#075e54] px-4 py-3 font-semibold text-white">Clínica Dental Sonrisa</div>
+      <div class="h-[230px] space-y-2 bg-[#e5ddd5] p-3">
+        <div class="w-[88%] rounded-xl bg-white px-3 py-2 shadow-sm">Hola, Marta. Te recordamos tu cita <strong>mañana a las 10:00</strong>.<span class="block text-right text-[11px] text-slate-500">9:00</span></div>
+        <div class="ml-auto w-fit rounded-xl bg-[#dcf8c6] px-3 py-2 shadow-sm">Confirmo, gracias</div>
+        <div class="w-[70%] rounded-xl bg-white px-3 py-2 shadow-sm">¡Te esperamos!</div>
+      </div>
+    </div>
+  )}
+
+  {/* ---------------- Revisión de sistemas ---------------- */}
+  {k === 'revision-0' && (
+    <div class={card}>
+      <div class="flex items-center gap-4">
+        <div class="relative h-24 w-24 shrink-0">
+          <svg viewBox="0 0 120 120" class="h-full w-full -rotate-90"><circle cx="60" cy="60" r="50" fill="none" stroke="#ffe4e6" stroke-width="12" /><circle cx="60" cy="60" r="50" fill="none" stroke="#e11d48" stroke-width="12" stroke-linecap="round" stroke-dasharray="151 314" /></svg>
+          <p class="absolute inset-0 flex flex-col items-center justify-center"><strong class="font-display text-3xl text-rose-700">48</strong><span class="text-xs text-slate-500">de 100</span></p>
+        </div>
+        <p class="font-semibold leading-snug">Calificación general de tu sistema</p>
+      </div>
+      {[['Velocidad', '35%', 'bg-rose-500', 'Lenta'], ['Seguridad', '45%', 'bg-orange-500', 'Riesgo'], ['Respaldos', '10%', 'bg-rose-500', 'Sin respaldos']].map(([a, w, bg, t]) => (
+        <div class="mt-3">
+          <p class="flex justify-between text-sm"><span class="font-semibold">{a}</span><span class="text-slate-600">{t}</span></p>
+          <span class="mt-1 block h-2 rounded-full bg-slate-100"><span class:list={['block h-full rounded-full', bg]} style={`width:${w}`}></span></span>
+        </div>
+      ))}
+    </div>
+  )}
+  {k === 'revision-1' && (
+    <div class={card}>
+      <p class="mb-2 font-semibold">Qué arreglar primero</p>
+      {[['Urgente', 'bg-rose-100 text-rose-800', 'No hay copias de seguridad'], ['Importante', 'bg-orange-100 text-orange-800', 'Contraseñas compartidas'], ['Mejora', 'bg-sky-100 text-sky-800', 'Reportes que tardan 9 segundos']].map(([p, cls, t]) => (
+        <div class="border-b border-slate-100 py-2.5 last:border-0">
+          <span class:list={[chip, cls]}>{p}</span><span class="mt-1 block">{t}</span>
+        </div>
+      ))}
+    </div>
+  )}
+  {k === 'revision-2' && (
+    <div class={card}>
+      <p class="mb-2 font-semibold">Accesos al sistema</p>
+      <div class="rounded-xl bg-rose-50 p-3 ring-1 ring-rose-200">
+        <p class="flex items-center gap-2 font-semibold text-rose-800"><svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d={ico('users')}></path></svg>Usuario “admin”</p>
+        <p class="text-sm text-rose-900">Lo usan 5 personas con la misma contraseña.</p>
+      </div>
+      <p class="my-2 text-center text-slate-400">↓</p>
+      <div class="rounded-xl bg-emerald-50 p-3 ring-1 ring-emerald-200">
+        <p class="flex items-center gap-2 font-semibold text-emerald-800"><svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d={ico('shield')}></path></svg>Recomendación</p>
+        <p class="text-sm text-emerald-900">Un usuario por persona, cada uno con lo que necesita ver.</p>
+      </div>
+    </div>
+  )}
+  {k === 'revision-3' && (
+    <div class={card}>
+      <p class="mb-3 font-semibold">¿Arreglar o empezar de nuevo?</p>
+      <div class="grid grid-cols-2 gap-3">
+        <div class="rounded-xl bg-emerald-50 p-3 ring-2 ring-emerald-600">
+          <span class:list={[chip, 'bg-emerald-600 text-white']}>Recomendado</span>
+          <p class="mt-2 font-semibold">Arreglar</p>
+          <p class="text-sm text-slate-600">Lo esencial funciona bien; se corrigen 3 puntos.</p>
+        </div>
+        <div class="rounded-xl bg-slate-50 p-3">
+          <span class="block h-[22px]"></span>
+          <p class="mt-2 font-semibold">Rehacer</p>
+          <p class="text-sm text-slate-600">Más tiempo y costo, sin una ventaja clara.</p>
+        </div>
+      </div>
+    </div>
+  )}
+</div>

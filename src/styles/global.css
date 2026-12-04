@@ -224,154 +224,20 @@ html[data-theme='light'] .logo-img {
   }
 }
 
-/* ------------------------------------------------------------------
-   Servicios: interfaces de ejemplo.
-   Se ven como capturas de un producto real, con su propia paleta clara
-   (independiente del tema del sitio) y contrastes AA.
-------------------------------------------------------------------- */
-@layer components {
-  .dm-window {
-    @apply relative overflow-hidden rounded-2xl border border-slate-300 bg-white text-slate-900 shadow-2xl;
-  }
-  .dm-window :focus-visible {
-    outline-color: #1d4ed8;
-  }
-  .dm-titlebar {
-    @apply flex items-center gap-2 border-b border-slate-200 bg-slate-100 px-4 py-2.5;
-  }
-  .dm-dot {
-    @apply h-3 w-3 rounded-full bg-slate-300;
-  }
-  .dm-card {
-    @apply rounded-xl border border-slate-200 bg-white p-4;
-  }
-  .dm-soft {
-    @apply rounded-xl border border-slate-200 bg-slate-50 p-4;
-  }
-  .dm-tab {
-    @apply whitespace-nowrap border-b-2 border-transparent px-4 py-3 text-sm font-semibold text-slate-600 transition-colors hover:text-slate-900 aria-selected:border-blue-600 aria-selected:text-blue-700;
-  }
-  .dm-btn {
-    @apply inline-flex min-h-[40px] items-center justify-center gap-2 rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-sm font-semibold text-slate-800 transition-colors hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-50;
-  }
-  .dm-btn[aria-pressed='true'] {
-    @apply border-blue-600 bg-blue-50 text-blue-800;
-  }
-  .dm-btn-primary {
-    @apply border-transparent bg-blue-600 text-white hover:bg-blue-700;
-  }
-  .dm-input {
-    @apply w-full rounded-lg border border-slate-400 bg-white px-3 py-2 text-base text-slate-900 placeholder:text-slate-500;
-  }
-  .dm-label {
-    @apply mb-1 block text-sm font-semibold text-slate-800;
-  }
-  .dm-chip {
-    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-sm font-semibold;
-  }
-  .dm-ok { @apply bg-emerald-100 text-emerald-800; }
-  .dm-warn { @apply bg-amber-100 text-amber-900; }
-  .dm-err { @apply bg-red-100 text-red-800; }
-  .dm-info { @apply bg-blue-100 text-blue-800; }
-  .dm-muted { @apply bg-slate-100 text-slate-700; }
-
-  /* Interruptor accesible */
-  .dm-switch {
-    @apply relative inline-flex h-7 w-12 shrink-0 cursor-pointer items-center rounded-full bg-slate-400 transition-colors;
-  }
-  /* Zona táctil más alta que el interruptor visible */
-  .dm-switch::before {
-    content: '';
-    @apply absolute -inset-y-2 inset-x-0;
-  }
-  .dm-switch::after {
-    content: '';
-    @apply absolute left-1 h-5 w-5 rounded-full bg-white shadow transition-transform;
-  }
-  .dm-switch[aria-checked='true'] {
-    @apply bg-blue-600;
-  }
-  .dm-switch[aria-checked='true']::after {
-    transform: translateX(1.25rem);
-  }
-}
-
-/* Vista previa de sitio web: el contenido se adapta al ancho del "dispositivo" */
-.dm-site[data-device='tablet'] .dm-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.dm-site[data-device='mobile'] .dm-cols { grid-template-columns: minmax(0, 1fr); }
-.dm-site[data-device='mobile'] .dm-hero { grid-template-columns: minmax(0, 1fr); }
-.dm-site[data-device='mobile'] .dm-hero-title { font-size: 1.5rem; line-height: 1.15; }
-.dm-site[data-device='mobile'] .dm-links { display: none; }
-.dm-site .dm-burger { display: none; }
-.dm-site[data-device='mobile'] .dm-burger { display: inline-flex; }
-
-/* En un celular real, la vista "computadora" del sitio de ejemplo también se acomoda a lo ancho */
-@media (max-width: 639px) {
-  .dm-site .dm-cols { grid-template-columns: minmax(0, 1fr); }
-  .dm-site .dm-links { display: none; }
-  .dm-site .dm-hero-title { font-size: 1.75rem; line-height: 1.15; }
-  .dm-site .dm-hero svg { max-width: 100%; height: auto; }
-}
-
 /* Blog en pantallas angostas: al leer un artículo se oculta la presentación */
 @media (max-width: 1023px) {
   .leyendo-articulo #blog-intro { display: none; }
 }
 
-/* Anillo de puntuación */
-.dm-ring-bar {
-  transition: stroke-dashoffset 0.6s ease, stroke 0.3s;
+/* ------------------------------------------------------------------
+   Servicios: cada servicio tiene su color (--svc) para el fondo de sus pantallas
+------------------------------------------------------------------- */
+.svc-vis {
+  background: color-mix(in srgb, var(--svc) 12%, transparent);
 }
-
-/* Paquete que recorre el flujo de integraciones */
-.dm-step-done {
-  @apply border-emerald-300 bg-emerald-50;
+.svc-detalle:not([hidden]) {
+  animation: svc-entra 0.35s ease-out;
 }
-
-@layer components {
-  /* Menú lateral oscuro de las interfaces de ejemplo */
-  .dm-nav {
-    @apply flex items-center gap-2.5 whitespace-nowrap rounded-lg px-3 py-2.5 text-base font-semibold text-slate-200 transition-colors hover:bg-white/10 aria-selected:bg-white aria-selected:text-slate-900;
-  }
-  @media (max-width: 639px) {
-    .dm-nav { @apply justify-center gap-1.5 px-2 text-sm; }
-  }
-  .dm-nav:focus-visible {
-    outline-color: #fbbf24;
-  }
-}
-
-/* Las rejillas de las interfaces de ejemplo nunca deben ser más anchas que su ventana en pantallas chicas */
-@layer base {
-  .dm-window :where(.grid) {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
-
-/* Servicios: en escritorio, el ejemplo se ajusta a la altura de la pantalla */
-@media (min-width: 1024px) {
-  .svc-stage.dm-window {
-    display: flex;
-    flex-direction: column;
-    max-height: max(560px, calc(100vh - 13.75rem));
-  }
-  .svc-stage[data-demo='sistemas'] {
-    height: max(560px, calc(100vh - 13.75rem));
-    max-height: 60rem;
-  }
-  .svc-stage.dm-window > .svc-scroll {
-    flex: 1;
-    min-height: 0;
-    overflow-y: auto;
-  }
-  .svc-stage[data-demo='sistemas'] > .grid {
-    flex: 1;
-    min-height: 0;
-    grid-template-rows: minmax(0, 1fr);
-  }
-  .svc-stage[data-demo='sistemas'] > .grid > :last-child {
-    min-height: 0;
-    overflow-y: auto;
-  }
+@keyframes svc-entra {
+  from { opacity: 0; transform: translateY(16px); }
 }

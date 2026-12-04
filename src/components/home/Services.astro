@@ -1,65 +1,8 @@
 ---
-import Comparativa from './Comparativa.astro';
-
-const services = [
-  {
-    id: 'sistemas',
-    short: 'Sistemas de gestión',
-    title: 'Sistemas de gestión a la medida',
-    description: 'Desarrollamos sistemas para controlar inventario, ventas, pedidos, citas o clientes, diseñados a partir de los procesos reales de tu negocio.',
-    tags: ['Paneles de control', 'Reportes', 'Usuarios y permisos'],
-    scenario: 'Una cafetería con una sucursal que hoy lleva el inventario en cuadernos. Este es el sistema que usaría su dueña: ve las ventas del día, cobra desde cualquier computadora o celular y recibe avisos cuando algo se está acabando.',
-    includes: ['Usuarios con permisos por función', 'Reportes de ventas y existencias', 'Historial de cada operación', 'Acceso desde computadora y celular'],
-    wide: true
-  },
-  {
-    id: 'sitios',
-    short: 'Sitios web',
-    title: 'Sitios web profesionales',
-    description: 'Sitios optimizados para aparecer en Google, con diseño adaptable a cualquier pantalla y canales de contacto directos con tu negocio.',
-    tags: ['Diseño', 'Google (SEO)', 'Formularios'],
-    scenario: 'Tacos Carismma, un negocio de tacos, entamalados y bebidas en Tecomán, Colima. Con su sitio, el cliente elige lo que quiere y arma su pedido para enviarlo por WhatsApp.',
-    includes: ['Diseño adaptable a celular y computadora', 'Optimización para buscadores (SEO)', 'Formularios y contacto por WhatsApp', 'Velocidad de carga cuidada'],
-  },
-  {
-    id: 'apps',
-    short: 'Aplicaciones móviles',
-    title: 'Aplicaciones móviles',
-    description: 'Aplicaciones para iPhone y Android que permiten a tu equipo o a tus clientes consultar y registrar información desde cualquier lugar.',
-    tags: ['iPhone', 'Android', 'Sin internet'],
-    scenario: 'Un negocio con reparto a domicilio. El repartidor usa una app en su celular y la dueña ve en su panel, al momento, qué se entregó y qué sigue pendiente, incluso si el repartidor se queda sin señal.',
-    includes: ['Disponibles en iPhone y Android', 'Sincronización con tu sistema', 'Operación con conexión limitada', 'Notificaciones a los usuarios'],
-  },
-  {
-    id: 'excel',
-    short: 'Migración de Excel',
-    title: 'Migración de Excel a un sistema',
-    description: 'Trasladamos la información que hoy administras en hojas de cálculo a un sistema centralizado, depurada y con respaldos.',
-    tags: ['Excel', 'Nube', 'Respaldos'],
-    scenario: 'Un negocio que guarda a sus clientes en un archivo de Excel con nombres repetidos, teléfonos incompletos y fechas de todo tipo. Aquí se ve cómo ese archivo se limpia y se convierte en un sistema donde encontrar a un cliente toma segundos.',
-    includes: ['Depuración de duplicados y formatos', 'Carga validada de la información', 'Respaldos automáticos', 'Búsqueda y reportes inmediatos'],
-    wide: true
-  },
-  {
-    id: 'integraciones',
-    short: 'Integraciones',
-    title: 'Integración de herramientas',
-    description: 'Conectamos facturación, pagos, CRM y mensajería para que la información fluya entre sistemas sin captura duplicada.',
-    tags: ['Facturación', 'Pagos en línea', 'WhatsApp'],
-    scenario: 'Cuando alguien compra en la tienda en línea, normalmente una persona tiene que cobrar, facturar, descontar el inventario y avisar al cliente, cada cosa por separado. Con las herramientas conectadas, todo ocurre solo.',
-    includes: ['Facturación electrónica', 'Pasarelas de pago en línea', 'Notificaciones por WhatsApp o correo', 'Sincronización de inventario'],
-    wide: true
-  },
-  {
-    id: 'revision',
-    short: 'Revisión de sistemas',
-    title: 'Revisión y auditoría de sistemas',
-    description: 'Evaluamos el rendimiento, la seguridad y el orden de un sistema existente, y entregamos un informe con prioridades y recomendaciones.',
-    tags: ['Velocidad', 'Seguridad'],
-    scenario: 'Una distribuidora cuyo sistema se volvió lento y le preocupa su seguridad. Esto es lo que recibe después de una revisión: un informe claro con qué arreglar primero y cuánto mejora el sistema al corregirlo.',
-    includes: ['Diagnóstico de rendimiento', 'Revisión de accesos y seguridad', 'Informe priorizado de hallazgos', 'Plan de corrección'],
-  }
-];
+// Servicios: lista simple (nombre + pregunta) y, al elegir uno, su explicación ocupa toda la sección:
+// pregunta → problema → solución → lo que resuelve (cada punto con su pantalla) → cómo lo implementamos → cierre.
+import ServicioVisual from './ServicioVisual.astro';
+import { servicios, pasosGenerales } from '../../data/servicios';
 
 const serviceSchema = {
   '@context': 'https://schema.org',
@@ -70,127 +13,101 @@ const serviceSchema = {
     name: 'Acute',
     address: { '@type': 'PostalAddress', addressLocality: 'Colima', addressCountry: 'MX' }
   },
-  serviceType: services.map((service) => service.title),
+  serviceType: servicios.map((s) => s.formal),
   description: 'Agencia de software con sede en Colima que ofrece sistemas de gestión a la medida, sitios web, aplicaciones móviles e integraciones para negocios de Colima, Tecomán y todo México.',
   areaServed: [{ '@type': 'Country', name: 'México' }, { '@type': 'City', name: 'Colima' }, { '@type': 'City', name: 'Tecomán' }]
 };
+const flecha = 'M5 12h14M13 6l6 6-6 6';
 ---
 
 <section aria-labelledby="servicios-titulo" id="explorar" data-services>
-  <div class="max-w-3xl" data-intro>
-    <h1 id="servicios-titulo" class="text-balance text-4xl font-bold text-ink sm:text-5xl">Servicios de desarrollo de software</h1>
-    <p class="mt-4 text-lg leading-relaxed text-ink-2">
-      Desarrollamos soluciones a la medida para negocios en <strong class="text-ink">Colima, Tecomán</strong> y todo México. Elige un servicio para ver cómo funciona.
-    </p>
+  <!-- Vista 1: lista de servicios -->
+  <div data-list>
+    <div class="max-w-3xl">
+      <h1 id="servicios-titulo" class="text-balance text-4xl font-bold text-ink sm:text-5xl">Servicios de desarrollo de software</h1>
+      <p class="mt-4 text-lg leading-relaxed text-ink-2">
+        Soluciones a la medida para negocios en <strong class="text-ink">Colima, Tecomán</strong> y todo México. ¿Te suena alguna de estas situaciones? Elige la tuya.
+      </p>
+    </div>
+
+    <ul class="mt-10 border-t border-line/20">
+      {servicios.map((s) => (
+        <li class="border-b border-line/20">
+          <a href={`#${s.id}`} data-open={s.id} class="group grid grid-cols-[1fr_auto] items-center gap-4 py-5 transition-[padding] duration-200 hover:pl-3 sm:py-6">
+            <span>
+              <span class="block font-display text-2xl font-bold text-ink sm:text-3xl">{s.nombre}</span>
+              <span class="mt-1 block text-base leading-relaxed text-ink-2 sm:text-lg">{s.pregunta}</span>
+            </span>
+            <svg class="h-6 w-6 text-accent transition-transform duration-200 group-hover:translate-x-1.5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d={flecha}></path></svg>
+          </a>
+        </li>
+      ))}
+    </ul>
   </div>
 
-  <!-- Vista 1: tarjetas -->
-  <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3" data-grid>
-    {services.map((s) => (
-      <article class:list={['glass group relative flex flex-col justify-between p-6 transition-transform duration-200 hover:-translate-y-0.5', s.wide && 'lg:col-span-2']}>
-        <div>
-          <h2 class="text-xl font-bold text-ink">{s.title}</h2>
-          <p class="mt-2 text-base leading-relaxed text-ink-2">{s.description}</p>
-        </div>
-        <div class="mt-5 flex flex-wrap items-end justify-between gap-3">
-          <ul class="flex flex-wrap gap-2">
-            {s.tags.map((tag) => (
-              <li class="rounded-lg border border-line/20 bg-ink/5 px-3 py-1 text-sm font-medium text-ink">{tag}</li>
-            ))}
-          </ul>
-          <button
-            type="button"
-            data-open={s.id}
-            aria-expanded="false"
-            aria-controls={`panel-${s.id}`}
-            class="inline-flex items-center gap-1.5 font-semibold text-accent underline underline-offset-4 after:absolute after:inset-0 after:content-[''] group-hover:no-underline"
-          >
-            Ver cómo funciona<span class="visually-hidden">: {s.title}</span>
-            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path></svg>
-          </button>
-        </div>
-      </article>
-    ))}
-  </div>
+  <!-- Vista 2: un servicio desarrollado -->
+  {servicios.map((s) => {
+    const pasos = s.pasos ?? pasosGenerales;
+    return (
+      <article id={`panel-${s.id}`} class="svc-detalle" data-svc data-id={s.id} aria-labelledby={`h-${s.id}`} style={`--svc:${s.color}`} hidden>
+        <header class="pb-12">
+          <p class="font-semibold text-ink-2">{s.nombre}</p>
+          <h2 id={`h-${s.id}`} tabindex="-1" class="mt-3 max-w-4xl text-balance font-display text-4xl font-bold leading-[1.08] text-ink focus:outline-none sm:text-5xl">{s.pregunta}</h2>
+          <p class="mt-5 max-w-2xl text-lg leading-relaxed text-ink-2">{s.problema}</p>
+          <p class="mt-7 max-w-2xl border-l-4 py-1 pl-5 text-lg leading-relaxed text-ink" style="border-color:var(--svc)">
+            <strong class="font-display text-xl">{s.solucion[0]}</strong> {s.solucion[1]}
+          </p>
+          <p class="mt-5 flex flex-wrap items-center gap-2 text-sm text-ink-2">
+            Ideal para
+            {s.idealPara.map((p) => <span class="rounded-full border border-line/20 px-3 py-1 font-medium text-ink">{p}</span>)}
+          </p>
+        </header>
 
-  <!-- Vista 2: un servicio a todo el ancho -->
-  <div data-detail hidden>
-    <div>
-      {services.map((s) => (
-        <article id={`panel-${s.id}`} data-svc data-id={s.id} aria-labelledby={`h-${s.id}`}>
-            <div class="flex flex-wrap items-end justify-between gap-x-8 gap-y-2">
-              <div>
-                <button type="button" class="py-1 font-semibold text-ink-2 hover:text-ink hover:underline hover:underline-offset-4" data-close>
-                  <span class="visually-hidden">Volver a </span>Servicios
-                </button>
-                <div class="relative" data-menu>
-                  <h2 id={`h-${s.id}`} tabindex="-1" class="text-2xl font-bold text-ink focus:outline-none sm:text-3xl">
-                    <button type="button" class="flex min-h-[44px] items-center gap-2 text-left" aria-expanded="false" aria-controls={`menu-${s.id}`} data-menu-btn>
-                      {s.short}
-                      <svg class="h-5 w-5 shrink-0 text-accent" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"></path></svg>
-                      <span class="visually-hidden">: cambiar de servicio</span>
-                    </button>
-                  </h2>
-                  <nav id={`menu-${s.id}`} aria-label="Cambiar de servicio" class="absolute left-0 top-full z-40 mt-1 w-72 max-w-[calc(100vw-2rem)] rounded-xl border border-line/15 bg-page p-2 shadow-2xl" data-menu-list hidden>
-                    <ul>
-                      {services.map((o) => (
-                        <li>
-                          <button type="button" data-switch={o.id} aria-current="false" class="min-h-[44px] w-full rounded-lg px-3 text-left font-semibold text-ink hover:bg-ink/10 aria-[current=true]:bg-accent-solid aria-[current=true]:text-accent-on">
-                            {o.short}
-                          </button>
-                        </li>
-                      ))}
-                    </ul>
-                  </nav>
-                </div>
-              </div>
+        <p class="text-sm font-semibold uppercase tracking-wider text-accent">Lo que resuelve</p>
+        {s.resuelve.map((r, j) => (
+          <section class="grid items-center gap-6 border-t border-line/15 py-10 md:grid-cols-[1fr_1.1fr] md:gap-12">
+            <div>
+              <h3 class="font-display text-2xl font-bold text-ink sm:text-[1.7rem] sm:leading-tight">{r.titulo}</h3>
+              <p class="mt-2 text-lg leading-relaxed text-ink-2">{r.texto}</p>
+              {s.id === 'sitios' && j === 1 && (
+                <a class="mt-3 inline-block font-semibold text-accent underline underline-offset-4" href="https://tacos-carissma.web.app/menu.html" target="_blank" rel="noopener">Ver el sitio real de Tacos Carismma</a>
+              )}
             </div>
+            <div class="svc-vis flex min-h-[240px] items-center justify-center rounded-3xl p-5 sm:p-8">
+              <ServicioVisual id={s.id} n={j} />
+            </div>
+          </section>
+        ))}
+        <p class="text-sm text-ink-2">Pantallas ilustrativas con datos ficticios.</p>
 
-          <div class="mt-4">
-            <Comparativa id={s.id} />
-          </div>
-
-          <div class="mt-12 max-w-3xl">
-            <h3 class="text-2xl font-bold text-ink">El escenario</h3>
-            <p class="mt-2 text-lg leading-relaxed text-ink-2">{s.description}</p>
-            <p class="mt-3 text-base leading-relaxed text-ink-2">{s.scenario}</p>
-          </div>
-
-          <!-- 4. Qué incluye -->
-          <h3 class="mt-12 text-2xl font-bold text-ink">Qué incluye este servicio</h3>
-          <ul class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            {s.includes.map((item) => (
-              <li class="glass flex items-start gap-3 p-4">
-                <svg class="mt-0.5 h-5 w-5 shrink-0 text-accent" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>
-                <span class="text-base font-medium text-ink">{item}</span>
+        <section class="mt-10 border-t border-line/15 pt-10">
+          <p class="text-sm font-semibold uppercase tracking-wider text-accent">Cómo lo implementamos</p>
+          <h3 class="mt-1 font-display text-2xl font-bold text-ink sm:text-[1.7rem]">De la primera plática a tu equipo usándolo</h3>
+          <ol class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4 lg:gap-0">
+            {pasos.map(([t, d]) => (
+              <li class="border-t-[3px] pt-4 lg:pr-6" style="border-color:var(--svc)">
+                <strong class="block text-ink">{t}</strong>
+                <span class="text-base leading-relaxed text-ink-2">{d}</span>
               </li>
             ))}
-          </ul>
+          </ol>
+        </section>
 
-          <!-- 5. Cierre: único botón hacia el formulario en esta vista -->
-          <div class="glass mt-8 flex flex-col items-start justify-between gap-4 p-6 md:flex-row md:items-center md:p-8">
-            <p class="max-w-xl text-lg font-semibold text-ink">¿Te serviría algo así en tu negocio? Cuéntanos cómo trabajas y lo adaptamos.</p>
-            <a href="/cotizar" class="btn btn-primary shrink-0">Cotizar este servicio</a>
+        <div class="glass mt-12 flex flex-col items-start justify-between gap-5 p-6 md:flex-row md:items-center md:p-8">
+          <div class="max-w-xl">
+            <p class="font-display text-2xl font-bold text-ink">¿Te identificaste?</p>
+            <p class="mt-1 text-lg leading-relaxed text-ink-2">{s.cierre}</p>
           </div>
-        </article>
-      ))}
-    </div>
-  </div>
+          <a href="/cotizar" class="btn btn-primary shrink-0">{s.boton}</a>
+        </div>
+      </article>
+    );
+  })}
 </section>
 
 <script type="application/ld+json" set:html={JSON.stringify(serviceSchema)}></script>
 
-<section class="glass mt-16 flex flex-col items-start justify-between gap-6 p-8 md:flex-row md:items-center md:p-10" aria-labelledby="auditoria" data-audit>
-  <div class="max-w-xl">
-    <h2 id="auditoria" class="text-2xl font-bold text-ink">¿Ya cuentas con un sistema que presenta lentitud o fallas?</h2>
-    <p class="mt-2 text-base leading-relaxed text-ink-2">
-      Lo revisamos, identificamos qué lo está frenando y te entregamos un informe con las correcciones por orden de prioridad.
-    </p>
-  </div>
-  <a href="/cotizar" class="btn btn-primary shrink-0">Solicitar una revisión</a>
-</section>
-
 <script>
-  import { initServices } from '../../scripts/service-demos';
+  import { initServices } from '../../scripts/servicios';
   initServices();
 </script>
