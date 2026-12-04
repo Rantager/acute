@@ -67,7 +67,7 @@ const pendientes = listaMensajes.filter((m) => !m.leido).length;
           <div class="mt-4 flex flex-wrap gap-2">
             {conTelefono && (
               <a
-                href={`https://wa.me/${item.telefono?.replace(/\D/g, '')}?text=${encodeURIComponent(`Hola ${item.nombre}, gracias por contactar a Acute. He revisado tu solicitud sobre el software (${tipoSoftware}) y...`)}`}
+                href={`https://wa.me/${item.telefono?.replace(/\D/g, '')}?text=${encodeURIComponent(`Hola ${item.nombre}, gracias por contactar a Acute. He revisado tu solicitud sobre el software (${tipoSoftware}) y…`)}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 class="a-btn a-btn-primary"
@@ -127,7 +127,7 @@ const pendientes = listaMensajes.filter((m) => !m.leido).length;
       if (action === 'read') {
         button.setAttribute('disabled', 'true');
         const originalContent = button.innerHTML;
-        button.textContent = 'Actualizando...';
+        button.textContent = 'Actualizando…';
 
         try {
           const res = await fetch('/api/mensajes-contacto', {
@@ -157,7 +157,7 @@ const pendientes = listaMensajes.filter((m) => !m.leido).length;
         
         button.setAttribute('disabled', 'true');
         const originalContent = button.innerHTML;
-        button.textContent = 'Eliminando...';
+        button.textContent = 'Eliminando…';
 
         try {
           const res = await fetch('/api/mensajes-contacto', {

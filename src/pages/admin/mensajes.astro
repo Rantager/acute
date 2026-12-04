@@ -114,7 +114,7 @@ const mensajes = (dbMensajes || []) as Mensaje[];
               
               <div class="flex items-center gap-2">
                 <a 
-                  href={`https://wa.me/${item.telefono?.replace(/\D/g, '')}?text=${encodeURIComponent(`Hola ${item.nombre}, gracias por contactar a Acute. Vi tu solicitud sobre el desarrollo de tu proyecto (${tipoSoftware})...`)}`}
+                  href={`https://wa.me/${item.telefono?.replace(/\D/g, '')}?text=${encodeURIComponent(`Hola ${item.nombre}, gracias por contactar a Acute. Vi tu solicitud sobre el desarrollo de tu proyecto (${tipoSoftware})…`)}`}
                   target="_blank" 
                   rel="noopener noreferrer"
                   class="inline-flex items-center gap-2 rounded-xl bg-emerald-500/10 hover:bg-emerald-500 px-4 py-2 text-xs font-semibold text-emerald-400 hover:text-white transition-all duration-300"
@@ -123,7 +123,7 @@ const mensajes = (dbMensajes || []) as Mensaje[];
                 </a>
 
                 <a 
-                  href={`mailto:${item.correo}?subject=${encodeURIComponent(`Respuesta de Contacto - Acute`)}&body=${encodeURIComponent(`Hola ${item.nombre},\n\nGracias por escribirnos. Hemos revisado tu idea sobre la plataforma...`)}`}
+                  href={`mailto:${item.correo}?subject=${encodeURIComponent(`Respuesta de Contacto - Acute`)}&body=${encodeURIComponent(`Hola ${item.nombre},\n\nGracias por escribirnos. Hemos revisado tu idea sobre la plataforma…`)}`}
                   class="inline-flex items-center gap-2 rounded-xl bg-slate-900 hover:bg-slate-800 px-4 py-2 text-xs font-semibold text-slate-300 hover:text-white transition-all duration-300 border border-slate-800"
                 >
                   ✉️ Enviar Correo
@@ -179,7 +179,7 @@ const mensajes = (dbMensajes || []) as Mensaje[];
 
       if (action === 'read') {
         button.setAttribute('disabled', 'true');
-        button.textContent = 'Procesando...';
+        button.textContent = 'Procesando…';
 
         try {
           const response = await fetch('/api/mensajes-contacto', {
@@ -205,7 +205,7 @@ const mensajes = (dbMensajes || []) as Mensaje[];
         if (!confirm('¿Estás seguro de que deseas eliminar permanentemente este mensaje de la base de datos?')) return;
         
         button.setAttribute('disabled', 'true');
-        button.textContent = 'Eliminando...';
+        button.textContent = 'Eliminando…';
 
         try {
           const response = await fetch('/api/mensajes-contacto', {

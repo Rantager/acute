@@ -19,7 +19,7 @@ import { SITE, WHATSAPP_ICON_PATH } from '../../lib/site';
     </ul>
   </div>
 
-  <form id="quoteForm" class="glass grid gap-5 p-6 sm:p-8" data-wa={SITE.whatsapp} data-email={SITE.email}>
+  <form id="quoteForm" class="glass grid gap-5 p-6 sm:p-8" novalidate data-wa={SITE.whatsapp} data-email={SITE.email}>
     <!-- Campo trampa anti-spam: las personas no lo ven -->
     <div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;">
       <label>No llenar este campo<input name="website" type="text" tabindex="-1" autocomplete="off" /></label>
@@ -27,15 +27,18 @@ import { SITE, WHATSAPP_ICON_PATH } from '../../lib/site';
 
     <div>
       <label for="cq-name" class="mb-1.5 block text-base font-semibold text-ink">Nombre</label>
-      <input id="cq-name" name="name" type="text" required maxlength="100" autocomplete="name" class="field" placeholder="Tu nombre" />
+      <input id="cq-name" name="name" type="text" required maxlength="100" autocomplete="name" class="field" placeholder="Tu nombre…" />
+      <p id="cq-name-error" class="mt-1.5 text-base font-medium text-err" data-error="name" hidden></p>
     </div>
     <div>
       <label for="cq-email" class="mb-1.5 block text-base font-semibold text-ink">Correo electrónico</label>
-      <input id="cq-email" name="email" type="email" required maxlength="254" autocomplete="email" class="field" placeholder="tu@negocio.mx" />
+      <input id="cq-email" name="email" type="email" required maxlength="254" autocomplete="email" spellcheck="false" autocapitalize="off" class="field" placeholder="tu@negocio.mx…" />
+      <p id="cq-email-error" class="mt-1.5 text-base font-medium text-err" data-error="email" hidden></p>
     </div>
     <div>
       <label for="cq-phone" class="mb-1.5 block text-base font-semibold text-ink">Teléfono <span class="font-normal text-ink-2">(opcional)</span></label>
-      <input id="cq-phone" name="phone" type="tel" maxlength="30" autocomplete="tel" class="field" placeholder="+52 313 123 4567" />
+      <input id="cq-phone" name="phone" type="tel" maxlength="30" autocomplete="tel" class="field" placeholder="+52 313 123 4567…" />
+      <p id="cq-phone-error" class="mt-1.5 text-base font-medium text-err" data-error="phone" hidden></p>
     </div>
     <div>
       <label for="cq-type" class="mb-1.5 block text-base font-semibold text-ink">Tipo de proyecto</label>
@@ -48,16 +51,19 @@ import { SITE, WHATSAPP_ICON_PATH } from '../../lib/site';
     </div>
     <div>
       <label for="cq-message" class="mb-1.5 block text-base font-semibold text-ink">Detalles del proyecto</label>
-      <textarea id="cq-message" name="message" rows="4" required maxlength="3000" class="field" placeholder="Describe tu negocio, el objetivo del proyecto y la fecha en que lo necesitas"></textarea>
+      <textarea id="cq-message" name="message" rows="4" required maxlength="3000" class="field" placeholder="Describe tu negocio, el objetivo del proyecto y la fecha en que lo necesitas…"></textarea>
+      <p id="cq-message-error" class="mt-1.5 text-base font-medium text-err" data-error="message" hidden></p>
     </div>
 
     <div class="grid gap-3 sm:grid-cols-2">
       <button id="submitWhatsApp" type="submit" data-action="whatsapp" class="btn btn-primary">
-        <svg class="h-5 w-5 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d={WHATSAPP_ICON_PATH}></path></svg>
+        <svg class="h-5 w-5 fill-current" viewBox="0 0 24 24" aria-hidden="true" data-icon><path d={WHATSAPP_ICON_PATH}></path></svg>
+        <span class="h-5 w-5 shrink-0 animate-spin rounded-full border-2 border-current border-r-transparent" data-spin aria-hidden="true" hidden></span>
         Enviar por WhatsApp
       </button>
       <button id="submitEmail" type="submit" data-action="email" class="btn btn-ghost">
-        <svg class="h-5 w-5 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+        <svg class="h-5 w-5 fill-current" viewBox="0 0 24 24" aria-hidden="true" data-icon><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+        <span class="h-5 w-5 shrink-0 animate-spin rounded-full border-2 border-current border-r-transparent" data-spin aria-hidden="true" hidden></span>
         Enviar por correo
       </button>
     </div>
@@ -87,16 +93,74 @@ import { SITE, WHATSAPP_ICON_PATH } from '../../lib/site';
   }
 
   function setBusy(busy: boolean) {
-    [btnWhatsApp, btnEmail].forEach((b) => (busy ? b?.setAttribute('disabled', 'true') : b?.removeAttribute('disabled')));
+    form?.setAttribute('aria-busy', String(busy));
+    [btnWhatsApp, btnEmail].forEach((b) => {
+      if (!b) return;
+      b.disabled = busy;
+      const activo = busy && b.dataset.action === currentAction;
+      b.querySelector('[data-spin]')?.toggleAttribute('hidden', !activo);
+      b.querySelector('[data-icon]')?.toggleAttribute('hidden', activo);
+    });
   }
+
+  // Errores junto a cada campo
+  const CAMPOS = ['name', 'email', 'phone', 'message'] as const;
+  type Campo = (typeof CAMPOS)[number];
+  const campo = (n: Campo) => form?.querySelector<HTMLInputElement | HTMLTextAreaElement>(`[name="${n}"]`);
+
+  function revisar(n: Campo): string {
+    const v = campo(n)?.value.trim() ?? '';
+    if (n === 'name') return v ? '' : 'Escribe tu nombre.';
+    if (n === 'email') {
+      if (!v) return 'Escribe tu correo.';
+      return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) ? '' : 'Revisa el correo; debe verse como nombre@dominio.com.';
+    }
+    if (n === 'message') return v ? '' : 'Cuéntanos brevemente qué necesitas.';
+    return '';
+  }
+
+  function marcar(n: Campo, texto: string) {
+    const el = campo(n);
+    const p = form?.querySelector<HTMLElement>(`[data-error="${n}"]`);
+    if (!el || !p) return;
+    p.textContent = texto;
+    p.hidden = !texto;
+    el.classList.toggle('!border-err', !!texto);
+    if (texto) {
+      el.setAttribute('aria-invalid', 'true');
+      el.setAttribute('aria-describedby', p.id);
+    } else {
+      el.removeAttribute('aria-invalid');
+      el.removeAttribute('aria-describedby');
+    }
+  }
+
+  function mostrarErrores(errores: [Campo, string][]) {
+    CAMPOS.forEach((n) => marcar(n, errores.find(([c]) => c === n)?.[1] ?? ''));
+    if (errores.length) campo(errores[0][0])?.focus();
+  }
+
+  // Al corregir un campo marcado, el aviso se actualiza solo
+  CAMPOS.forEach((n) =>
+    campo(n)?.addEventListener('input', () => {
+      if (campo(n)?.hasAttribute('aria-invalid')) marcar(n, revisar(n));
+    })
+  );
 
   form?.addEventListener('submit', async (event) => {
     event.preventDefault();
     const payload = Object.fromEntries(new FormData(form).entries()) as Record<string, string>;
     const action = currentAction;
 
+    const errores = CAMPOS.map((n) => [n, revisar(n)] as [Campo, string]).filter(([, t]) => t);
+    mostrarErrores(errores);
+    if (errores.length) {
+      say('', 'plain');
+      return;
+    }
+
     setBusy(true);
-    say('Procesando solicitud...', 'plain');
+    say('Enviando…', 'plain');
 
     // 1) Guardamos el mensaje en nuestro sistema. Si el servidor rechaza los datos, avisamos y paramos.
     //    Si falla la red, seguimos con el envío para no perder el contacto.
@@ -117,6 +181,8 @@ import { SITE, WHATSAPP_ICON_PATH } from '../../lib/site';
         const body = await res.json().catch(() => ({}));
         say(body.error || 'Revisa los datos del formulario e inténtalo de nuevo.', 'err');
         setBusy(false);
+        const delServidor = CAMPOS.filter((n) => body.campos?.includes(n));
+        if (delServidor.length) mostrarErrores(delServidor.map((n) => [n, revisar(n) || 'Revisa este dato.']));
         return;
       }
     } catch {
@@ -134,15 +200,20 @@ import { SITE, WHATSAPP_ICON_PATH } from '../../lib/site';
         payload.message || '-'
       ].filter(Boolean);
 
-      window.open(`https://wa.me/${OWNER_WHATSAPP}?text=${encodeURIComponent(lines.join('\n'))}`, '_blank', 'noopener,noreferrer');
-      say('Se abrió WhatsApp. Verifica el mensaje y envíalo para completar tu solicitud.', 'ok');
+      const url = `https://wa.me/${OWNER_WHATSAPP}?text=${encodeURIComponent(lines.join('\n'))}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+      say('Revisa el mensaje en WhatsApp y envíalo para completar tu solicitud. ', 'ok');
+      // Algunos celulares bloquean la ventana nueva: dejamos el enlace a la mano
+      const enlace = Object.assign(document.createElement('a'), { href: url, target: '_blank', rel: 'noopener noreferrer', textContent: '¿No se abrió? Toca aquí.' });
+      enlace.className = 'underline underline-offset-4';
+      statusEl?.append(enlace);
       form.reset();
       setBusy(false);
       return;
     }
 
     // 2) Envío por correo (FormSubmit)
-    say('Enviando solicitud por correo...', 'plain');
+    say('Enviando solicitud por correo…', 'plain');
     const formData = new FormData();
     formData.append('Nombre del Cliente', payload.name);
     formData.append('Email de Contacto', payload.email);

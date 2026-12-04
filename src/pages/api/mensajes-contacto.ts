@@ -72,7 +72,8 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
 
     const parsed = contactSchema.safeParse(raw);
     if (!parsed.success) {
-      return json({ error: 'Revisa los datos del formulario e intenta de nuevo.' }, 400);
+      const campos = parsed.error.issues.map((i) => String(i.path[0] ?? ''));
+      return json({ error: 'Revisa los datos del formulario e intenta de nuevo.', campos }, 400);
     }
 
     const { name, email, phone, softwareType, message, website } = parsed.data;

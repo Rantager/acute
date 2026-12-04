@@ -8,11 +8,11 @@ const { title, description, image, noindex = false } = Astro.props;
 const siteUrl = SITE.url;
 
 const canonicalUrl = new URL(Astro.url.pathname, siteUrl);
-const defaultTitle = 'Acute | Desarrollo de software a la medida en Colima y todo México';
+const defaultTitle = 'Software a la medida en Colima y todo México | Acute';
 const pageTitle = title ? (title.includes('Acute') ? title : `Acute | ${title}`) : defaultTitle;
 const pageDescription =
   description ??
-  'Desarrollamos sistemas, sitios web y aplicaciones a la medida. Con sede en Colima, atendemos a negocios de Colima, Tecomán y todo México, de forma remota y con avances semanales.';
+  'Sistemas, sitios web y aplicaciones a la medida. Con sede en Colima, atendemos a negocios de Colima, Tecomán y todo México, con avances semanales.';
 const pageImage = image ?? `${siteUrl}/img/acute-logo.png`;
 
 const localBusinessSchema = {
