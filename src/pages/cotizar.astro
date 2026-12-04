@@ -1,12 +1,21 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import ContactQuote from '../components/contact/ContactQuote.astro';
+import { SITE } from '../lib/site';
+
+const contactoSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ContactPage',
+  name: 'Solicitar cotización',
+  url: `${SITE.url}/cotizar`,
+  about: { '@id': `${SITE.url}/#localbusiness` }
+};
 ---
 
 <Layout
   title="Solicitar cotización | Acute"
   description="Cotiza tu software a la medida. Atendemos a negocios de Colima, Tecomán y todo México con propuesta por escrito: alcance, tiempos e inversión."
-  image="https://www.acute.mx/img/acute-logo.png"
 >
   <ContactQuote />
+  <script type="application/ld+json" set:html={JSON.stringify(contactoSchema)}></script>
 </Layout>

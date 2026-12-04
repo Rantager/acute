@@ -21,9 +21,20 @@ const articuloSchema = {
   author: { '@type': 'Organization', name: 'Acute', url: SITE.url },
   publisher: { '@type': 'Organization', name: 'Acute', url: SITE.url }
 };
+
+const migasSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    ['Blog', '/blog'],
+    [tema.nombre, `/blog/tema/${tema.slug}`],
+    [articulo.title, `/blog/${articulo.slug}`]
+  ].map(([name, ruta], i) => ({ '@type': 'ListItem', position: i + 1, name, item: new URL(ruta, SITE.url).href }))
+};
 ---
 
 <Layout title={`${articulo.title} | Acute`} description={articulo.description}>
   <BlogVista tema={tema} articulo={articulo} />
   <script type="application/ld+json" set:html={JSON.stringify(articuloSchema)}></script>
+  <script type="application/ld+json" set:html={JSON.stringify(migasSchema)}></script>
 </Layout>

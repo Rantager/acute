@@ -236,3 +236,20 @@ html[data-theme='light'] .logo-img {
 @keyframes svc-entra {
   from { opacity: 0; transform: translateY(16px); }
 }
+
+/* Sin espera por doble toque en celular, y títulos con líneas equilibradas */
+a,
+button,
+summary,
+select {
+  touch-action: manipulation;
+}
+html[data-theme] :where(h1, h2, h3) {
+  text-wrap: balance;
+}
+/* La lista desplegable necesita fondo sólido para leerse en el tema oscuro */
+html[data-theme] select.field,
+html[data-theme] select.field option {
+  background-color: rgb(var(--c-bg));
+  color: rgb(var(--c-ink));
+}

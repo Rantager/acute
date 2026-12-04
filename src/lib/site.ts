@@ -3,7 +3,7 @@ export const SITE = {
   name: 'Acute',
   url: 'https://www.acute.mx',
   email: 'acutewebdesign7@gmail.com',
-  phoneDisplay: '+52 (313) 106 8471',
+  phoneDisplay: '+52\u00a0(313)\u00a0106\u00a08471',
   phoneTel: '+523131068471',
   whatsapp: '523131068471',
   location: 'Colima, México',

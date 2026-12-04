@@ -13,7 +13,7 @@ const pageTitle = title ? (title.includes('Acute') ? title : `Acute | ${title}`)
 const pageDescription =
   description ??
   'Sistemas, sitios web y aplicaciones a la medida. Con sede en Colima, atendemos a negocios de Colima, Tecomán y todo México, con avances semanales.';
-const pageImage = image ?? `${siteUrl}/img/acute-logo.png`;
+const pageImage = image ?? `${siteUrl}/img/compartir.png`;
 
 const localBusinessSchema = {
   '@context': 'https://schema.org',
@@ -21,7 +21,7 @@ const localBusinessSchema = {
   '@id': `${siteUrl}/#localbusiness`,
   name: SITE.name,
   url: siteUrl,
-  image: `${siteUrl}/img/acute-logo.png`,
+  image: `${siteUrl}/img/compartir.png`,
   description: 'Agencia de desarrollo de software y páginas web con base en Colima, México. Atiende a negocios de todo el país.',
   email: SITE.email,
   telephone: SITE.phoneTel,
@@ -64,7 +64,8 @@ const localBusinessSchema = {
 
     <title>{pageTitle}</title>
 
-    <link rel="icon" type="image/png" href="/img/acute-logo.png" />
+    <link rel="icon" type="image/png" sizes="64x64" href="/img/favicon.png" />
+    <link rel="apple-touch-icon" href="/img/apple-touch-icon.png" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin="anonymous" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

@@ -115,7 +115,7 @@ const portfolioSchema = {
               <img src={captura} alt={`Captura del sitio de ${project.title}`} class="absolute inset-0 h-full w-full object-cover object-top" loading={i ? 'lazy' : 'eager'} width="1280" height="800" />
             ) : (
               <div class="absolute inset-0 flex items-center justify-center">
-                <img src={project.imageUrl} alt={`Logo de ${project.title}`} class="h-3/5 w-auto object-contain" loading="lazy" width="280" height="160" />
+                <img src={project.imageUrl} alt={`Logo de ${project.title}`} class="h-3/5 w-auto object-contain" loading={i ? 'lazy' : 'eager'} width="280" height="160" />
               </div>
             )}
           </div>
@@ -123,7 +123,7 @@ const portfolioSchema = {
           <div>
             {captura && (
               <span class="mb-4 flex h-16 w-16 items-center justify-center overflow-hidden rounded-2xl border border-line/15 bg-white">
-                <img src={project.imageUrl} alt={`Logo de ${project.title}`} class="max-h-full max-w-full object-contain" loading="lazy" width="64" height="64" />
+                <img src={project.imageUrl} alt={`Logo de ${project.title}`} class="max-h-full max-w-full object-contain" loading={i ? 'lazy' : 'eager'} width="64" height="64" />
               </span>
             )}
             <p class="text-base text-ink-2">{project.category}</p>
