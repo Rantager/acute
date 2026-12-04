@@ -24,7 +24,7 @@ export const ARTICULOS: Articulo[] = archivos
     categoriaNombre: a.frontmatter.categoriaNombre || a.frontmatter.categoriaSlug,
     title: a.frontmatter.title,
     description: a.frontmatter.description,
-    // En Astro 5 compiledContent() es asíncrono
+    // compiledContent() es asíncrono
     html: async () => await a.compiledContent()
   }));
 

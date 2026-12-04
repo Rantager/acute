@@ -1,0 +1,4 @@
+/* Tailwind para las páginas que no usan global.css (acceso al panel y su retorno) */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
