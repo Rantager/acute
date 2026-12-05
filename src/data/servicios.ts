@@ -69,6 +69,24 @@ export const servicios: Servicio[] = [
     boton: 'Cotizar mi sitio'
   },
   {
+    id: 'citas',
+    nombre: 'Citas y reservas',
+    formal: 'Citas y reservas en línea',
+    color: '#c026d3',
+    pregunta: '¿Pierdes citas porque se te olvidó anotarlas?',
+    problema: 'Agendas por mensaje o en una libreta, se te enciman dos personas a la misma hora y hay clientes que simplemente no llegan.',
+    solucion: ['Una agenda en línea donde tus clientes reservan solos.', 'Eligen el día y la hora desde su celular, y tú ves tu agenda siempre ordenada.'],
+    idealPara: ['Consultorios', 'Estéticas', 'Barberías', 'Talleres'],
+    resuelve: [
+      { titulo: 'Tus clientes reservan a cualquier hora', texto: 'Ven los horarios libres y apartan el suyo, aunque tu negocio esté cerrado.' },
+      { titulo: 'Se acabaron las citas encimadas', texto: 'Un horario apartado deja de ofrecerse. Ves tu día completo de un vistazo.' },
+      { titulo: 'Menos clientes que no llegan', texto: 'Antes de la cita reciben un recordatorio para confirmar o cambiar de hora.' },
+      { titulo: 'Sabes quién viene y qué se hizo antes', texto: 'Cada cliente tiene su ficha, con sus visitas anteriores y tus notas.' }
+    ],
+    cierre: 'Cuéntanos cómo agendas hoy y te mostramos cómo quedaría tu agenda en línea.',
+    boton: 'Cotizar mi agenda'
+  },
+  {
     id: 'apps',
     nombre: 'Aplicaciones móviles',
     formal: 'Aplicaciones móviles para iPhone y Android',
@@ -145,5 +163,29 @@ export const servicios: Servicio[] = [
     ],
     cierre: 'Cuéntanos qué falla en tu sistema y te decimos por dónde empezar.',
     boton: 'Solicitar una revisión'
+  },
+  {
+    id: 'mantenimiento',
+    nombre: 'Mantenimiento y soporte',
+    formal: 'Mantenimiento y soporte mensual',
+    color: '#4f46e5',
+    pregunta: '¿Tu sitio o sistema falla y no tienes a quién llamar?',
+    problema: 'Quien lo hizo tarda en contestar o ya no está, los cambios pequeños se quedan pendientes y nadie revisa que todo siga funcionando.',
+    solucion: ['Un pago mensual para que alguien cuide tu sitio o sistema.', 'Lo mantenemos funcionando, hacemos cambios y te atendemos cuando algo pasa.'],
+    idealPara: ['Sitios web', 'Sistemas en uso', 'Tiendas en línea', 'Aplicaciones'],
+    resuelve: [
+      { titulo: 'Tienes a quién escribirle cuando algo falla', texto: 'Nos cuentas qué pasó, lo revisamos y te vamos avisando cómo va.' },
+      { titulo: 'Los cambios pequeños no se quedan pendientes', texto: 'Un precio, un horario o una foto nueva: lo pides y ves en qué va cada solicitud.' },
+      { titulo: 'Tu información se respalda', texto: 'Guardamos copias de tu información para poder recuperarla si algo sale mal.' },
+      { titulo: 'Sabes qué se hizo cada mes', texto: 'Recibes un resumen claro de lo que se revisó, se corrigió y se cambió.' }
+    ],
+    pasos: [
+      ['Revisión inicial', 'Conocemos tu sitio o sistema y vemos en qué estado está.'],
+      ['Acuerdo', 'Definimos por escrito qué incluye tu plan y cuánto cuesta.'],
+      ['Cuidado continuo', 'Revisamos, respaldamos y atendemos tus solicitudes.'],
+      ['Resumen', 'Te contamos lo que se hizo y lo que conviene mejorar.']
+    ],
+    cierre: 'Dinos qué sitio o sistema tienes y te proponemos cómo cuidarlo.',
+    boton: 'Cotizar mantenimiento'
   }
 ];

@@ -339,4 +339,83 @@ const conexiones = [
       </div>
     </div>
   )}
+  {/* ---------------- Citas y reservas ---------------- */}
+  {k === 'citas-0' && (
+    <div class={phone}>
+      <div class="bg-fuchsia-700 px-4 py-3 text-white"><p class="font-display text-lg font-bold">Estética Luna</p><p class="text-xs text-fuchsia-100">Elige tu horario</p></div>
+      <div class="p-3">
+        <div class="flex justify-between text-center text-xs">
+          {[['Lun', '7'], ['Mar', '8'], ['Mié', '9'], ['Jue', '10']].map(([d, num], i) => <span class:list={['w-11 rounded-xl py-1.5', i === 1 ? 'bg-fuchsia-700 text-white' : 'bg-slate-100 text-slate-700']}>{d}<strong class="block text-base">{num}</strong></span>)}
+        </div>
+        <div class="mt-3 grid grid-cols-2 gap-2 text-center">
+          {['10:00', '11:30', '13:00', '16:00', '17:30', '19:00'].map((h, i) => <span class:list={['rounded-lg border py-2', i === 3 ? 'border-fuchsia-700 bg-fuchsia-50 font-semibold text-fuchsia-800' : 'border-slate-200']}>{h}</span>)}
+        </div>
+        <p class="mt-3 rounded-xl bg-fuchsia-700 py-2.5 text-center font-semibold text-white">Reservar 4:00 pm</p>
+      </div>
+    </div>
+  )}
+  {k === 'citas-1' && (
+    <div class={card}>
+      <p class="mb-2 font-semibold">Agenda del martes</p>
+      {[['10:00', 'Ana López', 'Corte', 'bg-fuchsia-100'], ['11:30', 'Marta Solís', 'Color', 'bg-violet-100'], ['13:00', 'Libre', '', 'bg-slate-50'], ['16:00', 'Lucía Gil', 'Peinado', 'bg-sky-100']].map(([h, quien, que, bg]) => (
+        <div class="flex items-center gap-3 py-1"><span class="w-12 text-sm tabular-nums text-slate-500">{h}</span><span class:list={['flex flex-1 justify-between gap-2 rounded-xl px-3 py-2', bg]}><strong class:list={[!que && 'font-normal text-slate-500']}>{quien}</strong><span class="text-sm text-slate-600">{que}</span></span></div>
+      ))}
+    </div>
+  )}
+  {k === 'citas-2' && (
+    <div class={phone}>
+      <div class="bg-[#075e54] px-4 py-3 font-semibold text-white">Estética Luna</div>
+      <div class="h-[230px] space-y-2 bg-[#e5ddd5] p-3">
+        <div class="w-[90%] rounded-xl bg-white px-3 py-2 shadow-sm">Hola, Lucía. Tu cita es <strong>mañana a las 4:00 pm</strong>. ¿Confirmas?</div>
+        <div class="ml-auto w-fit rounded-xl bg-[#dcf8c6] px-3 py-2 shadow-sm">Sí, ahí estaré</div>
+        <div class="w-[70%] rounded-xl bg-white px-3 py-2 shadow-sm">¡Listo, te esperamos!</div>
+      </div>
+    </div>
+  )}
+  {k === 'citas-3' && (
+    <div class={card}>
+      <div class="flex items-center gap-3"><span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-fuchsia-700 font-display font-bold text-white">LG</span><span><strong class="block">Lucía Gil</strong><span class="text-sm text-slate-500">312 555 0166</span></span></div>
+      <p class="mb-1 mt-4 text-sm font-semibold text-slate-500">Visitas anteriores</p>
+      {[['12 nov', 'Color y corte'], ['3 oct', 'Peinado'], ['28 ago', 'Corte']].map(([f, q]) => <p class={fila}><span>{q}</span><span class="text-sm text-slate-500">{f}</span></p>)}
+      <p class="mt-3 rounded-xl bg-amber-50 px-3 py-2 text-sm text-amber-900">Nota: prefiere tonos cálidos.</p>
+    </div>
+  )}
+
+  {/* ---------------- Mantenimiento y soporte ---------------- */}
+  {k === 'mantenimiento-0' && (
+    <div class={card}>
+      <p class="mb-3 font-semibold">Soporte</p>
+      <div class="space-y-2">
+        <p class="ml-auto w-[85%] rounded-2xl rounded-br-sm bg-indigo-600 px-3 py-2 text-white">No me deja guardar un pedido.</p>
+        <p class="w-[85%] rounded-2xl rounded-bl-sm bg-slate-100 px-3 py-2">Ya lo estamos revisando.</p>
+        <p class="w-[85%] rounded-2xl rounded-bl-sm bg-slate-100 px-3 py-2">Quedó corregido. ¿Puedes probar?</p>
+      </div>
+      <p class="mt-3 text-center"><span class:list={[chip, 'bg-emerald-100 text-emerald-800']}>✓ Resuelto</span></p>
+    </div>
+  )}
+  {k === 'mantenimiento-1' && (
+    <div class={card}>
+      <p class="mb-1 font-semibold">Tus solicitudes</p>
+      {[['Cambiar precios del menú', 'Listo', 'bg-emerald-100 text-emerald-800'], ['Agregar fotos nuevas', 'En proceso', 'bg-indigo-100 text-indigo-800'], ['Nuevo horario de diciembre', 'Recibida', 'bg-slate-100 text-slate-700']].map(([t, e, cls]) => (
+        <p class={fila}><span>{t}</span><span class:list={[chip, cls]}>{e}</span></p>
+      ))}
+    </div>
+  )}
+  {k === 'mantenimiento-2' && (
+    <div class="w-full max-w-sm rounded-2xl bg-gradient-to-br from-indigo-900 to-slate-900 p-5 text-center text-white shadow-xl">
+      <span class="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-emerald-500"><svg class="h-8 w-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d={ico('shield')}></path></svg></span>
+      <p class="mt-3 font-display text-xl font-bold">Copia guardada</p>
+      <p class="text-sm text-indigo-200">Clientes, pedidos y productos</p>
+      <p class="mt-4 rounded-xl bg-white/10 px-3 py-2 text-sm">Lista para recuperarse si la necesitas</p>
+    </div>
+  )}
+  {k === 'mantenimiento-3' && (
+    <div class={card}>
+      <p class="font-semibold">Resumen de noviembre</p>
+      <div class="mt-3 grid grid-cols-3 gap-2 text-center">
+        {[['4', 'cambios'], ['1', 'falla corregida'], ['✓', 'respaldos']].map(([v, t]) => <p class="rounded-xl bg-indigo-50 px-1 py-3"><strong class="block font-display text-2xl text-indigo-800">{v}</strong><span class="text-xs text-slate-600">{t}</span></p>)}
+      </div>
+      <p class="mt-3 rounded-xl bg-slate-50 px-3 py-2 text-sm text-slate-700">Sugerencia: actualizar las fotos de la portada.</p>
+    </div>
+  )}
 </div>
